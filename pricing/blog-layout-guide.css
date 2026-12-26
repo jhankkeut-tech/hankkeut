@@ -1,0 +1,147 @@
+/* Pricing · Naver Blog: one-glance layout guide that maps the three setup products
+   (대문 디자인 / 기초 세팅 / 인터페이스) onto a generic Naver Blog PC screen mock-up. */
+.blog-setup-guide{
+  margin:24px 0 6px;padding:clamp(14px,2vw,22px);
+  border:1px solid var(--line);border-top:3px solid var(--burgundy);
+  background:#fbf8f2;color:var(--ink);
+}
+.bsg-head .bsg-kicker{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.09em;color:var(--burgundy)}
+.bsg-head h3{margin:0;font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.35;letter-spacing:-.04em;word-break:keep-all}
+.bsg-desc{margin:6px 0 14px;font-size:.9rem;line-height:1.55;color:#49505c;word-break:keep-all}
+
+/* Generic browser window */
+.bsg-mock{
+  border:1px solid var(--line);border-radius:4px;background:#fffdf9;
+  box-shadow:4px 4px 0 #e9dcc6;overflow:hidden;
+}
+.bsg-window-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:#f2ebdf;border-bottom:1px solid var(--line)}
+.bsg-window-bar i{display:block;width:8px;height:8px;border-radius:50%;background:#cbbba8}
+.bsg-window-bar span{margin-left:8px;padding:2px 10px;border:1px solid var(--line);border-radius:20px;background:#fffdf9;font-size:.72rem;line-height:1.5;color:#6d6557}
+.bsg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:#fffaf1}
+.bsg-top-logo{font-size:.84rem;font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+.bsg-top-nav{display:flex;gap:12px}
+.bsg-top-nav i{font-style:normal;font-size:.72rem;font-weight:700;color:#6d6557}
+
+/* Highlighted zones */
+.bsg-hot{position:relative;border:1.5px dashed var(--burgundy);border-radius:3px;background:#fdf3e3}
+.bsg-badge{
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--burgundy);color:#fffaf3;font-size:.76rem;font-weight:900;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.bsg-hot>.bsg-badge{position:absolute;top:-11px;left:-9px;box-shadow:0 0 0 2px #fffdf9}
+
+/* ① Top banner */
+.bsg-banner{
+  margin:14px 12px 0;padding:20px 14px 18px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:repeating-linear-gradient(135deg,#f9e7ce 0 12px,#f4dcbd 12px 24px);
+  border:1.5px dashed var(--burgundy);border-radius:3px;position:relative;
+}
+.bsg-banner-title{font-size:.98rem;font-weight:850;letter-spacing:-.03em;color:var(--ink);background:#fffdf9cc;padding:0 6px}
+.bsg-banner-sub{font-size:.77rem;line-height:1.45;color:#5f5549;background:#fffdf9cc;padding:0 6px;word-break:keep-all}
+
+/* Body columns: sidebar ② + main ③ */
+.bsg-cols{display:grid;grid-template-columns:minmax(150px,.35fr) minmax(0,1fr);gap:10px;padding:12px}
+.bsg-side{display:flex;flex-direction:column;gap:8px;padding:16px 12px 12px;min-width:0}
+.bsg-profile{display:flex;align-items:center;gap:8px;min-width:0}
+.bsg-avatar{display:block;flex:none;width:34px;height:34px;border-radius:50%;background:#e6d5c0;border:1px solid #c8b096}
+.bsg-profile-txt{display:block;min-width:0}
+.bsg-profile-txt b{display:block;font-size:.8rem;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.bsg-profile-txt i{display:block;font-style:normal;font-size:.71rem;color:#7a6b5c}
+.bsg-intro{
+  margin:0;padding:7px 8px;border:1px solid var(--line);border-radius:2px;background:#fffdf9;
+  font-size:.77rem;line-height:1.4;color:#5c5347;text-align:center;
+}
+.bsg-cats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bsg-cats li{
+  padding:5px 8px;border:1px solid var(--line);border-left:3px solid #d8b184;border-radius:2px;
+  background:#fffdf9;font-size:.74rem;line-height:1.4;color:#5c5347;
+}
+.bsg-main{display:flex;flex-direction:column;gap:10px;padding:16px 12px 12px;min-width:0}
+.bsg-post{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:#fffdf9}
+.bsg-post-title{font-size:.86rem;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.bsg-line{display:block;height:7px;border-radius:4px;background:#eadfce}
+.bsg-line.is-short{width:62%}
+.bsg-photo{
+  display:block;height:52px;border:1px solid #e2d4be;border-radius:2px;
+  background:repeating-linear-gradient(135deg,#efe4d3 0 8px,#e7dac6 8px 16px);
+}
+.bsg-widget{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:stretch;
+  padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:#fffdf9;
+}
+.bsg-widget-label{font-size:.74rem;font-weight:700;color:#5c5347;word-break:keep-all}
+.bsg-widget-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  padding:6px 14px;border-radius:20px;background:var(--burgundy);color:#fffaf3;
+  font-size:.79rem;font-weight:850;letter-spacing:-.01em;line-height:1.3;
+}
+
+/* Legend cards */
+.bsg-legend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bsg-legend li{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:12px 13px;border:1px solid var(--line);background:#fffdf9}
+.bsg-legend .bsg-badge{flex:none;width:24px;height:24px;font-size:.8rem}
+.bsg-legend b.bsg-name{font-size:.96rem;font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+.bsg-legend .bsg-price{display:inline-block;margin-left:6px;font-size:.84rem;font-weight:850;color:var(--burgundy);white-space:nowrap}
+.bsg-legend p{margin:4px 0 0;font-size:.82rem;line-height:1.5;color:#49505c;word-break:keep-all}
+.bsg-package{
+  margin:12px 0 0;padding:12px 14px;border:1px solid #e2c98f;background:#f6e9c9;
+  font-size:.95rem;line-height:1.55;color:var(--ink);word-break:keep-all;
+}
+.bsg-package strong{color:var(--burgundy);font-weight:850}
+
+@media(max-width:760px){
+  .blog-setup-guide{margin:18px 0 4px;padding:14px 12px}
+  .bsg-desc{font-size:.85rem;margin-bottom:12px}
+  .bsg-cols{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 10px 10px}
+  .bsg-side{padding:16px 12px 12px}
+  .bsg-cats{flex-direction:row;flex-wrap:wrap}
+  .bsg-cats li{flex:1 1 30%;text-align:center;border-left-width:1px;border-top:3px solid #d8b184}
+  .bsg-legend{grid-template-columns:minmax(0,1fr);gap:7px}
+  .bsg-legend li{padding:10px 11px}
+  .bsg-package{font-size:.88rem;padding:11px 12px}
+}
+@media(max-width:380px){
+  .bsg-banner{padding:16px 10px 14px}
+  .bsg-banner-title{font-size:.9rem}
+  .bsg-widget{flex-direction:column;align-items:flex-start;gap:6px}
+  .bsg-widget-btn{align-self:flex-start}
+  .bsg-legend b.bsg-name{font-size:.9rem}
+  .bsg-legend .bsg-price{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .blog-setup-guide *{transition:none!important;animation:none!important}
+}
+
+/* Scroll anchor from the setup product rows */
+#blog-layout-guide{scroll-margin-top:18px}
+
+/* ① → ② → ③ 순차 하이라이트 (은은한 링 펄스, 가벼운 box-shadow/opacity 위주) */
+@keyframes bsgGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(117,30,49,0)}
+  5%{box-shadow:0 0 0 5px rgba(117,30,49,.22)}
+  15%{box-shadow:0 0 0 0 rgba(117,30,49,0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .blog-setup-guide .bsg-hot{animation:bsgGlow 9s ease-in-out infinite}
+  .blog-setup-guide .bsg-banner{animation-delay:0s}
+  .blog-setup-guide .bsg-side{animation-delay:3s}
+  .blog-setup-guide .bsg-main{animation-delay:6s}
+}
+
+/* 범례에 마우스를 올리면 연결된 영역이 함께 강조 (:has 지원 브라우저에서만) */
+@supports selector(:has(*)){
+  .blog-setup-guide:has(.bsg-legend li:nth-child(1):hover) .bsg-banner,
+  .blog-setup-guide:has(.bsg-legend li:nth-child(2):hover) .bsg-side,
+  .blog-setup-guide:has(.bsg-legend li:nth-child(3):hover) .bsg-main{
+    box-shadow:0 0 0 4px rgba(117,30,49,.2);
+    background-color:#fbe6c9;
+  }
+  .blog-setup-guide .bsg-legend li{transition:border-color .2s,background .2s}
+  .blog-setup-guide .bsg-legend li:hover{border-color:var(--burgundy);background:#fff7ea}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .blog-setup-guide .bsg-hot{animation:none!important}
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e9">
+<meta name="description" content="제이앤한끗 문지예의 인터랙티브 디지털 명함">
+<title>제이앤한끗 · 디지털 명함</title>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<header>
+ <a class="logo" href="../">J&amp;Hankkeut<span>.</span><small>제이앤한끗 · 해자</small></a>
+ <a class="header-link" href="../" target="_blank" rel="noopener">Portfolio</a>
+</header>
+<main>
+ <section class="intro" aria-labelledby="heading">
+  <p class="kicker"><span></span> CONTENT &amp; BRAND MARKETING</p>
+  <h1 id="heading">Make<br><em>Difference<span>.</span></em></h1>
+  <p class="slogan">같은 시장, 다른 결과.<br>일상의 한끗을 더하다.</p>
+  <p class="description">기획하고, 직접 만들고, 반응을 읽습니다.</p>
+  <nav class="desktop-links" aria-label="한끗의 채널">
+   <a class="contact-primary" href="mailto:jhankkeut@gmail.com">협업 제안하기</a>
+   <a class="contact-secondary" href="https://blog.naver.com/ye9961" target="_blank" rel="noopener">한끗 블로그</a>
+   <a class="contact-secondary social-instagram" href="https://www.instagram.com/hankkeut_1025" target="_blank" rel="noopener noreferrer">한끗 인스타그램</a>
+   <a class="contact-secondary social-youtube" href="https://www.youtube.com/@Hankkeut_1025" target="_blank" rel="noopener noreferrer">한끗 유튜브</a>
+  </nav>
+ </section>
+ <section class="card-stage" aria-label="회전하는 디지털 명함">
+  <div class="stage-grid" aria-hidden="true"></div>
+  <div class="shape ring" aria-hidden="true"></div><div class="shape plus" aria-hidden="true"></div><div class="shape diamond" aria-hidden="true"></div>
+  <div class="stage-heading">
+   <div><span class="stage-label">DIGITAL NAMECARD</span><strong>문지예 <span>JIYE MOON</span></strong></div>
+   <button type="button" id="motion" class="motion" aria-pressed="false" aria-label="자동 회전 일시정지"><span id="motion-icon" aria-hidden="true">Ⅱ</span></button>
+  </div>
+  <div class="portrait">
+   <button class="mascot-button" id="mascot-button" type="button" aria-label="한끗의 촬영과 글쓰기 장면 바꾸기"><canvas id="mascot" width="400" height="400" role="img" aria-label="촬영하고 글을 쓰는 한끗 커리어우먼 캐릭터"></canvas></button>
+   <span class="speech" id="speech">기획 중!</span>
+  </div>
+  <div class="perspective" id="perspective">
+   <div class="card-flipper" id="flipper">
+    <section class="namecard front" id="front" aria-label="명함 앞면">
+      <div class="card-top"><span class="card-logo">J&amp;H.</span><span class="card-label">제이앤한끗<br>MARKETING STUDIO</span></div>
+      <div class="card-name"><strong>문지예</strong><span>JIYE MOON</span></div>
+      <div class="card-role">CONTENT &amp; BRAND MARKETING</div>
+      <div class="card-bottom"><a href="mailto:jhankkeut@gmail.com"><small>협업 및 프로젝트 문의</small><span>jhankkeut@gmail.com</span></a><button class="copy" type="button" id="copy">복사</button></div>
+    </section>
+    <section class="namecard back" id="back" aria-label="명함 뒷면" aria-hidden="true" inert>
+      <div class="back-top"><span class="back-logo">J&amp;H.</span><span>MAKE DIFFERENCE.</span></div>
+      <canvas id="peek" width="400" height="400" aria-hidden="true"></canvas>
+      <p class="back-copy" id="back-copy"><span>남들과 다른 시선으로, 브랜드만의 가치를 발견합니다.</span><strong>같은 시장에서도 다른 결과를 만드는, 그 차이가 한끗입니다.</strong></p>
+    </section>
+   </div>
+   <div class="sparks" id="sparks" aria-hidden="true"></div>
+  </div>
+  <div class="controls">
+   <button type="button" id="flip" class="flip" aria-controls="front back" aria-pressed="false"><span aria-hidden="true" class="flip-symbol">↻</span> <span id="flip-label">명함 뒷면 보기</span></button>
+   <span class="side-indicator" id="side-indicator" aria-live="polite">앞면</span>
+  </div>
+  <div class="stage-foot"><span>탭하거나 밀어서 명함을 돌려보세요.</span><button class="link-button" type="button" id="spin">한 바퀴 돌리기</button></div>
+  <p role="status" class="status" id="status"></p>
+ </section>
+ <nav class="mobile-links" aria-label="한끗의 채널">
+   <a class="contact-primary" href="mailto:jhankkeut@gmail.com">협업 제안하기</a>
+   <a class="contact-secondary" href="https://blog.naver.com/ye9961" target="_blank" rel="noopener">한끗 블로그</a>
+   <a class="contact-secondary social-instagram" href="https://www.instagram.com/hankkeut_1025" target="_blank" rel="noopener noreferrer">한끗 인스타그램</a>
+   <a class="contact-secondary social-youtube" href="https://www.youtube.com/@Hankkeut_1025" target="_blank" rel="noopener noreferrer">한끗 유튜브</a>
+ </nav>
+</main>
+<footer><span>J&amp;Hankkeut · Seoul</span><button class="download" id="save-contact" type="button">연락처 저장</button></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Pricing: immediately visible, stable reference artwork and no reveal effects. */
+.pricing-page .pricing-spotlight{margin:12px 0 0;padding:20px 18px 18px;border-top-width:4px}
+.pricing-page .pricing-spotlight .ref-heading{margin-bottom:13px}
+.pricing-page .pricing-spotlight .ref-heading h2{font-size:clamp(1.5rem,2.65vw,2.1rem)}
+.pricing-page .pricing-spotlight .ref-grid{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.pricing-page .pricing-spotlight .ref-card{display:flex;flex-direction:column;min-width:0;opacity:1;visibility:visible;transform:none;transition:none}
+.pricing-page .pricing-spotlight .ref-card:hover{transform:none;box-shadow:0 0 0 2px #d8a753}
+.pricing-page .pricing-spotlight .ref-visual{height:clamp(180px,22vw,310px);width:100%;aspect-ratio:auto;flex:none;padding:0;background:#17213c;overflow:hidden;opacity:1;visibility:visible;animation:none;transform:none}
+.pricing-page .pricing-spotlight .ref-visual>img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;opacity:1;visibility:visible;animation:none;transform:none}
+.pricing-page .pricing-spotlight .ref-card:first-child .ref-visual>img{object-position:center top;object-fit:contain}
+.pricing-page .pricing-spotlight .ref-menu .ref-visual{background:#f4efea}
+.pricing-page .pricing-spotlight .ref-wide .ref-visual{background:#20324f}
+.pricing-page .pricing-spotlight .ref-card-mini .ref-visual{background:#273b58}
+.pricing-page .pricing-spotlight .ref-info{padding:12px;gap:5px;align-content:start;flex:1}
+.pricing-page .pricing-spotlight .ref-info strong{line-height:1.28}
+.pricing-page .pricing-spotlight .ref-info .ref-price{max-width:100%;white-space:normal}
+.pricing-page .rate-intro{padding:34px 0 28px;align-items:center;gap:26px}
+.pricing-page .rate-intro h1{font-size:clamp(2.4rem,4.35vw,4.7rem);line-height:1.05}
+.pricing-page .rate-intro .eyebrow{margin-bottom:10px}
+.pricing-page .rate-lead{margin:14px 0 6px}
+.pricing-page .rate-jumps a{padding:13px 4px}
+
+/* Instagram examples under the pricing table. All five are rendered in place. */
+.pricing-work-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.pricing-work-tile{display:flex;flex-direction:column;border:1px solid var(--line);background:#fffdf9;min-width:0;opacity:1;visibility:visible;transform:none;animation:none}
+.pricing-work-image{aspect-ratio:9/16;display:grid;place-items:center;min-width:0;background:#17213c;overflow:hidden}
+.pricing-work-tile:nth-child(n+4) .pricing-work-image{background:#e8dfd0}
+.pricing-work-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;opacity:1;visibility:visible;animation:none;transform:none}
+.pricing-work-tile:nth-child(-n+3) .pricing-work-image img{object-position:center top}
+.pricing-work-caption{display:flex;flex-direction:column;gap:4px;padding:11px 10px;line-height:1.35;min-width:0}
+.pricing-work-caption small{color:var(--burgundy);font-size:.77rem;font-weight:800}
+.pricing-work-caption strong{font-size:.96rem;font-weight:850;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.025em}
+.pricing-work-tile:hover{border-color:var(--burgundy)}
+
+/* Existing blog originals: compact direct links instead of empty thumbnail cards. */
+.pricing-page .actual-articles{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.pricing-page .actual-articles .blog-post-ref{display:grid;grid-template-columns:110px minmax(0,1.5fr) minmax(0,1fr) max-content;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:13px 4px}
+.pricing-page .actual-articles .blog-post-ref:hover{background:#f2e5d6}
+.pricing-page .actual-articles .blog-post-ref .post-link{margin:0;white-space:nowrap}
+.pricing-page .rate-pc-reference img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;object-position:center;opacity:1;visibility:visible;animation:none;transform:none;background:#20324f;border-radius:1px}
+
+/* Both real card faces are visible immediately; the two controls flip independently. */
+.pricing-page .namecard-dual{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:none;padding:0;border:0;background:transparent}
+.namecard-dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.namecard-dual-grid .sample-flip{align-self:start}
+.namecard-dual-grid .card-sample-stage{aspect-ratio:16/10;height:auto;overflow:hidden;animation:none;opacity:1;visibility:visible}
+.namecard-dual-grid .sample-flip-label{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:11px 13px;font-size:.88rem}
+.namecard-dual-grid .sample-face-label{font-size:1rem;white-space:nowrap}
+.namecard-dual-grid .sample-action-label{color:#fff8eb;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-align:right}
+.namecard-dual .namecard-ref-info{padding:0;display:grid;grid-template-columns:1fr auto;column-gap:18px;row-gap:5px;align-items:center}
+.namecard-dual .namecard-ref-info p{grid-row:2;grid-column:1}
+.namecard-dual .namecard-ref-info a{grid-row:1/3;grid-column:2}
+
+@media(max-width:900px){
+ .pricing-work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pricing-page .actual-articles .blog-post-ref{grid-template-columns:92px minmax(0,1fr) max-content;gap:10px}
+ .pricing-page .actual-articles .blog-post-ref p{grid-column:2;grid-row:2}
+ .pricing-page .actual-articles .blog-post-ref .post-link{grid-column:3;grid-row:1/3}
+}
+@media(max-width:760px){
+ .pricing-page .pricing-spotlight{margin-top:9px;padding:12px 10px 11px}
+ .pricing-page .pricing-spotlight .ref-heading{margin-bottom:10px;gap:6px}
+ .pricing-page .pricing-spotlight .ref-heading h2{font-size:1.38rem}
+ .pricing-page .pricing-spotlight .ref-heading>a{font-size:.73rem;max-width:100px;line-height:1.3}
+ .pricing-page .pricing-spotlight .ref-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pricing-page .pricing-spotlight .ref-visual{height:clamp(122px,34vw,200px);aspect-ratio:auto}
+ .pricing-page .pricing-spotlight .ref-info{padding:8px;gap:3px}
+ .pricing-page .pricing-spotlight .ref-info small{font-size:.66rem;line-height:1.2;letter-spacing:0}
+ .pricing-page .pricing-spotlight .ref-info strong{font-size:.91rem;word-break:keep-all}
+ .pricing-page .pricing-spotlight .ref-info .ref-price{font-size:.75rem;padding:3px 5px;line-height:1.3}
+ .pricing-page .pricing-spotlight .ref-info>span{font-size:.72rem;line-height:1.2}
+ .pricing-page .rate-intro{padding:26px 0 23px;gap:17px}
+ .pricing-page .rate-intro h1{font-size:clamp(2.4rem,9vw,3.45rem)}
+ .pricing-page .rate-lead{font-size:1.12rem;margin:10px 0 6px}
+ .pricing-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pricing-work-caption{padding:8px;gap:3px}
+ .pricing-work-caption small{font-size:.72rem}
+ .pricing-work-caption strong{font-size:.87rem}
+ .pricing-page .actual-articles .blog-post-ref{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:11px 0}
+ .pricing-page .actual-articles .blog-post-ref .post-category{grid-column:1/-1}
+ .pricing-page .actual-articles .blog-post-ref strong{font-size:.94rem;grid-column:1/-1}
+ .pricing-page .actual-articles .blog-post-ref p{grid-column:1;grid-row:auto;font-size:.8rem}
+ .pricing-page .actual-articles .blog-post-ref .post-link{grid-column:2;grid-row:auto;font-size:.78rem}
+ .namecard-dual-grid{gap:8px}
+ .namecard-dual-grid .sample-flip-label{min-height:44px;display:flex;flex-flow:column;align-items:center;justify-content:center;padding:6px 3px;gap:3px;font-size:.7rem;text-align:center}
+ .namecard-dual-grid .sample-face-label{font-size:.87rem}
+ .namecard-dual-grid .sample-action-label{text-align:center}
+ .namecard-dual .namecard-ref-info{display:flex;align-items:flex-start;gap:5px}
+}
+@media(max-width:360px){.pricing-page .pricing-spotlight .ref-heading h2{font-size:1.23rem}.pricing-page .pricing-spotlight .ref-heading>a{max-width:74px}.pricing-page .pricing-spotlight .ref-visual{height:110px}.pricing-page .pricing-spotlight .ref-info{padding:6px}.pricing-page .pricing-spotlight .ref-info strong{font-size:.87rem}}
+/* Keep all five Instagram examples in two rows on a phone, with larger
+   card-news panels and an uninterrupted vertical thumbnail on every reel. */
+@media(max-width:760px){
+ .pricing-page .pricing-spotlight .ref-visual{height:clamp(132px,38vw,200px)}
+ .pricing-page .pricing-spotlight .ref-card-mini .card-sample-front{width:92%}
+ .pricing-work-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .pricing-work-tile:nth-child(-n+3){grid-column:span 2}
+ .pricing-work-tile:nth-child(n+4){grid-column:span 3}
+ .pricing-work-tile:nth-child(4) .pricing-work-image,.pricing-work-tile:nth-child(5) .pricing-work-image{aspect-ratio:3/4}
+ .pricing-work-tile:nth-child(-n+3) .pricing-work-caption{padding:7px 5px}
+ .pricing-work-caption strong{font-size:.81rem}
+ .namecard-dual-grid .sample-flipper{width:93%}
+}
+@media(max-width:360px){.pricing-page .pricing-spotlight .ref-visual{height:120px}}
+
+/* Opening promotion, without changing the service rate table. */
+.first-month-promo{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#751e31;color:#fff8ed;border:1px solid #e5c77f;border-left:4px solid #e5c77f;padding:12px 16px;margin:0 0 15px;line-height:1.25}
+.first-month-promo>span{color:#ffe0a1;font-weight:850;font-size:clamp(.92rem,1.45vw,1.15rem);white-space:nowrap}
+.first-month-promo>strong{font-weight:950;letter-spacing:-.045em;font-size:clamp(1.14rem,2.1vw,1.65rem);word-break:keep-all;text-align:center}
+@media(max-width:760px){.first-month-promo{gap:5px 9px;padding:9px 6px;margin-bottom:11px}.first-month-promo>span{font-size:.78rem}.first-month-promo>strong{font-size:.95rem}}
+@media(max-width:345px){.first-month-promo{flex-direction:column;gap:3px}}

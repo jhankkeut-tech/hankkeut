@@ -1,0 +1,205 @@
+/* v2 · Pricing: [왼쪽 가격·설명 | 오른쪽 실제 결과물 이미지] 2열 상품 행,
+   무료 모바일 명함 혜택 배너, 간편 문의·주문 양식, 스포트라이트 3카드 보정. */
+
+/* ---------- Top service spotlight: 모바일 명함 유료 카드 제거 후 3장 ---------- */
+.pricing-page .pricing-spotlight .ref-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pricing-page .pricing-spotlight .ref-wide .ref-visual{background:#17213c;padding:8px}
+@media(max-width:760px){
+  .pricing-page .pricing-spotlight .ref-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pricing-page .pricing-spotlight .ref-wide{grid-column:1/-1}
+  .pricing-page .pricing-spotlight .ref-wide .ref-visual{height:auto;aspect-ratio:16/10}
+}
+
+/* ---------- 상품 행: 왼쪽(설명 + 가격) / 오른쪽(결과물 이미지) ---------- */
+.pricing-page .rate-list{grid-template-columns:minmax(0,1fr)}
+.pricing-page .rate-feature.has-media,
+.pricing-page .rate-row.has-media{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,23vw,330px);
+  align-items:center;column-gap:clamp(16px,2.6vw,34px);row-gap:14px;
+}
+.pricing-page .rate-row.has-media{padding:clamp(18px,2.2vw,28px)}
+.rate-main{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;flex-wrap:wrap}
+.rate-main .rate-product{flex:1 1 220px}
+.rate-main .rate-amount{align-self:center}
+
+.rate-media{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rate-media figcaption{font-size:.77rem;line-height:1.45;color:#5b5560;text-align:center;word-break:keep-all}
+.rate-feature .rate-media figcaption{color:#f8dfca}
+.rate-media-frame{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:clamp(210px,22vw,300px);overflow:hidden;
+  border:1px solid var(--line);border-radius:3px;background:#17213c;
+  transition:box-shadow .22s ease,border-color .22s ease;
+}
+.rate-media-frame img{display:block;max-width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.rate-media-frame:hover img,.rate-row:hover .rate-media-frame img,.rate-feature:hover .rate-media-frame img{transform:scale(1.035)}
+.rate-media-frame:hover,.rate-media-frame:focus-visible{box-shadow:0 4px 0 #d8a753}
+.rate-feature .rate-media-frame{border-color:#8d3446}
+.rate-media-frame:focus-visible{outline:3px solid #d8a753;outline-offset:3px}
+
+/* 릴스 1장 (9:16 비율 유지, 잘림 없음) */
+.rate-media.is-reel .rate-media-frame{background:#17213c;padding:8px}
+.rate-media.is-reel .rate-media-frame img{height:100%;width:auto;object-fit:contain;object-position:center}
+
+/* 카드뉴스 1장 (3:4) */
+.rate-media.is-card .rate-media-frame{background:#f1ece3;padding:8px}
+.rate-media.is-card .rate-media-frame img{height:100%;width:auto;object-fit:contain;object-position:center}
+
+/* 릴스 1장 + 카드뉴스 2장 조합 */
+.rate-media.is-combo .rate-media-frame{
+  display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:8px;padding:8px;background:#17213c;
+}
+.rate-media-reel,.rate-media-cards{min-height:0;min-width:0;height:100%}
+.rate-media-reel img{width:100%;height:100%;object-fit:contain;display:block}
+.rate-media-cards{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.rate-media-cards img{width:100%;height:100%;object-fit:contain;display:block;border-radius:2px}
+
+/* 블로그 실제 발행 글 2장 / 분석 캡처 */
+.rate-media.is-blogpair .rate-media-frame{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px;background:#f1ece3}
+.rate-media.is-blogpair .rate-media-frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.rate-media.is-proof .rate-media-frame{background:#fff;padding:6px}
+.rate-media.is-proof .rate-media-frame img{height:100%;width:100%;object-fit:contain}
+
+/* PC 대문 디자인 (blog-pc-reference.png 3:1) */
+.rate-media.is-wide .rate-media-frame{height:auto;aspect-ratio:3/1;background:#17213c;padding:6px}
+.rate-media.is-wide .rate-media-frame img{width:100%;height:100%;object-fit:contain}
+
+/* 블로그 레이아웃 안내도 미니 모형 (기초 세팅 ② / 인터페이스 ③ / 패키지 ①②③) */
+.rate-media.is-guide .rate-media-frame{height:auto;aspect-ratio:4/3;background:#fdf3e3;align-items:stretch;justify-content:flex-start;padding:18px 14px 12px;overflow:visible}
+.rate-media.is-guide .bsg-side,.rate-media.is-guide .bsg-main{flex:1;border-radius:3px}
+.rate-media.is-guide .bsg-main .bsg-photo{height:36px}
+.rate-media.is-guide .bsg-widget{padding:6px 8px}
+.bsg-combo{
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:6px 4px;min-width:0;
+}
+.bsg-combo-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e3cfa9;border-radius:2px;background:#fffdf9;font-size:.8rem;line-height:1.3}
+.bsg-combo-row .bsg-badge{width:20px;height:20px;font-size:.7rem;flex:none}
+.bsg-combo-row b{font-weight:800;letter-spacing:-.02em}
+.bsg-combo-row i{font-style:normal;margin-left:auto;font-weight:800;color:var(--burgundy);white-space:nowrap}
+.bsg-combo-sum{margin-top:2px;font-size:.82rem;font-weight:750;color:var(--ink);text-align:center;word-break:keep-all}
+.bsg-combo-sum strong{color:var(--burgundy);font-weight:900}
+
+/* 모바일: 이미지 위 → 가격·설명 아래 1열 */
+@media(max-width:760px){
+  .pricing-page .rate-feature.has-media,
+  .pricing-page .rate-row.has-media{grid-template-columns:minmax(0,1fr)}
+  .pricing-page .rate-media{order:-1}
+  .rate-media-frame{height:clamp(190px,56vw,280px)}
+  .rate-media.is-wide .rate-media-frame{height:auto}
+  .rate-media.is-guide .rate-media-frame{height:auto}
+  .rate-main .rate-product{flex:1 1 100%}
+  .rate-main .rate-amount{align-self:flex-start;align-items:flex-start;text-align:left}
+  .rate-main .rate-amount{flex-direction:row;align-items:baseline;gap:6px}
+  .rate-feature .rate-main .rate-amount{align-items:baseline}
+}
+
+/* ---------- 무료 모바일 명함 혜택 배너 (유료 Digital Card 대체) ---------- */
+.benefit-section{padding-top:clamp(28px,4vw,48px)}
+.benefit-banner{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,3vw,36px);align-items:center;
+  padding:clamp(18px,3vw,34px);border:1px solid #e5c77f;border-left:5px solid var(--burgundy);
+  background:linear-gradient(180deg,#fbf3e4,#f7ead2);border-radius:3px;box-shadow:5px 5px 0 #e7c77c;
+}
+.benefit-copy{min-width:0}
+.benefit-badge{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 10px;border-radius:2px;
+  background:var(--burgundy);color:#fffaf3;font-size:.78rem;font-weight:850;letter-spacing:.03em;line-height:1.3;
+}
+.benefit-copy h2{margin:0 0 10px;font-size:clamp(1.45rem,2.9vw,2.35rem);line-height:1.22;letter-spacing:-.05em;color:var(--ink);word-break:keep-all;text-wrap:balance}
+.benefit-desc{margin:0 0 12px;font-size:.97rem;line-height:1.65;color:#424b57;word-break:keep-all;overflow-wrap:anywhere}
+.benefit-points{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.benefit-points li{padding:5px 9px;border:1px solid #d9c29a;background:#fffdf9;font-size:.8rem;font-weight:700;color:var(--burgundy);line-height:1.35}
+.benefit-preview{min-width:0}
+.benefit-preview .namecard-dual{gap:10px}
+.benefit-preview .namecard-dual-grid .sample-flip-label{min-height:0;padding:8px 10px;font-size:.78rem}
+.benefit-preview .namecard-dual-grid .sample-face-label{font-size:.9rem}
+.benefit-preview .namecard-dual-grid .sample-action-label{font-size:.74rem}
+.benefit-preview .namecard-ref-info{padding:0 2px}
+.benefit-preview .namecard-ref-info>strong{font-size:1rem}
+.benefit-preview .namecard-ref-info>p{font-size:.82rem}
+.benefit-preview .namecard-ref-info>a{font-size:.84rem}
+.benefit-cta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.benefit-cta-row .benefit-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border-radius:3px;
+  background:var(--burgundy);color:#fffaf3;font-size:.88rem;font-weight:850;text-decoration:none;
+}
+.benefit-cta-row .benefit-cta:hover{background:var(--ink)}
+.benefit-cta-row .benefit-link{font-size:.84rem;font-weight:750;color:var(--burgundy);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){
+  .benefit-banner{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+
+/* ---------- 간편 문의 · 주문 양식 ---------- */
+.rate-order{
+  margin:30px 0 8px;padding:clamp(16px,2.4vw,28px);
+  border:1px solid var(--line);border-top:3px solid var(--burgundy);background:#fbf8f2;color:var(--ink);
+  scroll-margin-top:18px;
+}
+.rate-order h2{margin:0 0 6px;font-size:clamp(1.7rem,3.1vw,2.5rem);line-height:1.15;letter-spacing:-.055em}
+.rate-order h2 span{color:var(--burgundy)}
+.order-lead{margin:0 0 14px;font-size:.94rem;line-height:1.6;color:#424b57;word-break:keep-all}
+.order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.order-field{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:750;color:var(--ink);min-width:0}
+.order-field>span{line-height:1.4}
+.order-field i,.order-fieldset legend i{font-style:normal;font-weight:700;color:var(--burgundy);font-size:.78rem;margin-left:2px}
+.order-field input,.order-field textarea{
+  font:inherit;font-weight:500;font-size:.93rem;color:var(--ink);
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:2px;background:#fffdf9;
+}
+.order-field textarea{resize:vertical;min-height:86px;line-height:1.55}
+.order-field input::placeholder,.order-field textarea::placeholder{color:#8a8794;font-weight:400}
+.order-field input:focus,.order-field textarea:focus{outline:2px solid var(--burgundy);outline-offset:1px;background:#fff}
+.order-field-wide{grid-column:1/-1}
+.order-fieldset{margin:14px 0 0;padding:10px 14px 14px;border:1px solid var(--line);background:#fffdf9;min-width:0}
+.order-fieldset legend{padding:0 6px;font-size:.88rem;font-weight:800;color:var(--ink)}
+.order-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.order-radios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.order-checks label,.order-radios label{
+  display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:2px;background:#fbf8f2;
+  font-size:.86rem;font-weight:650;line-height:1.35;cursor:pointer;word-break:keep-all;
+}
+.order-checks input,.order-radios input{accent-color:var(--burgundy);width:16px;height:16px;flex:none;margin:0}
+.order-checks b{color:var(--burgundy);font-weight:850;margin-left:2px}
+.order-checks label:has(input:checked),.order-radios label:has(input:checked){border-color:var(--burgundy);background:#f7e9d3;font-weight:800}
+.order-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.order-btn-main{
+  background:var(--burgundy);color:#fffaf3;border:1px solid var(--burgundy);border-radius:3px;
+  min-height:52px;padding:13px 20px;font-weight:850;font-size:1rem;letter-spacing:-.02em;
+  transition:background .2s,transform .2s;
+}
+.order-btn-main:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
+.order-btn-sub{background:#fffdf9;color:var(--ink);border:1px solid var(--ink);border-radius:3px;min-height:52px;padding:12px 16px;font-weight:800;font-size:.92rem}
+.order-btn-sub:hover{background:var(--ink);color:#fff}
+.order-mail{margin-left:auto;font-size:.86rem;font-weight:750;color:var(--burgundy);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.order-status{margin:10px 0 0;font-size:.86rem;line-height:1.55;color:var(--burgundy);font-weight:700;word-break:keep-all}
+.order-status:empty{display:none}
+.order-toast{
+  position:fixed;left:50%;bottom:24px;z-index:80;max-width:calc(100vw - 28px);
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:#17213c;color:#fffaf3;padding:12px 18px;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.28);
+  font-size:.9rem;font-weight:700;line-height:1.45;text-align:center;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.order-toast.is-show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  .order-grid{grid-template-columns:1fr}
+  .order-checks,.order-radios{grid-template-columns:1fr}
+  .order-btn-main,.order-btn-sub{width:100%}
+  .order-mail{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .order-toast{transition:none}
+  .order-btn-main:hover{transform:none}
+}
+
+/* 마케터 소개 서명 — 제이앤한끗 대표 마케터 문지예 */
+.marketer-copy .marketer-sign{
+  display:inline-flex;align-items:center;gap:8px;margin:15px 0 0;padding:8px 13px 8px 11px;
+  border:1px solid var(--line);border-left:3px solid var(--burgundy);background:#fffdf9;
+  font-size:.92rem;font-weight:850;letter-spacing:-.025em;line-height:1.4;color:var(--ink);word-break:keep-all;
+}
+.marketer-sign-spark{color:var(--burgundy);font-size:.82em;line-height:1}
+@media(max-width:760px){
+  .marketer-copy .marketer-sign{font-size:.86rem;margin-top:12px;padding:7px 11px 7px 9px}
+}

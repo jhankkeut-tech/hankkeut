@@ -1,0 +1,88 @@
+/* v2 · 핵심 슬로건 + 미니멀 도형 포인트 (메인 히어로 / pricing 상단 공용) */
+
+.hero-slogan-block{position:relative;padding-right:clamp(78px,8vw,112px);margin:22px 0 0}
+.hero-slogan{
+  margin:0;font-size:clamp(1.32rem,2.05vw,1.95rem);line-height:1.4;font-weight:900;
+  letter-spacing:-.05em;color:var(--ink);word-break:keep-all;text-wrap:balance;
+}
+.hero-underline{position:relative;display:inline-block;white-space:nowrap}
+.hero-underline-line{
+  position:absolute;left:-2%;right:-2%;bottom:-.09em;width:104%;height:.34em;overflow:visible;pointer-events:none;
+}
+.hero-underline-line path{
+  fill:none;stroke:var(--burgundy);stroke-width:2.4;stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:heroUnderline 1s cubic-bezier(.3,.7,.25,1) .55s forwards;
+}
+.hero-spark{
+  display:inline-block;margin-left:.16em;color:var(--burgundy);font-size:.62em;line-height:1;
+  vertical-align:.28em;animation:heroSpark 3.4s ease-in-out infinite;
+}
+.hero-stamp{
+  position:absolute;top:-6px;right:0;width:clamp(76px,7.4vw,108px);aspect-ratio:1;display:block;
+  color:var(--burgundy);transform:rotate(-8deg);pointer-events:none;
+}
+.hero-stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-stamp-ring{transform-origin:60px 60px;animation:heroStampTurn 24s linear infinite}
+.hero-stamp text{fill:currentColor;font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9.6px;font-weight:800;letter-spacing:.4px}
+.hero-stamp-mark{position:absolute;inset:0;display:grid;place-items:center;font-size:1.08rem;line-height:1;color:var(--burgundy)}
+.hero-subline{font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.6;font-weight:650;color:#3e4452;margin:12px 0 20px;word-break:keep-all}
+.hero-subline span{font-weight:700;color:var(--burgundy)}
+.cta-arrow{display:inline-flex;align-items:center;margin-left:8px}
+.cta-arrow svg{display:block;width:1em;height:1em;overflow:visible}
+.cta-arrow path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-pricing-cta .cta-arrow{transition:transform .22s ease}
+.hero-pricing-cta:hover .cta-arrow{transform:translate(3px,-3px)}
+
+@keyframes heroUnderline{to{stroke-dashoffset:0}}
+@keyframes heroStampTurn{to{transform:rotate(360deg)}}
+@keyframes heroSpark{0%,100%{transform:scale(1) rotate(0deg);opacity:.95}50%{transform:scale(1.22) rotate(18deg);opacity:1}}
+
+/* Pricing 상단 타이틀 아래 배치 */
+.page-slogan-block{position:relative;margin:18px 0 6px;padding:0 clamp(84px,8vw,118px) 0 0}
+.page-slogan-block .hero-slogan{font-size:clamp(1.2rem,1.9vw,1.75rem)}
+.page-slogan-block .hero-subline{margin-top:10px}
+.page-slogan-block .hero-stamp{top:-4px;right:0}
+
+/* 메인 히어로 등장 애니메이션 (기존 microSlide 키프레임과 결) */
+.hero .hero-slogan-block{animation:microSlide .65s .2s both}
+
+@media(max-width:900px){
+  .hero-slogan-block{padding-right:clamp(70px,12vw,96px);margin-top:16px}
+  .hero .hero-slogan-block{animation-delay:.1s}
+}
+@media(max-width:620px){
+  .hero-slogan-block,.page-slogan-block{padding-right:0}
+  .hero-stamp,.page-slogan-block .hero-stamp{position:static;width:74px;margin:12px 0 0;transform:rotate(-6deg)}
+  .hero-slogan{font-size:1.32rem;line-height:1.42}
+  .hero-underline-line{height:.32em}
+  .page-slogan-block .hero-slogan{font-size:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .hero-slogan-block{animation:none!important;opacity:1!important;transform:none!important}
+  .hero-underline-line path{animation:none!important;stroke-dashoffset:0}
+  .hero-stamp-ring{animation:none!important}
+  .hero-spark{animation:none!important}
+}
+
+/* 블로그 브랜딩 BEFORE / AFTER 비교 이미지 (5:3) */
+.branding-image.is-wide img{aspect-ratio:5/3;background:#f1ece3}
+#blog-branding .branding-image.is-wide img,#pc-header-reference .branding-image.is-wide img{object-fit:contain}
+
+/* 안전한 scroll fade-up — 지원 브라우저에서만, JS 없이도 항상 보이게 */
+@keyframes v2FadeUp{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .proof-panel .reference-card,
+    .pricing-page .rate-row,
+    .pricing-page .rate-feature,
+    .pricing-page .published-post,
+    .pricing-page .blog-setup-guide,
+    .pricing-page .benefit-banner,
+    .pricing-page .rate-order{
+      animation:v2FadeUp .6s cubic-bezier(.2,.7,.2,1) both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 30%;
+    }
+  }
+}
