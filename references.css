@@ -12,7 +12,7 @@
 .ref-card:first-child .ref-visual>img{object-fit:cover}
 .ref-paired .ref-visual{gap:3px;padding:6px;background:#eedbc0}
 .ref-paired .ref-visual img{width:calc(50% - 2px);height:100%;object-fit:contain}
-.ref-wide .ref-visual{background:#233459;padding:10px}
+.ref-wide .ref-visual{background:#fdfdfd;padding:0}
 .ref-card-mini .ref-visual,.namecard-reference .ref-visual{background:#751e31;padding:12%}
 .ref-mini-card{width:100%;background:#fff5e3;aspect-ratio:1.7;box-shadow:5px 5px 0 #36142377;color:#17213c;padding:8%;display:flex;flex-direction:column;justify-content:center;gap:5%;text-align:left;overflow:hidden}
 .ref-mini-card strong{font-size:clamp(1.2rem,2.7vw,2.6rem);color:#751e31;line-height:1;letter-spacing:-.1em;border-bottom:1px solid #aa8b80;padding-bottom:5px}
@@ -36,7 +36,7 @@
 @media(prefers-reduced-motion:reduce){.ref-card{transition:none}.ref-card:hover{transform:none}}
 
 /* Preserve entire vertical reel artwork, including title and side logos. */
-.ref-card:first-child .ref-visual{background:#17213c}
+.ref-card:first-child .ref-visual{background:#140f22}
 .ref-card:first-child .ref-visual>img{object-fit:contain}
 .pricing-page .rate-ref-link>img{object-fit:contain;background:#17213c;aspect-ratio:9/16}
 @media(max-width:760px){.pricing-page .rate-ref-link>img{max-height:280px}}

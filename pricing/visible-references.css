@@ -5,11 +5,11 @@
 .pricing-page .pricing-spotlight .ref-grid{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 .pricing-page .pricing-spotlight .ref-card{display:flex;flex-direction:column;min-width:0;opacity:1;visibility:visible;transform:none;transition:none}
 .pricing-page .pricing-spotlight .ref-card:hover{transform:none;box-shadow:0 0 0 2px #d8a753}
-.pricing-page .pricing-spotlight .ref-visual{height:clamp(180px,22vw,310px);width:100%;aspect-ratio:auto;flex:none;padding:0;background:#17213c;overflow:hidden;opacity:1;visibility:visible;animation:none;transform:none}
+.pricing-page .pricing-spotlight .ref-visual{height:clamp(180px,22vw,310px);width:100%;aspect-ratio:auto;flex:none;padding:0;background:#140f22;overflow:hidden;opacity:1;visibility:visible;animation:none;transform:none}
 .pricing-page .pricing-spotlight .ref-visual>img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;opacity:1;visibility:visible;animation:none;transform:none}
 .pricing-page .pricing-spotlight .ref-card:first-child .ref-visual>img{object-position:center top;object-fit:contain}
-.pricing-page .pricing-spotlight .ref-menu .ref-visual{background:#f4efea}
-.pricing-page .pricing-spotlight .ref-wide .ref-visual{background:#20324f}
+.pricing-page .pricing-spotlight .ref-menu .ref-visual{background:#fcfcfc}
+.pricing-page .pricing-spotlight .ref-wide .ref-visual{background:#fdfdfd}
 .pricing-page .pricing-spotlight .ref-card-mini .ref-visual{background:#273b58}
 .pricing-page .pricing-spotlight .ref-info{padding:12px;gap:5px;align-content:start;flex:1}
 .pricing-page .pricing-spotlight .ref-info strong{line-height:1.28}
@@ -20,14 +20,21 @@
 .pricing-page .rate-lead{margin:14px 0 6px}
 .pricing-page .rate-jumps a{padding:13px 4px}
 
-/* Instagram examples under the pricing table. All five are rendered in place. */
+/* Instagram examples under the pricing table. All five are rendered in place.
+   Each column is sized by its artwork ratio (3 reels 9:16, menu card-news 0.708, shun 3:4)
+   so every tile shares the same height and no image gets a letterbox. */
 .pricing-work-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+@media(min-width:901px){
+ .pricing-work-grid{grid-template-columns:minmax(0,.5625fr) minmax(0,.5625fr) minmax(0,.5625fr) minmax(0,.7076fr) minmax(0,.75fr)}
+}
 .pricing-work-tile{display:flex;flex-direction:column;border:1px solid var(--line);background:#fffdf9;min-width:0;opacity:1;visibility:visible;transform:none;animation:none}
-.pricing-work-image{aspect-ratio:9/16;display:grid;place-items:center;min-width:0;background:#17213c;overflow:hidden}
+.pricing-work-image{aspect-ratio:9/16;display:grid;place-items:center;min-width:0;background:#140f22;overflow:hidden}
+.pricing-work-tile:nth-child(4) .pricing-work-image{aspect-ratio:1055/1491}
+.pricing-work-tile:nth-child(5) .pricing-work-image{aspect-ratio:3/4}
 .pricing-work-tile:nth-child(n+4) .pricing-work-image{background:#e8dfd0}
 .pricing-work-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;opacity:1;visibility:visible;animation:none;transform:none}
 .pricing-work-tile:nth-child(-n+3) .pricing-work-image img{object-position:center top}
-.pricing-work-caption{display:flex;flex-direction:column;gap:4px;padding:11px 10px;line-height:1.35;min-width:0}
+.pricing-work-caption{display:flex;flex-direction:column;gap:4px;padding:11px 10px;line-height:1.35;min-width:0;flex:1}
 .pricing-work-caption small{color:var(--burgundy);font-size:.77rem;font-weight:800}
 .pricing-work-caption strong{font-size:.96rem;font-weight:850;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.025em}
 .pricing-work-tile:hover{border-color:var(--burgundy)}
@@ -96,7 +103,6 @@
  .pricing-work-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
  .pricing-work-tile:nth-child(-n+3){grid-column:span 2}
  .pricing-work-tile:nth-child(n+4){grid-column:span 3}
- .pricing-work-tile:nth-child(4) .pricing-work-image,.pricing-work-tile:nth-child(5) .pricing-work-image{aspect-ratio:3/4}
  .pricing-work-tile:nth-child(-n+3) .pricing-work-caption{padding:7px 5px}
  .pricing-work-caption strong{font-size:.81rem}
  .namecard-dual-grid .sample-flipper{width:93%}
