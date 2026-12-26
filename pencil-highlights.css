@@ -1,0 +1,104 @@
+/* ============================================================
+   Hand-drawn colored-pencil highlights (home + pricing)
+   · thin double strokes, soft opacity, brand palette only
+   · decorative only: pointer-events none, behind the text
+   ============================================================ */
+
+.pencil{
+  position:relative;display:inline-block;white-space:nowrap;isolation:isolate;
+  --pc:#9B2D45;--pc2:#7A2438;
+}
+.pencil-word{position:relative}
+.pencil-svg{position:absolute;z-index:-1;display:block;pointer-events:none;overflow:visible}
+
+/* ---- circle / oval (double hand-drawn loop) ---- */
+.pencil-circle>.pencil-svg{left:-.34em;top:-.16em;width:calc(100% + .68em);height:calc(100% + .32em)}
+.pencil-circle>.pencil-svg path{
+  fill:none;stroke:var(--pc);vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;
+}
+.pencil-circle>.pencil-svg .pencil-a{stroke-width:2.1;opacity:.86}
+.pencil-circle>.pencil-svg .pencil-b{stroke:var(--pc2);stroke-width:1.25;opacity:.5}
+
+/* ---- underline (wobbly double pencil line) ---- */
+.pencil-underline>.pencil-svg{left:-.05em;bottom:-.26em;width:calc(100% + .1em);height:.46em}
+.pencil-underline>.pencil-svg path{
+  fill:none;stroke:var(--pc);vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;
+}
+.pencil-underline>.pencil-svg .pencil-a{stroke-width:2;opacity:.85}
+.pencil-underline>.pencil-svg .pencil-b{stroke:var(--pc2);stroke-width:1.2;opacity:.5}
+
+/* ---- highlighter swipe (marker band behind the lower half) ---- */
+.pencil-mark>.pencil-svg{left:-.05em;top:42%;width:calc(100% + .1em);height:54%}
+.pencil-mark>.pencil-svg path{stroke:none}
+.pencil-mark>.pencil-svg .pencil-a{fill:var(--pc);opacity:.72}
+.pencil-mark>.pencil-svg .pencil-b{fill:var(--pc2);opacity:.5}
+
+/* ---- brand palette ---- */
+.pencil-burgundy{--pc:#9B2D45;--pc2:#7A2438}
+.pencil-gold{--pc:#E9C97B;--pc2:#F2DC9B}
+.pencil-gold-bright{--pc:#F2DC9B;--pc2:#E9C97B}
+.pencil-rose{--pc:#E4A5B2;--pc2:#EDBCC6}
+
+/* ============================================================
+   Context tweaks (only where existing selectors need a hand)
+   ============================================================ */
+
+/* home hero title: keep burgundy word + accent dot, gold swipe behind the word */
+.hero h1 .title-reveal-text>.pencil,
+.hero h1 .title-reveal-text .pencil-word{color:inherit;letter-spacing:inherit}
+
+/* home hero slogan: oval drawn around the phrase */
+.hero-slogan .pencil-circle>.pencil-svg{left:-.46em;top:-.15em;width:calc(100% + .92em);height:calc(100% + .12em)}
+
+/* hero subline: keep plain ink colour on wrapped spans, snug rose underline */
+.hero-subline .pencil,
+.hero-subline .pencil-word{color:inherit;font-weight:inherit}
+.hero-subline .pencil-underline>.pencil-svg{bottom:-.14em;height:.42em}
+.hero-subline .pencil-mark>.pencil-svg{top:46%;height:46%}
+
+/* proof metric "90%+": snug burgundy loop */
+.proof-metric .pencil-circle>.pencil-svg{left:-.24em;top:-.07em;width:calc(100% + .48em);height:calc(100% + .05em)}
+
+/* blog growth "최적급": loop clears the heavy black-weight glyphs */
+.growth-score strong .pencil-circle>.pencil-svg{left:-.23em;top:-.19em;width:calc(100% + .46em);height:calc(100% + .21em)}
+
+/* about paragraph (1.8 line-height): swipe sits on the lower half of the word */
+.section-title .pencil-mark>.pencil-svg{top:33%;height:49%}
+
+/* BEST feature price: keep "만 원" at .46em inside the wrapper + gold loop */
+.rate-amount strong .pencil,
+.rate-amount strong .pencil-word{font-size:1em;letter-spacing:inherit;margin-left:0}
+.rate-feature .pencil-circle>.pencil-svg{left:-.19em;top:-.09em;width:calc(100% + .38em);height:calc(100% + .11em)}
+
+/* bsg package sentence: thin burgundy loop */
+.bsg-package .pencil-circle>.pencil-svg{left:-.46em;top:-.25em;width:calc(100% + .92em);height:calc(100% + .2em)}
+
+/* bundle "무료": loop around the big word */
+.rate-amount.is-promo .pencil-circle>.pencil-svg{left:-.3em;top:-.2em;width:calc(100% + .6em);height:calc(100% + .3em)}
+
+/* benefit headline: rose underline sits snug under the words */
+.benefit-copy h2 .pencil-underline>.pencil-svg{bottom:-.16em;height:.36em}
+.benefit-copy h2 .pencil-underline>.pencil-svg .pencil-a{stroke-width:2.4}
+.benefit-copy h2 .pencil-underline>.pencil-svg .pencil-b{stroke-width:1.4}
+
+/* process step small text: the grid styles every li span, so keep the wrapped word as it was */
+.process-grid .pencil,
+.process-grid .pencil .pencil-word{font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit}
+
+/* process / terms small text: crisp 1.6px pencil line */
+.process-grid .pencil-underline>.pencil-svg{bottom:-.27em;height:.4em}
+.terms-extra .pencil-underline>.pencil-svg{bottom:.02em;height:.4em}
+.process-grid .pencil-underline>.pencil-svg .pencil-a,
+.terms-extra .pencil-underline>.pencil-svg .pencil-a{stroke-width:1.7}
+.process-grid .pencil-underline>.pencil-svg .pencil-b,
+.terms-extra .pencil-underline>.pencil-svg .pencil-b{stroke-width:1.05;opacity:.45}
+
+@media (max-width:640px){
+  /* keep the hero oval clear of the second line on small screens */
+  .hero-slogan .pencil-circle>.pencil-svg{top:-.13em;height:calc(100% + .08em)}
+  /* give the big serif numerals a little more air on narrow screens */
+  .proof-metric .pencil-circle>.pencil-svg{left:-.31em;top:-.1em;width:calc(100% + .62em);height:calc(100% + .1em)}
+}
+@media (max-width:600px){
+  .rate-feature .pencil-circle>.pencil-svg{left:-.24em;top:-.1em;width:calc(100% + .48em);height:calc(100% + .14em)}
+}
