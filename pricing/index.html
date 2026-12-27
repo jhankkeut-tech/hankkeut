@@ -30,9 +30,11 @@
 <link rel="stylesheet" href="blog-layout-guide.css">
 <link rel="stylesheet" href="pricing-v2.css">
 <link rel="stylesheet" href="../pencil-highlights.css">
+<link rel="stylesheet" href="../readability-compare.css?v=20261227">
 <script defer src="../namecard-preview.js"></script>
 <script defer src="contact.js"></script>
 <script defer src="order-form.js"></script>
+<script defer src="../compare-zoom.js?v=20261227"></script>
 </head>
 <body class="pricing-page" data-season="daily">
 <div class="shell">
@@ -60,6 +62,7 @@
       <p class="rate-vat-note">모든 표기 금액은 부가세 별도입니다.</p>
     </div>
     <nav class="rate-jumps" aria-label="서비스별 단가 바로가기">
+      <a href="#compare">한눈에 비교 <span>인스타 / 블로그 비교표 · 전·후 변화</span></a>
       <a href="#instagram">Instagram <span>인스타그램 관리</span></a>
       <a href="#blog">Naver Blog <span>블로그 관리 · 세팅</span></a>
       <a href="#order">Order Form <span>간편 문의 · 주문 양식</span></a>
@@ -70,6 +73,108 @@
       <li><strong>꼭 필요한 구성만</strong><p>불필요한 영업·관리 비용을 빼고 콘텐츠 제작에 집중했습니다.</p></li>
     </ul>
   </section>
+<section class="pricing-compare" id="compare" aria-labelledby="compare-title">
+  <div class="pc-head">
+    <p class="pc-kicker">COMPARE AT A GLANCE</p>
+    <h2 id="compare-title">한눈에 비교<span>.</span></h2>
+    <p class="pc-desc">링크 타고 들어가지 않아도 괜찮아요. 실제로 이렇게 달라지고, 얼마인지 이 화면에서 바로 비교해 보세요.</p>
+  </div>
+  <div class="pc-block">
+    <div class="pc-block-head">
+      <h3 class="pc-sub-title">실제 변화 · BEFORE → AFTER</h3>
+      <p class="pc-block-note">A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 · 상호·담당자·연락처는 모자이크 처리</p>
+    </div>
+    <figure class="ba-showcase pc-showcase">
+      <div class="ba-showcase-frame">
+        <img src="../autotrade_before_after_card.png" width="2400" height="1440" loading="eager" decoding="async" alt="A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 BEFORE·AFTER 비교. 왼쪽은 모자이크 처리된 기존 PC 대문, 오른쪽은 브랜드 컬러와 상담 동선을 적용한 리뉴얼 PC 대문 시안. 업체명·담당자·연락처는 모자이크 및 010-XXXX-XXXX로 익명화.">
+      </div>
+      <figcaption>
+        <span><b>BEFORE</b> 기존 PC 대문(모자이크 처리) <span class="ba-fig-arrow" aria-hidden="true">→</span> <b>AFTER</b> 리뉴얼 PC 대문 시안<br><small>A 모빌리티 컴퍼니(가명) · 개인정보 모자이크 처리</small></span>
+        <button class="zoom-btn" type="button" data-zoom-src="../autotrade_before_after_card.png" data-zoom-alt="A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 BEFORE·AFTER 비교 카드 크게 보기" data-zoom-title="A 모빌리티 컴퍼니(가명) · PC 대문 BEFORE / AFTER">크게 보기 ↗</button>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="pc-block">
+    <div class="pc-block-head">
+      <h3 class="pc-sub-title">한눈에 보는 패키지 비교표</h3>
+      <p class="pc-table-vat">모든 표기 금액은 <strong>부가세 별도</strong>입니다.</p>
+    </div>
+    <div class="pc-table-scroll">
+    <table class="pkg-table">
+      <caption class="sr-only">인스타그램 월간 관리와 네이버 블로그 월간 관리·초기 세팅 패키지의 가격, 제공 횟수, 초기 세팅 혜택, 수정 횟수, 추천 대상 비교</caption>
+      <thead>
+        <tr>
+          <th scope="col">구분</th>
+          <th scope="col">인스타그램 관리<small>릴스 · 카드뉴스 월간 운영</small></th>
+          <th scope="col">네이버 블로그 관리<small>월간 운영 · 초기 세팅 패키지</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">월 이용료</th>
+          <td data-col="인스타그램">
+            <p class="pkg-main"><b>10 ~ 35만 원</b><span>/ 월</span></p>
+            <ul class="pkg-chips">
+              <li>카드뉴스 <b>10만</b></li>
+              <li>릴스 BASIC <b>20만</b></li>
+              <li class="is-best"><em>BEST</em>릴스+카드뉴스 BASIC <b>25만</b></li>
+              <li>릴스 STANDARD <b>30만</b></li>
+              <li>릴스+카드뉴스 STANDARD <b>35만</b></li>
+            </ul>
+          </td>
+          <td data-col="네이버 블로그">
+            <p class="pkg-main"><b>10 · 20만 원</b><span>/ 월</span></p>
+            <ul class="pkg-chips">
+              <li>기본 관리 <b>10만</b> <small>주 1회 · 4건</small></li>
+              <li>집중 관리 <b>20만</b> <small>주 2회 · 8건</small></li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">제공 횟수 <small>4주 기준</small></th>
+          <td data-col="인스타그램">
+            <p class="pkg-lead">총 <b>4 ~ 16건</b></p>
+            <p class="pkg-sub">릴스 주 2~3회(8~12건) · 카드뉴스 주 1회(4건)</p>
+          </td>
+          <td data-col="네이버 블로그">
+            <p class="pkg-lead">총 <b>4 ~ 8건</b></p>
+            <p class="pkg-sub">기본 주 1회(4건) · 집중 주 2회(8건)</p>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">포함 범위</th>
+          <td data-col="인스타그램"><p class="pkg-sub">기획 · 영상 편집/자막 · 카드뉴스 디자인 · 본문/해시태그 · 업로드</p></td>
+          <td data-col="네이버 블로그"><p class="pkg-sub">검색 키워드 기획 · 원고 작성 · 이미지 배치 · 발행</p></td>
+        </tr>
+        <tr>
+          <th scope="row">초기 세팅 혜택</th>
+          <td data-col="인스타그램"><p class="pkg-sub pkg-none">없음</p></td>
+          <td data-col="네이버 블로그" class="is-hl">
+            <p class="pkg-lead">초기 세팅 패키지 <b>단독 3만 원</b></p>
+            <p class="pkg-sub">개별 정가 합계 15만 원 상당(대문 디자인 + 기초 세팅 + 인터페이스) → 월간 관리 계약 시 프로모션 <span class="pencil pencil-circle pencil-burgundy"><span class="pencil-word">무료</span><svg class="pencil-svg" viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M126 6C70 2 10 20 5 50C0 80 56 97 122 97C188 97 237 78 236 50C235 22 186 3 124 3C104 3 86 5 70 10"/><path class="pencil-b" d="M118 10C66 12 16 30 12 54C8 79 60 92 124 92C186 92 232 74 230 49C228 25 180 8 122 9C106 9 90 11 78 15"/></svg></span>(0원)</p>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">수정 횟수</th>
+          <td data-col="인스타그램"><p class="pkg-sub"><b>기본 시안 수정 1회 포함</b> · 초과 수정은 별도 협의(추가 비용)</p></td>
+          <td data-col="네이버 블로그"><p class="pkg-sub"><b>기본 시안 수정 1회 포함</b> · 초과 수정은 별도 협의(추가 비용)</p></td>
+        </tr>
+        <tr>
+          <th scope="row">이런 분께 추천</th>
+          <td data-col="인스타그램"><p class="pkg-sub">영상과 메뉴·이벤트 공지를 함께 운영할 사장님</p></td>
+          <td data-col="네이버 블로그"><p class="pkg-sub">검색 유입으로 꾸준히 소개 글을 쌓고 싶은 사장님</p></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="pc-table-note">초기 세팅 3종 = 대문 디자인(PC·모바일 대문) + 기초 세팅(프로필·소개글·카테고리) + 인터페이스(PC·모바일 레이아웃·상담 위젯). 월간 운영은 1개월 단위 가능 · 4주 기준입니다.</p>
+    <div class="pc-actions">
+      <a class="section-ask-btn" href="#order">주문 양식으로 문의하기</a>
+      <a class="outline-btn" href="#instagram">인스타그램 단가 자세히</a>
+      <a class="outline-btn" href="#blog">네이버 블로그 단가 자세히</a>
+    </div>
+  </div>
+</section>
 <section class="marketer-intro" aria-labelledby="marketer-title">
   <div class="marketer-image"><span class="hankkeut-avatar" role="img" aria-label="한끗 픽셀 캐릭터"></span></div>
   <div class="marketer-copy"><h2 id="marketer-title">직접 기획하고 만드는 마케터, 한끗입니다.</h2>
@@ -364,5 +469,9 @@
 <footer class="footer"><span>© J&amp;Hankkeut · 해자</span><a href="../archive/">작업물 모음집</a><a href="../">포트폴리오 돌아가기</a></footer>
 </div>
 <div class="order-toast" id="order-toast" role="status" aria-live="polite"></div>
+<dialog class="zoom-dialog" id="zoom-dialog" aria-labelledby="zoom-title">
+  <div class="zoom-dialog-head"><h2 id="zoom-title">크게 보기</h2><p class="zoom-hint">좌우로 밀어서 확대해 보세요</p><button type="button" class="zoom-close" aria-label="크게 보기 닫기">×</button></div>
+  <div class="zoom-scroll"><img alt=""></div>
+</dialog>
 </body>
 </html>
