@@ -116,3 +116,4 @@
 .pricing-growth-action{font-size:.85rem;font-weight:800;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .pricing-growth-proof:hover{outline:2px solid #d6a849;outline-offset:2px}
 @media(max-width:650px){.pricing-growth-proof{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:12px}.pricing-growth-action{grid-column:1/-1}.pricing-growth-proof small{font-size:.79rem}.pricing-growth-proof>div>span{font-size:.72rem}.pricing-growth-proof strong{font-size:clamp(1.25rem,5vw,1.8rem)}}
+.rate-vat-note{display:inline-block;margin:14px 0 0;padding:4px 11px;border:1px solid var(--line);background:#fbf8f2;color:var(--burgundy);font-size:.86rem;font-weight:750;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
