@@ -84,10 +84,7 @@
 .mc-card figcaption b{color:var(--burgundy);font-weight:900;margin-right:7px}
 .mc-card figcaption small{display:block;margin-top:2px;font-size:.82rem;font-weight:600;color:#55515c;line-height:1.55}
 
-/* ---------- 기술 점검 분리 안내 · 각주 ---------- */
-.mc-note{margin:20px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--ink);background:#fffdf9;border-radius:2px}
-.mc-note h4{margin:0 0 5px;font-size:1rem;line-height:1.4;letter-spacing:-.03em;font-weight:900;color:var(--ink)}
-.mc-note p{margin:0;font-size:.9rem;line-height:1.65;color:#474b5b;word-break:keep-all}
+/* ---------- 각주 ---------- */
 .mc-footnote{margin:14px 0 0}
 
 @media(max-width:820px){
