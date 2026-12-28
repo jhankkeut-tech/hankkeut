@@ -58,6 +58,7 @@
 .growth-latest{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
 .growth-latest figure{margin:0;min-width:0;background:#f9f7f4;color:#17213c;padding:8px;border:1px solid #e4d9c9;display:flex;flex-direction:column}
 .growth-latest img{display:block;width:100%;height:auto;background:#fff}
+.growth-latest .growth-latest-main img{background:transparent}
 .growth-latest figcaption{padding:9px 5px 5px;font-size:.85rem;font-weight:750;line-height:1.5;word-break:keep-all}
 .growth-latest-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .blog-growth.is-animating .growth-stat{animation:growth-stat-in .55s cubic-bezier(.2,.8,.2,1) both}
