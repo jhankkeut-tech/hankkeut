@@ -240,3 +240,31 @@
 @media(max-width:360px){
   .rate-amount.is-promo strong{font-size:2.3rem}
 }
+
+/* ---------- 홈페이지 단순 유지보수 (별도 운영 · 월 7만 원) ---------- */
+.pricing-page .rate-row:not(.has-media) .rate-main{flex:1;min-width:0}
+.pc-addon{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;
+  margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--burgundy);
+  background:#fbf8f2;border-radius:2px;
+}
+.pc-addon-copy{min-width:0;flex:1 1 320px}
+.pc-addon-kicker{margin:0 0 3px;font-size:.76rem;font-weight:850;letter-spacing:.08em;color:var(--burgundy)}
+.pc-addon-title{margin:0;font-size:1.05rem;font-weight:850;color:var(--ink);line-height:1.45;letter-spacing:-.03em;word-break:keep-all}
+.pc-addon-title b{color:var(--burgundy);font-weight:950}
+.pc-addon-title small{margin-left:6px;font-size:.84rem;font-weight:700;color:#55515c}
+.pc-addon-desc{margin:5px 0 0;font-size:.88rem;line-height:1.6;color:#3f4452;word-break:keep-all}
+.pc-addon .outline-btn{background:#fffdf9;white-space:nowrap;flex:none}
+.pc-addon .outline-btn:hover{background:var(--burgundy);color:#fff}
+.web-scope-note{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 0;padding:12px 15px;
+  border:1px solid var(--line);border-left:3px solid var(--burgundy);background:#fbf8f2;
+  font-size:.9rem;line-height:1.65;color:#424b57;word-break:keep-all;
+}
+.web-scope-note b{flex:none;color:var(--burgundy);font-weight:850}
+@media(max-width:600px){
+  .pc-addon{padding:12px 13px}
+  .pc-addon-title small{display:block;margin:3px 0 0}
+  .pc-addon .outline-btn{width:100%}
+  .web-scope-note{padding:10px 12px;font-size:.86rem}
+}
