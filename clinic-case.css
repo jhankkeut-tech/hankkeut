@@ -1,0 +1,219 @@
+/* ============================================================
+   Hospital & Care. — 병원 관련 · 자연방한의원(@fornaturemedi) 포트폴리오 (2026-12-28)
+   · 공개용 쇼케이스만 담습니다: 캐릭터·시리즈 5종, 인스타그램 지표,
+     채널A 《우리동네 셀럽 1%의 비밀》 방송 스케치 홍보 릴스.
+   · 제안·예약·계약 정보 및 별도 제안 페이지로의 링크는 두지 않습니다.
+   ============================================================ */
+
+.clinic-section{scroll-margin-top:24px;background:linear-gradient(180deg,rgba(231,199,124,.18),rgba(231,199,124,0) 58%)}
+.clinic-title{margin-bottom:26px}
+.clinic-title .clinic-kicker{
+  margin:0 0 10px;max-width:none;color:var(--burgundy);
+  font-size:clamp(.9rem,1.35vw,1.05rem);font-weight:850;letter-spacing:.01em;line-height:1.6;
+  word-break:keep-all;
+}
+
+/* ---------- Client + Instagram metrics ---------- */
+.clinic-overview{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.clinic-client{
+  min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:11px;
+  background:#fbf8f2;border:1px solid var(--line);border-top:4px solid var(--burgundy);
+  padding:clamp(18px,2.4vw,28px);
+}
+.clinic-badge{
+  display:inline-flex;align-items:center;margin:0;padding:5px 10px;border-radius:2px;
+  background:var(--burgundy);color:#fffaf3;font-size:.82rem;font-weight:850;letter-spacing:.01em;line-height:1.35;
+}
+.clinic-client-name{
+  margin:0;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.14;letter-spacing:-.055em;font-weight:950;color:var(--ink);
+}
+.clinic-client-name small{
+  display:inline-block;margin-left:.3em;font-size:clamp(.78rem,1.1vw,.95rem);font-weight:800;letter-spacing:0;
+  color:var(--burgundy);vertical-align:baseline;white-space:nowrap;
+}
+.clinic-client-desc{margin:0;font-size:.98rem;line-height:1.74;color:#3f4452;word-break:keep-all}
+
+.clinic-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;min-width:0}
+.clinic-metric{
+  min-width:0;display:flex;flex-direction:column;gap:6px;
+  background:var(--card);border:1px solid var(--line);border-top:3px solid var(--burgundy);
+  padding:15px 16px 17px;
+}
+.clinic-metric dt{font-size:.86rem;font-weight:750;line-height:1.35;color:#3f4452}
+.clinic-metric dd{
+  margin:0;color:var(--burgundy);font-weight:950;letter-spacing:-.06em;line-height:1.05;
+  font-variant-numeric:tabular-nums;white-space:nowrap;font-size:clamp(1.7rem,2.5vw,2.45rem);
+}
+.clinic-metric dd small{font-size:.5em;font-weight:900;letter-spacing:-.03em;margin-left:.06em}
+.clinic-metric-wide{grid-column:1/-1}
+.clinic-post-views{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .3em;font-size:clamp(1.55rem,2.4vw,2.3rem)!important}
+.clinic-post-views b{font-weight:950}
+.clinic-post-views .clinic-dot{color:var(--burgundy);opacity:.5;font-weight:800;font-size:.72em}
+.clinic-post-views small{font-size:.46em;font-weight:900;letter-spacing:-.03em}
+.clinic-metric-note{margin:11px 0 0;font-size:.85rem;line-height:1.65;color:#54505c;word-break:keep-all}
+
+/* ---------- Shared showcase card ---------- */
+.clinic-work{
+  margin-top:16px;min-width:0;background:#fbf8f2;border:1px solid var(--line);border-top:4px solid var(--burgundy);
+  padding:clamp(16px,2.4vw,30px);
+}
+.clinic-work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}
+.clinic-work-kicker{margin:0 0 8px;color:var(--burgundy);font-size:.8rem;font-weight:850;letter-spacing:.1em;line-height:1.4}
+.clinic-work h3{
+  margin:0;font-size:clamp(1.5rem,2.9vw,2.4rem);line-height:1.24;letter-spacing:-.05em;font-weight:950;color:var(--ink);
+}
+.clinic-work-lead{margin:0;max-width:30em;font-size:.95rem;line-height:1.65;color:#424b57;word-break:keep-all}
+
+.clinic-zoom{
+  position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);
+  background:#faf5ec;overflow:hidden;cursor:zoom-in;border-radius:2px;
+}
+.clinic-zoom img{display:block;width:100%;height:auto;max-width:100%}
+.clinic-zoom .clinic-plus{
+  position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:#17213ce6;color:#fff;font-size:1.15rem;font-weight:750;line-height:1;pointer-events:none;
+  transition:background .18s;
+}
+.clinic-zoom:hover .clinic-plus,.clinic-zoom:focus-visible .clinic-plus{background:var(--burgundy)}
+
+/* ---------- 01 Character & series ---------- */
+.clinic-character-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(14px,2.2vw,28px);align-items:center}
+.clinic-duo{margin:0;min-width:0}
+.clinic-duo figcaption{margin-top:9px;font-size:.9rem;line-height:1.55;color:#424b57;word-break:keep-all}
+.clinic-duo figcaption b{color:var(--burgundy);font-weight:850}
+.clinic-character-copy{min-width:0}
+.clinic-character-copy>p{margin:0 0 15px;font-size:1rem;line-height:1.8;color:#3f4452;word-break:keep-all}
+.clinic-character-copy>p b{color:var(--burgundy);font-weight:850}
+.clinic-points{display:grid;gap:9px;margin:0;padding-top:13px;border-top:1px solid var(--line)}
+.clinic-points>div{display:grid;grid-template-columns:6.9em minmax(0,1fr);gap:8px;align-items:start}
+.clinic-points dt{font-size:.86rem;font-weight:850;line-height:1.62;color:var(--burgundy);white-space:nowrap}
+.clinic-points dd{margin:0;font-size:.93rem;line-height:1.62;color:#3f4452;word-break:keep-all}
+
+.clinic-series-title{
+  display:flex;align-items:center;gap:9px;margin:24px 0 12px;
+  font-size:1.05rem;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.4;
+}
+.clinic-series-title::before{content:"";flex:none;width:9px;height:9px;background:var(--burgundy);transform:rotate(45deg)}
+.clinic-series{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.clinic-series li{min-width:0}
+.clinic-series figure{margin:0;display:flex;flex-direction:column;height:100%}
+.clinic-series figcaption{
+  display:flex;align-items:baseline;gap:7px;padding:10px 2px 0;
+  font-size:.93rem;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all;
+}
+.clinic-series figcaption span{flex:none;color:var(--burgundy);font-size:.8rem;font-weight:900;letter-spacing:.03em}
+
+/* ---------- 02 Broadcast sketch ---------- */
+.clinic-broadcast-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.clinic-reel{margin:0;min-width:0;width:100%;max-width:320px;justify-self:center;display:flex;flex-direction:column}
+.clinic-reel video{
+  display:block;width:100%;height:auto;aspect-ratio:9/16;background:#121a2e;
+  border:1px solid var(--line);border-radius:2px;
+}
+.clinic-reel figcaption{margin-top:8px;font-size:.82rem;line-height:1.5;color:#54505c;text-align:center;word-break:keep-all}
+.clinic-onair{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:6px 12px;border-radius:999px;
+  background:var(--burgundy);color:#fffaf3;font-size:.84rem;font-weight:850;letter-spacing:.01em;line-height:1.3;white-space:nowrap;
+  box-shadow:0 5px 14px rgba(117,30,49,.22);
+}
+.clinic-onair-dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#ffd9e0}
+.clinic-onair-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #ffd9e0;opacity:0}
+.clinic-onair-sep{opacity:.7}
+.clinic-broadcast-copy{min-width:0}
+.clinic-broadcast-tag{
+  display:inline-flex;align-items:center;margin:0 0 10px;padding:4px 10px;border-radius:2px;
+  background:var(--burgundy);color:#fffaf3;font-size:.8rem;font-weight:850;letter-spacing:.02em;line-height:1.4;
+}
+.clinic-broadcast h3{font-size:clamp(1.55rem,3vw,2.45rem)}
+.clinic-broadcast-desc{margin:14px 0 15px;font-size:1rem;line-height:1.78;color:#3f4452;word-break:keep-all;max-width:40em}
+.clinic-broadcast .clinic-points{padding-top:13px}
+.clinic-compliance{
+  margin:14px 0 0;padding:11px 13px;border-left:3px solid var(--burgundy);background:#f7efe2;
+  font-size:.88rem;line-height:1.68;color:#3f4452;word-break:keep-all;
+}
+.clinic-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;min-height:48px;padding:10px 18px;
+  border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#fff;
+  font-weight:800;font-size:.95rem;line-height:1.3;transition:background .18s,border-color .18s;
+}
+.clinic-cta:hover,.clinic-cta:focus-visible{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .clinic-series{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .clinic-overview{grid-template-columns:minmax(0,1fr)}
+  .clinic-character-grid{grid-template-columns:minmax(0,1fr)}
+  .clinic-duo{max-width:620px}
+  .clinic-work-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .clinic-broadcast-grid{grid-template-columns:minmax(0,1fr)}
+  .clinic-reel{max-width:300px}
+}
+@media(max-width:560px){
+  .clinic-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clinic-metric:nth-child(3){grid-column:1/-1}
+  .clinic-metric{padding:14px 14px 16px}
+  .clinic-metric dd{font-size:1.9rem}
+  .clinic-post-views{font-size:1.62rem!important}
+  .clinic-series{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clinic-series li:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
+  .clinic-points>div{grid-template-columns:1fr;gap:2px}
+  .clinic-series-title{margin-top:20px}
+  .clinic-reel{max-width:280px}
+  .clinic-cta{width:100%}
+}
+
+/* ============================================================
+   Motion polish (2026-12-28)
+   · scroll-reveal: fade-up + slight scale-in (clinic-motion.js adds
+     .clinic-reveal-ready → .clinic-reveal-in via IntersectionObserver)
+   · header children stagger once main.js adds .geo-in to .clinic-title
+   · KPI count-up is driven by clinic-motion.js on .clinic-num
+   · ON AIR dot pulse, gentle 자연이 float, soft card hover/tap lift
+   ============================================================ */
+.clinic-reveal-ready:not(.clinic-reveal-in){opacity:0;transform:translateY(22px) scale(.975)}
+.clinic-reveal-in{animation:clinicReveal .72s var(--clinic-delay,0s) cubic-bezier(.18,.85,.3,1.08) backwards}
+@keyframes clinicReveal{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.clinic-title.geo-in .clinic-kicker{animation:clinicFadeUp .6s .04s cubic-bezier(.2,.85,.3,1.05) backwards}
+.clinic-title.geo-in h2{animation:clinicFadeUp .68s .12s cubic-bezier(.2,.85,.3,1.05) backwards}
+.clinic-title.geo-in>p{animation:clinicFadeUp .68s .22s cubic-bezier(.2,.85,.3,1.05) backwards}
+@keyframes clinicFadeUp{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.clinic-onair-dot{animation:clinicDotBlink 1.8s ease-in-out infinite}
+.clinic-onair-dot::after{animation:clinicDotRing 1.8s ease-out infinite}
+@keyframes clinicDotBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.86)}}
+@keyframes clinicDotRing{0%{transform:scale(.55);opacity:.9}75%,100%{transform:scale(1.55);opacity:0}}
+
+.clinic-duo .clinic-zoom{animation:clinicFloat 5.4s 1s ease-in-out infinite alternate}
+@keyframes clinicFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+
+.clinic-zoom{transition:transform .3s cubic-bezier(.2,.7,.25,1),border-color .25s,box-shadow .25s}
+.clinic-zoom img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.clinic-metric{transition:transform .26s cubic-bezier(.2,.7,.25,1),box-shadow .26s,border-color .26s}
+.clinic-series li figure{transition:transform .26s cubic-bezier(.2,.7,.25,1)}
+@media(hover:hover) and (pointer:fine){
+  .clinic-metric:hover{transform:translateY(-4px);border-color:rgba(117,30,49,.42);box-shadow:0 10px 22px rgba(117,30,49,.13)}
+  .clinic-series li:hover figure{transform:translateY(-4px)}
+  .clinic-series li:hover .clinic-zoom{border-color:var(--burgundy);box-shadow:0 10px 22px rgba(117,30,49,.16)}
+  .clinic-series li:hover .clinic-zoom img{transform:scale(1.035)}
+  .clinic-duo .clinic-zoom:hover{border-color:var(--burgundy);box-shadow:0 12px 24px rgba(117,30,49,.16)}
+  .clinic-duo .clinic-zoom:hover img{transform:scale(1.03)}
+}
+@media(hover:none){
+  .clinic-metric:active{transform:translateY(-2px);border-color:rgba(117,30,49,.42);box-shadow:0 7px 16px rgba(117,30,49,.12)}
+  .clinic-series li:active figure{transform:translateY(-2px)}
+  .clinic-series li:active .clinic-zoom{border-color:var(--burgundy)}
+  .clinic-duo .clinic-zoom:active img{transform:scale(.985)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .clinic-reveal-ready:not(.clinic-reveal-in){opacity:1!important;transform:none!important}
+  .clinic-reveal-in,.clinic-title.geo-in .clinic-kicker,.clinic-title.geo-in h2,.clinic-title.geo-in>p{animation:none!important}
+  .clinic-onair-dot,.clinic-onair-dot::after{animation:none!important;opacity:1!important;transform:none!important}
+  .clinic-onair-dot::after{display:none}
+  .clinic-duo .clinic-zoom{animation:none!important;transform:none!important}
+  .clinic-metric,.clinic-series li figure,.clinic-zoom,.clinic-zoom img{transition:none!important}
+  .clinic-metric:hover,.clinic-metric:active,.clinic-series li:hover figure,.clinic-series li:active figure,.clinic-zoom:hover img,.clinic-duo .clinic-zoom:hover img{transform:none!important}
+}

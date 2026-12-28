@@ -5,6 +5,7 @@
 > v2.2(2026-12-27): 전체 가독성 점검(본문·캡션 최소 12px, 회색 텍스트 대비·행간 보완) + 홈·단가표에 링크 없이 바로 보는 BEFORE/AFTER 비교(홈 비교 섹션 `readability-compare.css` · 단가표 변화 쇼케이스 · 인스타/블로그 패키지 비교표 · 확대 보기 `compare-zoom.js`) 추가.
 > v2.3(2026-12-28): 단가표에 홈페이지 단순 유지보수(월 7만 원 · 월 4건 내외 · 4주 기준 · 부가세 별도) 항목 추가 — 비교표 하단 별도 운영 안내, Website 섹션, 주문 양식 선택 옵션, 작업 안내·FAQ 반영.
 > v2.4(2026-12-28): 아카이브(`/archive/`)에 **A 모빌리티(가명) · 자동차 리스·렌트 홈페이지 배너 리뉴얼 BEFORE → AFTER** 케이스 스터디 섹션(`#before-after` · `#mobility-case`) 추가 — 메인 히어로·하단 배너 비교 시트 2장, BEFORE/AFTER 비교 카드, 최종 리뉴얼 배너 세트 갤러리(`archive/assets/mobility/` 6장, `archive/mobility-case.css`). 홈 BEFORE/AFTER 섹션에 사례 링크 1개 추가.
+> v2.5(2026-12-28): 메인 포트폴리오에 **병원 관련 · 한끗 마케터 — 자연방한의원(@fornaturemedi)** 쇼케이스 섹션(`#clinic`, `clinic-case.css`, `assets/jayeon-work/`) 추가 — 자연이·원장님 캐릭터 투샷과 시리즈 캐릭터 5종, 인스타그램 공개 지표, 채널A 《우리동네 셀럽 1%의 비밀》 방송 스케치 홍보 릴스(36초) 인라인 플레이어. 공개 가능한 포트폴리오 내용만 담았습니다.
 
 2026-12-26 공개 포트폴리오 최종 수정본(버전 24) + 별도 인터랙티브 명함 페이지를 합친 Vercel 정적 사이트입니다.
 
@@ -23,6 +24,7 @@
 - /archive/assets/ : 제공 이미지 및 로컬 동영상
 - /thumbs/ : 한끗 블로그 실제 발행 글 대표 사진(썸네일) 14장
 - /assets/og-jnhankkeut.png : 링크 공유(Open Graph / Twitter) 대표 이미지 1200×630
+- /assets/jayeon-work/ : 병원 관련 · 자연방한의원 쇼케이스 이미지·방송 스케치 릴스(웹 최적화)
 
 ## 참고
 - HTML/CSS/JS와 기존 프로젝트의 로컬 이미지, MP4, GIF를 모두 포함했습니다. 별도 글꼴 파일을 사용하지 않으며 각 기기의 시스템 글꼴(Arial, Apple SD Gothic Neo, Noto Sans KR 등)을 사용합니다.
