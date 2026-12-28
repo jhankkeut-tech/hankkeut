@@ -68,3 +68,13 @@
 @keyframes growth-stat-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.growth-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.growth-latest{grid-template-columns:1fr;gap:12px;margin-top:12px}}
 @media(max-width:600px){.growth-stats{gap:8px;margin-bottom:12px}.growth-stat{padding:11px 10px 12px}.growth-stat-label{font-size:.72rem}.growth-stat-value{font-size:clamp(1.5rem,7.4vw,2.05rem)}.growth-stat-meta{font-size:.7rem;line-height:1.45}.growth-latest{gap:9px;margin-top:9px}.growth-latest figure{padding:6px}.growth-latest figcaption{font-size:.78rem;padding:8px 4px 4px}.growth-latest-phones{gap:9px}}
+/* 2026.12.29 SuperMembers influencer ranking */
+.growth-stat.is-supermembers{border-color:#e5b86e;background:#ffffff12}
+.growth-ranking.is-supermembers{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+.growth-ranking.is-supermembers figure{width:100%;max-width:300px;justify-self:center;padding:6px 6px 4px}
+.growth-ranking.is-supermembers figcaption{padding:8px 2px 2px;font-size:.8rem;font-weight:750;line-height:1.45;color:#17213c;word-break:keep-all}
+.growth-ranking p b{color:#f7d795;font-weight:850}
+.blog-growth.is-animating .growth-stat:nth-of-type(5){animation-delay:.32s}
+@media(min-width:901px){.growth-stat.is-supermembers{grid-column:1/-1;flex-direction:row;align-items:center;gap:18px;padding:12px 18px}.growth-stat.is-supermembers .growth-stat-value{font-size:clamp(1.5rem,2.4vw,2.1rem)}.growth-stat.is-supermembers .growth-stat-meta{margin:0 0 0 auto;text-align:right}}
+@media(max-width:900px){.growth-stat.is-supermembers{grid-column:1/-1}.growth-ranking.is-supermembers{grid-template-columns:1fr}}
+@media(max-width:600px){.growth-ranking.is-supermembers figure{max-width:280px}}
