@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HANKKEUT · 2027 — Pick a view | 한끗 3D 레트로 카메라 쇼케이스</title>
+<meta name="description" content="한끗(HANKKEUT)의 작업 네 컷을 고르고 셔터를 누르면 엽서로 인쇄되는 인터랙티브 3D 레트로 카메라 쇼케이스. BLOG · MEDICAL · BRANDING · SHORTFORM.">
+<meta name="theme-color" content="#2258cf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HANKKEUT · 2027">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="HANKKEUT · 2027 — Pick a view">
+<meta property="og:description" content="네 가지 장면을 고르고 셔터를 누르면 엽서가 인쇄되는 한끗의 인터랙티브 3D 레트로 카메라 쇼케이스.">
+<meta property="og:url" content="https://jhankkeut-tech.github.io/hankkeut/3d/">
+<meta property="og:image" content="https://jhankkeut-tech.github.io/hankkeut/assets/og-jnhankkeut.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20270101a">
+</head>
+<body>
+
+<!-- Sky: gradient, clouds, sun flare, rainbow lens flare -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-rainbow"></div>
+  <div class="sky-clouds">
+    <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+    <i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i>
+    <i class="cloud c7"></i>
+  </div>
+  <div class="sky-sun"></div>
+  <div class="sky-streak"></div>
+  <div class="sky-vignette"></div>
+</div>
+
+<!-- 3D stage -->
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<!-- CSS/SVG fallback shown only when WebGL is unavailable -->
+<img class="fallback-cam" id="fallbackCam" src="fallback-camera.svg" alt="" aria-hidden="true" hidden>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="한끗 HANKKEUT 메인으로">
+    <span class="brand-sun" aria-hidden="true">✳</span><span class="brand-word">HANKKEUT</span>
+  </a>
+  <nav class="mini-nav" aria-label="쇼케이스 메뉴">
+    <button type="button" class="nav-link" id="navCamera">Camera</button>
+    <button type="button" class="nav-link" id="navWork">Work</button>
+    <button type="button" class="nav-prints" id="openPrints" aria-haspopup="dialog" aria-controls="deck">My prints <span class="count" id="printCount">0</span></button>
+  </nav>
+  <a class="back-main" href="../">← Main</a>
+</header>
+
+<main class="layout">
+  <section class="panel" id="panel" aria-label="Pick a view — 작업 고르기">
+    <p class="eyebrow"><span class="eyebrow-no">01</span> / PORTFOLIO · 2027</p>
+    <h1 class="title">Pick a <span class="title-em">view</span></h1>
+    <p class="lede">네 가지 장면 중 하나를 고르고, 셔터를 누르면 엽서가 인쇄돼요.</p>
+
+    <div class="stage-gap" id="stageGap" aria-hidden="true"></div>
+
+    <div class="views" id="views" role="tablist" aria-label="작업 장면 네 가지">
+      <button class="view is-active" type="button" role="tab" aria-selected="true" data-view="blog" aria-label="BLOG — 한끗 블로그, 노출점수 92.8점">
+        <span class="view-thumb"><img src="../proof/blog-reviewnote-score-2026-12-31.webp" alt="" width="646" height="497" loading="lazy" decoding="async"></span>
+        <span class="view-meta"><b>BLOG</b><small>92.8점</small></span>
+        <span class="view-check" aria-hidden="true">✓</span>
+        <span class="view-stamp" aria-hidden="true">PRINTED</span>
+      </button>
+      <button class="view" type="button" role="tab" aria-selected="false" data-view="medical" aria-label="MEDICAL — 자연방한의원 Vol. 1">
+        <span class="view-thumb"><img src="../assets/jayeon-work/director-duo.webp" alt="" width="866" height="677" loading="lazy" decoding="async"></span>
+        <span class="view-meta"><b>MEDICAL</b><small>1,235명</small></span>
+        <span class="view-check" aria-hidden="true">✓</span>
+        <span class="view-stamp" aria-hidden="true">PRINTED</span>
+      </button>
+      <button class="view" type="button" role="tab" aria-selected="false" data-view="branding" aria-label="BRANDING — J and Hankkeut, Haeja">
+        <span class="view-thumb"><img src="../assets/logo-badges/jhh-burgundy.webp" alt="" width="520" height="464" loading="lazy" decoding="async"></span>
+        <span class="view-meta"><b>BRANDING</b><small>A to Z</small></span>
+        <span class="view-check" aria-hidden="true">✓</span>
+        <span class="view-stamp" aria-hidden="true">PRINTED</span>
+      </button>
+      <button class="view" type="button" role="tab" aria-selected="false" data-view="shortform" aria-label="SHORTFORM — 성수 K-TAPAS와 속초 슌 연말 릴스">
+        <span class="view-thumb"><img src="../ktapas-ep01.png" alt="" width="1080" height="1920" loading="lazy" decoding="async"></span>
+        <span class="view-meta"><b>SHORTFORM</b><small>연말 릴스</small></span>
+        <span class="view-check" aria-hidden="true">✓</span>
+        <span class="view-stamp" aria-hidden="true">PRINTED</span>
+      </button>
+    </div>
+
+    <div class="detail" id="detail" aria-live="polite">
+      <div class="detail-head"><span class="detail-tag" id="detailTag">01 / BLOG</span><span class="detail-sub" id="detailSub">HANKKEUT's Diary</span></div>
+      <h2 id="detailTitle">한끗의 기록이 검색에 잡히기까지</h2>
+      <p id="detailDesc">네이버 블로그 'HANKKEUT's Diary'를 직접 운영하며 댓글·이웃·체험단·검색 노출까지 매일 손으로 키웁니다.</p>
+      <div class="chips" id="detailChips">
+        <span class="chip">노출점수 <b>92.8점</b></span>
+        <span class="chip">일 방문자 <b>390명</b></span>
+        <span class="chip">이웃 <b>505명</b></span>
+        <span class="chip">슈퍼멤버스 <b>상위 11.44%</b></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="frame-btn" type="button" id="frameBtn">
+        <span class="frame-label">Frame it</span>
+        <span class="frame-ico" aria-hidden="true">✓</span>
+      </button>
+      <button class="sound-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="셔터 사운드 켜짐 — 누르면 끄기">
+        <span class="sound-ico" aria-hidden="true">🔊</span><span class="sound-label">Sound on</span>
+      </button>
+      <p class="hint">셔터를 누르면 엽서가 인쇄되어 <b>My prints</b>에 쌓여요. 카메라를 직접 눌러도 찰칵!</p>
+    </div>
+    <p class="credit">HANKKEUT · 2027 — Interactive 3D Retro Camera</p>
+  </section>
+</main>
+
+<!-- Postcard printer (film slot) -->
+<div class="printer" id="printer" aria-hidden="true">
+  <div class="eject" id="eject"></div>
+  <div class="slot"><span class="slot-glow"></span></div>
+</div>
+
+<!-- My prints deck viewer -->
+<div class="deck" id="deck" role="dialog" aria-modal="true" aria-labelledby="deckTitle" hidden>
+  <div class="deck-backdrop" data-deck-close></div>
+  <div class="deck-inner">
+    <button class="deck-close" type="button" data-deck-close aria-label="My prints 닫기">✕</button>
+    <p class="deck-eyebrow" id="deckTitle">MY PRINTS · <span id="deckPos">0 / 0</span></p>
+    <div class="deck-stage" id="deckStage"></div>
+    <p class="deck-caption" id="deckCaption"></p>
+    <div class="deck-nav" id="deckNav">
+      <button type="button" class="deck-arrow" id="deckPrev" aria-label="이전 엽서">←</button>
+      <button type="button" class="deck-arrow" id="deckNext" aria-label="다음 엽서">→</button>
+    </div>
+  </div>
+</div>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="loader" id="loader" role="status"><span class="loader-lens" aria-hidden="true"></span><span>Developing film…</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=20270101a" defer></script>
+</body>
+</html>
