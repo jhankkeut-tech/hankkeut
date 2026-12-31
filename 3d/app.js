@@ -1,6 +1,6 @@
-/* HANKKEUT · 2027 — 3D Retro Camera Showcase (UI controller)
-   Classic script: sets up the interface first, then loads scene.js (three.js) dynamically
-   so the page still works when WebGL / the 3D module is unavailable. */
+/* HANKKEUT · 2027 — Pick a view showcase (UI controller)
+   Classic script: wires the interface and the 3D hero stage (hero.js) — no WebGL, no modules.
+   Every feature (view picker, Frame it print, My prints deck, portfolio links) works on its own. */
 (function () {
   'use strict';
 
@@ -53,8 +53,6 @@
 
   // ---- DOM -----------------------------------------------------------------
   var $ = function (id) { return document.getElementById(id); };
-  var canvas = $('scene');
-  var panel = $('panel');
   var stageGap = $('stageGap');
   var viewsEl = $('views');
   var detail = $('detail');
@@ -85,7 +83,6 @@
   var flashEl = $('flash');
   var loader = $('loader');
   var toastEl = $('toast');
-  var fallbackCam = $('fallbackCam');
 
   // ---- State ---------------------------------------------------------------
   var state = { current: 'blog', prints: [], serial: 0, soundOn: true };
@@ -477,52 +474,20 @@
     renderDeck();
   }
 
-  // ---- Scene boot / fallback ----------------------------------------------
+  // ---- Hero boot -----------------------------------------------------------
   function hideLoader() { if (loader) loader.classList.add('is-done'); }
 
-  function positionFallback() {
-    if (!document.documentElement.classList.contains('no-webgl') || !fallbackCam) return;
-    var mobile = isMobile();
-    var w, left, top;
-    if (mobile) {
-      var gr = stageGap.getBoundingClientRect();
-      w = Math.min(gr.width * 0.94, 330);
-      left = gr.left + gr.width / 2 - w / 2;
-      top = gr.top + gr.height / 2 - w * 0.42;
-    } else {
-      var pr = panel.getBoundingClientRect();
-      var avail = Math.max(280, pr.left);
-      w = Math.min(avail * 0.74, window.innerHeight * 0.64, 600);
-      left = avail / 2 - w / 2;
-      top = window.innerHeight / 2 - w * 0.36;
-    }
-    fallbackCam.style.width = w + 'px';
-    fallbackCam.style.left = Math.max(0, left) + 'px';
-    fallbackCam.style.top = Math.max(56, top) + 'px';
-  }
-
-  function enableFallback() {
-    document.documentElement.classList.add('no-webgl');
-    hideLoader();
-    if (fallbackCam) fallbackCam.hidden = false;
-    positionFallback();
-  }
-
-  function bootScene() {
-    if (typeof Promise === 'undefined' || !canvas) { enableFallback(); return; }
-    var p;
-    try { p = import('./scene.js?v=20270101b'); } catch (e) { enableFallback(); return; }
-    p.then(function (mod) {
-      var api = mod.startScene({
-        canvas: canvas,
+  function bootHero() {
+    if (!window.HankkeutHero) { hideLoader(); return; }
+    try {
+      sceneApi = window.HankkeutHero.start({
+        stage: $('heroStage'),
+        gap: stageGap,
         onShutter: function () { frameIt(); },
-        onReady: function () { hideLoader(); },
-        onError: function () { enableFallback(); }
+        onReady: function () { hideLoader(); }
       });
-      if (api) { sceneApi = api; } else { enableFallback(); }
-    }).catch(function () {
-      enableFallback();
-    });
+    } catch (e) { sceneApi = null; }
+    window.setTimeout(hideLoader, 2200);
   }
 
   // ---- Events --------------------------------------------------------------
@@ -560,7 +525,7 @@
   navCamera.addEventListener('click', function () {
     if (sceneApi && sceneApi.pulse) sceneApi.pulse();
     if (isMobile()) window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
-    toast('카메라가 반짝 ✨ 셔터는 Frame it 또는 카메라를 눌러요');
+    toast('한끗이 반짝 ✨ 셔터는 Frame it 또는 한끗을 눌러요');
   });
 
   deck.addEventListener('click', function (e) {
@@ -589,7 +554,9 @@
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(positionFallback, 120);
+    resizeTimer = window.setTimeout(function () {
+      if (sceneApi && sceneApi.refresh) sceneApi.refresh();
+    }, 140);
   });
 
   function init() {
@@ -604,7 +571,7 @@
       imgs[i].addEventListener('error', function () { this.classList.add('no-img'); });
       if (imgs[i].complete && imgs[i].naturalWidth === 0) imgs[i].classList.add('no-img');
     }
-    bootScene();
+    bootHero();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
