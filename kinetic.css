@@ -24,7 +24,7 @@
 
 :root{
   --k-cream:#f9f5eb;--k-burgundy:#721e2c;--k-navy:#141d30;--k-gold:#b48a3e;--k-goldsoft:#e3bd72;
-  --kf:"Kinetic Archivo","Kinetic Noto KR",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --kf:"Pretendard Variable",Pretendard,"Kinetic Noto KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
 }
 
 /* ============================================================

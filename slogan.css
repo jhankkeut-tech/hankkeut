@@ -24,7 +24,7 @@
 }
 .hero-stamp svg{display:block;width:100%;height:100%;overflow:visible}
 .hero-stamp-ring{transform-origin:60px 60px;animation:heroStampTurn 24s linear infinite}
-.hero-stamp text{fill:currentColor;font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9.6px;font-weight:800;letter-spacing:.4px}
+.hero-stamp text{fill:currentColor;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9.6px;font-weight:800;letter-spacing:.4px}
 .hero-stamp-mark{position:absolute;inset:0;display:grid;place-items:center;font-size:1.08rem;line-height:1;color:var(--burgundy)}
 .hero-subline{font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.6;font-weight:650;color:#3e4452;margin:12px 0 20px;word-break:keep-all}
 .hero-subline span{font-weight:700;color:var(--burgundy)}
