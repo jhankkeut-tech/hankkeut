@@ -1,0 +1,171 @@
+/* ============================================================
+   제이앤한끗 홈 · 2027 KINETIC TYPOGRAPHY (2026-12-31)
+   · 2027 메인 카피 (에디토리얼 리듬) + 모션 8종
+     1 Text Reveal · 2 Masking · 3 Infinite Marquee · 4 Scroll-linked Type
+     5 Variable Font · 6 Text Scramble · 7 Sticky Type · 8 Hover Morphing
+   · compact.css 뒤에 로드. 색: cream #f9f5eb · burgundy #721e2c ·
+     navy #141d30 · gold #b48a3e
+   · JS가 없거나 CDN이 막혀도 모든 카피는 기본 상태(보임)로 남습니다.
+   ============================================================ */
+
+/* ---------- 0. variable fonts (self-hosted) ---------- */
+@font-face{
+  font-family:"Kinetic Archivo";
+  src:url("assets/fonts/kinetic-archivo-var.woff2") format("woff2");
+  font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Kinetic Noto KR";
+  src:url("assets/fonts/kinetic-noto-kr-var.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+@property --k-wght{syntax:"<number>";inherits:true;initial-value:840}
+@property --k-wdth{syntax:"<number>";inherits:true;initial-value:100}
+
+:root{
+  --k-cream:#f9f5eb;--k-burgundy:#721e2c;--k-navy:#141d30;--k-gold:#b48a3e;--k-goldsoft:#e3bd72;
+  --kf:"Kinetic Archivo","Kinetic Noto KR",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+
+/* ============================================================
+   1. INFINITE MARQUEE BAND
+   ============================================================ */
+.k-marquee{position:relative;overflow:hidden;margin:0;background:var(--k-burgundy);color:var(--k-cream);
+  border-top:1px solid rgba(180,138,62,.7);border-bottom:1px solid rgba(180,138,62,.7)}
+.k-marquee-track{display:flex;width:max-content;will-change:transform}
+.k-marquee-group{display:flex;align-items:center;flex:none}
+.k-marquee-item{display:inline-flex;align-items:center;font-family:var(--kf);font-size:clamp(.8rem,1vw,.96rem);
+  font-weight:750;letter-spacing:.015em;line-height:1;white-space:nowrap;padding:14px 0}
+.k-marquee-item::after{content:"✦";margin:0 20px;color:var(--k-goldsoft);font-size:.72em;font-weight:400;transform:translateY(-.04em)}
+.k-marquee-item em{font-style:normal;color:var(--k-goldsoft);font-weight:500;margin:0 .3em;font-size:.92em}
+
+/* ============================================================
+   2. 2027 MANIFESTO — STICKY TYPE + MASK + REVEAL + MORPH + SCRUB
+   ============================================================ */
+.k-manifesto{position:relative;isolation:isolate;margin:14px 0 0;padding:24px clamp(20px,2.3vw,34px) 26px;
+  background:var(--k-cream);border-top:3px solid var(--k-burgundy);border-bottom:1px solid rgba(114,30,44,.2)}
+.k-ghost-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;border-radius:2px}
+.k-ghost{position:absolute;right:clamp(6px,1.4vw,22px);top:50%;transform:translateY(-52%);
+  font-family:"Kinetic Archivo",Arial,sans-serif;font-weight:900;font-size:clamp(7rem,15vw,13.5rem);line-height:.8;
+  letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(114,30,44,.085);user-select:none}
+.k-manifesto-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  column-gap:clamp(26px,3.6vw,60px);align-items:start}
+
+.k-manifesto-sticky{position:sticky;top:84px;align-self:start;min-width:0}
+.k-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-family:"Kinetic Archivo",Arial,sans-serif;
+  font-size:.68rem;font-weight:800;letter-spacing:.2em;color:var(--k-burgundy);line-height:1}
+.k-kicker::before{content:"";width:7px;height:7px;background:var(--k-gold);transform:rotate(45deg)}
+.k-title{margin:0;font-family:var(--kf);font-weight:900;font-size:clamp(1.9rem,2.8vw,2.7rem);line-height:1.1;
+  letter-spacing:-.05em;color:var(--k-burgundy);word-break:keep-all}
+.k-mask{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.k-mask-inner{display:block}
+.k-title .k-mask{padding-bottom:.18em;margin-bottom:-.18em}
+.k-title .k-mask-inner{white-space:nowrap}
+.k-sub{margin:12px 0 0;font-family:var(--kf);font-weight:600;font-size:clamp(1rem,1.28vw,1.2rem);line-height:1.45;
+  letter-spacing:-.035em;color:var(--k-navy);word-break:keep-all}
+.k-scramble-row{margin:16px 0 0;display:flex;align-items:center;gap:10px}
+.k-scramble-row::before{content:"";width:30px;height:1px;background:var(--k-gold);flex:none}
+.k-scramble{display:inline-block;font-family:"Kinetic Archivo",Arial,sans-serif;font-size:.92rem;font-weight:750;
+  letter-spacing:.02em;color:var(--k-burgundy);white-space:nowrap;font-variant-numeric:tabular-nums;cursor:default}
+
+.k-manifesto-flow{display:flex;flex-direction:column;gap:20px;min-width:0}
+.k-block{padding-top:14px;border-top:1px solid rgba(114,30,44,.2)}
+.k-block:first-child{padding-top:0;border-top:0}
+.k-block-head{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.k-num{font-family:"Kinetic Archivo",Arial,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;color:var(--k-gold)}
+.k-tag{font-family:"Kinetic Archivo",Arial,sans-serif;font-size:.63rem;font-weight:700;letter-spacing:.19em;color:var(--k-burgundy)}
+.k-h{margin:0;font-family:var(--kf);font-weight:840;letter-spacing:-.045em;color:var(--k-navy);word-break:keep-all}
+.k-h-1{font-size:clamp(1.72rem,2.45vw,2.36rem);line-height:1.14}
+.k-h-2{font-size:clamp(1.42rem,2.02vw,1.92rem);line-height:1.24;font-weight:800}
+.k-h-3{font-size:clamp(1.42rem,2.02vw,1.92rem);line-height:1.24;font-weight:800}
+.k-cx{color:var(--k-gold);font-weight:500;font-size:.86em}
+
+/* split pieces */
+.k-w{display:inline-block;white-space:nowrap}
+.k-c{display:inline-block}
+.k-morph .k-c{transition:transform .24s cubic-bezier(.2,.75,.25,1),font-variation-settings .24s ease;will-change:transform}
+[data-k-morph]{transition:letter-spacing .25s cubic-bezier(.2,.75,.25,1);cursor:default}
+
+/* scroll-linked statement (scrub) */
+.k-block-3{overflow:hidden}
+.k-scrub-skew{will-change:transform}
+.k-scrub{--k-scrub-x:36px;display:inline-block;transform-origin:0 50%;
+  font-variation-settings:"wght" var(--k-wght,840)}
+
+/* hero title: char reveal takes over when JS + GSAP are ready */
+.hero h1.k-split .title-reveal-text{animation:none}
+.hero h1.k-split .title-reveal-text>span.k-c,
+.hero h1.k-split .title-reveal-text .pencil .k-c{color:inherit}
+.hero h1.k-split .title-reveal-text .k-c{will-change:transform}
+
+/* ============================================================
+   3. 2027 SPECIAL PRICE — VARIABLE FONT + SCRAMBLE
+   ============================================================ */
+.k-price{position:relative;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,48px);
+  margin:6px 0 0;padding:24px clamp(20px,2.6vw,40px);background:linear-gradient(120deg,#721e2c 0%,#5a1420 100%);
+  color:var(--k-cream);border-radius:3px;overflow:hidden;isolation:isolate}
+.k-price::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:-1;
+  background-image:radial-gradient(rgba(255,246,226,.16) .7px,transparent .9px);background-size:9px 9px}
+.k-price::after{content:"";position:absolute;right:-60px;top:-95px;width:230px;height:230px;border-radius:50%;
+  border:24px solid rgba(233,201,123,.13);pointer-events:none;z-index:-1}
+.k-price-copy{min-width:0}
+.k-price-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;font-family:"Kinetic Archivo",Arial,sans-serif;
+  font-size:.66rem;font-weight:750;letter-spacing:.22em;color:var(--k-goldsoft);line-height:1}
+.k-price-kicker::before{content:"";width:7px;height:7px;background:var(--k-goldsoft);transform:rotate(45deg)}
+.k-price-title{margin:0;font-family:"Kinetic Archivo",var(--kf);font-weight:900;font-size:clamp(1.9rem,4.05vw,3.65rem);
+  line-height:1.02;letter-spacing:-.02em;color:var(--k-cream);white-space:nowrap;
+  font-variation-settings:"wght" var(--k-wght,840),"wdth" var(--k-wdth,100)}
+.k-price-scramble{display:inline-block;font-variant-numeric:tabular-nums;cursor:default}
+.k-price-sub{margin:10px 0 0;font-family:var(--kf);font-size:clamp(.9rem,1.08vw,1rem);font-weight:550;line-height:1.55;
+  letter-spacing:-.025em;color:#f3e6d2;word-break:keep-all;max-width:52ch}
+.k-price-cta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.k-price-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;background:var(--k-goldsoft);
+  color:#2a1116;border:1px solid var(--k-goldsoft);border-radius:3px;font-size:.9rem;font-weight:850;white-space:nowrap;
+  transition:background .18s,color .18s,transform .18s,border-color .18s}
+.k-price-btn:hover{background:var(--k-cream);border-color:var(--k-cream);transform:translateY(-1px)}
+.k-price-btn:focus-visible,.k-price-archive:focus-visible{outline:3px solid #f9f5eb;outline-offset:3px}
+.k-price-archive{font-size:.8rem;font-weight:750;color:#f3e6d2;text-decoration:underline;text-underline-offset:4px}
+.k-price-archive:hover{color:#fff}
+
+/* ============================================================
+   4. COMPACT RHYTHM — keep the page at ~7 screens (1920×945)
+   ============================================================ */
+#work{padding-top:20px;padding-bottom:22px}
+.ba-section{padding-top:18px;padding-bottom:24px}
+.shortform-section{padding-top:16px;padding-bottom:18px}
+.shun-section{padding-top:16px;padding-bottom:20px}
+.clinic-section{padding-top:20px;padding-bottom:22px}
+.proof-section{padding-top:22px;padding-bottom:26px}
+.branding-strip{padding-top:20px;padding-bottom:24px}
+#about{padding-top:34px;padding-bottom:24px}
+.contact{padding-top:46px;padding-bottom:46px}
+.hero{padding-top:12px;padding-bottom:14px}
+
+/* ============================================================
+   5. RESPONSIVE
+   ============================================================ */
+@media(max-width:900px){
+  .k-marquee-item{padding:12px 0;font-size:.82rem}
+  .k-marquee-item::after{margin:0 14px}
+  .k-manifesto{padding:18px 16px 20px}
+  .k-manifesto-grid{grid-template-columns:1fr;row-gap:18px}
+  .k-manifesto-sticky{position:static;top:auto}
+  .k-ghost{font-size:9rem}
+  .k-title{font-size:clamp(1.65rem,7.2vw,2.3rem)}
+  .k-sub{font-size:clamp(.98rem,4.3vw,1.12rem);margin-top:10px}
+  .k-scramble-row{margin-top:12px}
+  .k-h-1{font-size:clamp(1.42rem,6.5vw,2rem)}
+  .k-h-2,.k-h-3{font-size:clamp(1.2rem,5.6vw,1.7rem)}
+  .k-manifesto-flow{gap:16px}
+  .k-block{padding-top:12px}
+  .k-scrub{--k-scrub-x:16px}
+  .k-price{flex-direction:column;align-items:flex-start;gap:16px;padding:20px 18px}
+  .k-price-title{white-space:normal;font-size:clamp(1.7rem,7.6vw,2.6rem)}
+  .k-price-cta{align-items:flex-start;width:100%}
+  .k-price-btn{width:100%;justify-content:center}
+  .k-price-archive{align-self:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .k-morph .k-c,[data-k-morph]{transition:none}
+  .k-scrub{letter-spacing:normal!important}
+}
