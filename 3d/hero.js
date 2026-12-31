@@ -2,9 +2,9 @@
    Classic script (no modules, no WebGL):
    - smooth floating breath motion (CSS) + pointer/touch 3D tilt & parallax (rAF lerp)
    - cursor-following sunlit glint + automatic sheen sweep (masked to the cutout)
-   - shadow shift, spring bounce, glow flash and a floating petal burst on shutter
+   - shadow shift, spring bounce, glow flash and a floating petal burst on activate
    - live drifting petals in two depth layers (behind / in front of the hero)
-   Exposes window.HankkeutHero.start({ stage, gap, onShutter, onReady }) -> { shutter, pulse } */
+   Exposes window.HankkeutHero.start({ stage, gap, onActivate, onReady }) -> { activate, pulse } */
 (function () {
   'use strict';
 
@@ -276,7 +276,7 @@
     function kick() { /* nothing extra: rAF loop is always on */ }
 
     // ---- Public hero actions ----
-    function shutter() {
+    function activate() {
       var reducedNow = reduced();
       bounce(1);
       if (!reducedNow) {
@@ -295,9 +295,9 @@
 
     // ---- Wiring ----
     hero.addEventListener('click', function () {
-      // app.frameIt() -> flash + shutter sound + postcard; it calls sceneApi.shutter()
-      // back into here, which runs the bounce, glow flash and petal burst.
-      if (typeof opts.onShutter === 'function') opts.onShutter();
+      // app.heroActivate() -> toast with the selected card's link; it calls
+      // sceneApi.activate() back into here, which runs the bounce, glow flash and petal burst.
+      if (typeof opts.onActivate === 'function') opts.onActivate();
     });
     hero.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
@@ -348,7 +348,7 @@
     }
     window.setTimeout(ready, 1800);
 
-    return { shutter: shutter, pulse: pulse, refresh: scheduleRebuild };
+    return { activate: activate, pulse: pulse, refresh: scheduleRebuild };
   }
 
   window.HankkeutHero = { start: start };
