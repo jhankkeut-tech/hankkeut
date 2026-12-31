@@ -9,7 +9,8 @@
   var VIEWS = {
     blog: {
       id: 'blog', index: '01', tag: 'BLOG', accent: '#3f8f4a',
-      thumb: '../proof/blog-reviewnote-score-2026-12-31.webp', pos: '72% 28%',
+      thumb: 'assets/blog-thumb.webp', pos: '50% 50%',
+      href: '../#blog-growth', anchor: '블로그 성장',
       sub: "HANKKEUT's Diary",
       title: '한끗의 기록이 검색에 잡히기까지',
       desc: "네이버 블로그 'HANKKEUT's Diary'를 직접 운영하며 댓글·이웃·체험단·검색 노출까지 매일 손으로 키웁니다.",
@@ -19,6 +20,7 @@
     medical: {
       id: 'medical', index: '02', tag: 'MEDICAL', accent: '#4f8a3a',
       thumb: '../assets/jayeon-work/director-duo.webp', pos: '50% 40%',
+      href: '../#clinic', anchor: '병원 케이스',
       sub: '조성훈 원장님 · @fornaturemedi',
       title: '자연방한의원 Vol. 1',
       desc: "한방 약초 요정 '자연이'와 원장님, 방송 스케치 홍보 릴스까지 — 병원의 이야기를 동네 일상만화처럼 가볍고 친근하게 풀어냈습니다.",
@@ -28,6 +30,7 @@
     branding: {
       id: 'branding', index: '03', tag: 'BRANDING', accent: '#8a1f2b',
       thumb: '../assets/logo-badges/jhh-burgundy.webp', pos: '50% 50%',
+      href: '../#blog-branding', anchor: '브랜딩',
       sub: '제이앤한끗 · 해자',
       title: 'J & Hankkeut · Haeja',
       desc: '이름부터 로고, 말투, 페이지까지. 기획부터 A to Z, 브랜드에 사람 냄새 한 스푼을 더합니다.',
@@ -37,6 +40,7 @@
     shortform: {
       id: 'shortform', index: '04', tag: 'SHORTFORM', accent: '#d6482f',
       thumb: '../ktapas-ep01.png', pos: '50% 55%',
+      href: '../#shortform', anchor: '숏폼',
       sub: '2026 연말 릴스',
       title: '성수 K-TAPAS & 속초 슌',
       desc: '가게의 성격을 그대로 담은 숏폼. 성수 K-TAPAS와 속초 슌의 연말 릴스를 직접 기획하고 편집했습니다.',
@@ -59,6 +63,7 @@
   var detailTitle = $('detailTitle');
   var detailDesc = $('detailDesc');
   var detailChips = $('detailChips');
+  var detailLink = $('detailLink');
   var frameBtn = $('frameBtn');
   var soundBtn = $('soundBtn');
   var soundLabel = soundBtn.querySelector('.sound-label');
@@ -73,6 +78,7 @@
   var deckStage = $('deckStage');
   var deckPos = $('deckPos');
   var deckCaption = $('deckCaption');
+  var deckLink = $('deckLink');
   var deckNav = $('deckNav');
   var deckPrev = $('deckPrev');
   var deckNext = $('deckNext');
@@ -151,6 +157,10 @@
       chip.appendChild(b);
       detailChips.appendChild(chip);
     });
+    if (detailLink) {
+      detailLink.href = view.href;
+      detailLink.setAttribute('aria-label', '메인 포트폴리오 ' + view.anchor + ' 섹션에서 보기');
+    }
   }
 
   function selectView(id, immediate) {
@@ -292,7 +302,7 @@
 
     var stamp = el('span', 'pc-stamp');
     stamp.setAttribute('aria-hidden', 'true');
-    stamp.innerHTML = '<b>HANKKEUT</b><i>· 2027 ·</i>';
+    stamp.innerHTML = '<img class="pc-stamp-char" src="assets/hankkeut-icon.webp" alt="" width="26" height="26"><i>· 2027 ·</i>';
     frame.appendChild(stamp);
 
     var foot = el('div', 'pc-foot');
@@ -443,6 +453,7 @@
       deckStage.appendChild(empty);
       deckCaption.textContent = '';
       deckNav.style.visibility = 'hidden';
+      if (deckLink) deckLink.hidden = true;
       return;
     }
     deckNav.style.visibility = '';
@@ -452,6 +463,11 @@
     deckStage.appendChild(buildPostcard(view, rec.no));
     deckPos.textContent = (deckIndex + 1) + ' / ' + n;
     deckCaption.textContent = view.caption + ' · No. ' + pad3(rec.no);
+    if (deckLink) {
+      deckLink.href = view.href;
+      deckLink.hidden = false;
+      deckLink.setAttribute('aria-label', '지금 인쇄한 ' + view.tag + ' 엽서를 메인 포트폴리오 ' + view.anchor + ' 섹션에서 보기');
+    }
     deckPrev.disabled = n < 2;
     deckNext.disabled = n < 2;
   }
@@ -495,7 +511,7 @@
   function bootScene() {
     if (typeof Promise === 'undefined' || !canvas) { enableFallback(); return; }
     var p;
-    try { p = import('./scene.js?v=20270101a'); } catch (e) { enableFallback(); return; }
+    try { p = import('./scene.js?v=20270101b'); } catch (e) { enableFallback(); return; }
     p.then(function (mod) {
       var api = mod.startScene({
         canvas: canvas,
@@ -545,14 +561,6 @@
     if (sceneApi && sceneApi.pulse) sceneApi.pulse();
     if (isMobile()) window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
     toast('카메라가 반짝 ✨ 셔터는 Frame it 또는 카메라를 눌러요');
-  });
-  navWork.addEventListener('click', function () {
-    var active = viewsEl.querySelector('.view.is-active') || viewsEl.querySelector('.view');
-    if (active) {
-      try { active.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
-      active.focus({ preventScroll: true });
-    }
-    toast('네 가지 장면 중 하나를 골라 보세요 📸');
   });
 
   deck.addEventListener('click', function (e) {

@@ -144,13 +144,59 @@ export function startScene(options) {
     g.fillRect(0, 0, w, 1); g.fillRect(0, h - 1, w, 1);
   }, { repeat: [30, 1] });
 
-  const brandTex = makeTex(512, 160, function (g, w, h) {
-    g.clearRect(0, 0, w, h);
-    g.textBaseline = 'middle';
-    g.fillStyle = '#fff3dc';
-    g.font = '800 84px "Arial Black", "Helvetica Neue", Arial, sans-serif';
-    drawSpaced(g, 'HANKKEUT', w / 2, 80, 6);
-  });
+  /* Brand label: 한끗 character icon + HANKKEUT wordmark.
+     The wordmark draws immediately; the 한끗 icon is painted in as soon as it loads. */
+  const brandCanvas = document.createElement('canvas');
+  brandCanvas.width = 512; brandCanvas.height = 160;
+  const brandCtx = brandCanvas.getContext('2d');
+  let brandIcon = null;
+  function drawBrandLabel() {
+    const w = 512, h = 160;
+    brandCtx.clearRect(0, 0, w, h);
+    brandCtx.textBaseline = 'middle';
+    brandCtx.fillStyle = '#fff3dc';
+    const text = Array.from('HANKKEUT');
+    const spacing = brandIcon ? 4 : 6;
+    let fontSize = brandIcon ? 62 : 84;
+    const font = function () { return '800 ' + fontSize + 'px "Arial Black", "Helvetica Neue", Arial, sans-serif'; };
+    brandCtx.font = font();
+    const measure = function () {
+      let tw = 0;
+      for (let i = 0; i < text.length; i++) tw += brandCtx.measureText(text[i]).width + spacing;
+      return tw - spacing;
+    };
+    let tw = measure();
+    const iconSize = brandIcon ? 112 : 0;
+    const gap = brandIcon ? 12 : 0;
+    while (brandIcon && (iconSize + gap + tw) > w - 12 && fontSize > 40) {
+      fontSize -= 2;
+      brandCtx.font = font();
+      tw = measure();
+    }
+    let x = (w - (iconSize + gap + tw)) / 2;
+    if (brandIcon) {
+      brandCtx.drawImage(brandIcon, x, (h - iconSize) / 2, iconSize, iconSize);
+      x += iconSize + gap;
+    }
+    for (let i = 0; i < text.length; i++) {
+      brandCtx.fillText(text[i], x, 80);
+      x += brandCtx.measureText(text[i]).width + spacing;
+    }
+  }
+  drawBrandLabel();
+  const brandTex = new THREE.CanvasTexture(brandCanvas);
+  brandTex.colorSpace = THREE.SRGBColorSpace;
+  brandTex.anisotropy = maxAniso;
+  (function loadBrandIcon() {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = function () {
+      brandIcon = img;
+      drawBrandLabel();
+      brandTex.needsUpdate = true;
+    };
+    img.src = new URL('./assets/hankkeut-badge.png', import.meta.url).href;
+  })();
 
   const lensTex = makeTex(512, 512, function (g, w, h) {
     const r = w / 2;
@@ -318,10 +364,10 @@ export function startScene(options) {
   led.position.set(0.55, 1.12, 0.492);
   camModel.add(led);
 
-  // Brand label on the front
+  // Brand label (한끗 icon + HANKKEUT) on the front
   const brandMat = new THREE.MeshBasicMaterial({ map: brandTex, transparent: true, toneMapped: false, depthWrite: false });
-  const brand = new THREE.Mesh(new THREE.PlaneGeometry(0.375, 0.117), brandMat);
-  brand.position.set(0.51, 0.36, 0.466);
+  const brand = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.14375), brandMat);
+  brand.position.set(0.55, 0.36, 0.466);
   camModel.add(brand);
 
   // Screws
