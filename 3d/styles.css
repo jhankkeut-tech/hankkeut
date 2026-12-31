@@ -411,6 +411,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   left: 50%;
   bottom: 96px;
   transform: translate(-50%, 10px);
+  width: max-content;
   max-width: min(92vw, 540px);
   padding: 10px 18px;
   border-radius: 16px;
