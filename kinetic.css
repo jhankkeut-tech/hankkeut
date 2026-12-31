@@ -19,7 +19,7 @@
   src:url("assets/fonts/kinetic-noto-kr-var.woff2") format("woff2");
   font-weight:100 900;font-style:normal;font-display:swap;
 }
-@property --k-wght{syntax:"<number>";inherits:true;initial-value:840}
+@property --k-wght{syntax:"<number>";inherits:true;initial-value:760}
 @property --k-wdth{syntax:"<number>";inherits:true;initial-value:100}
 
 :root{
@@ -56,13 +56,13 @@
   font-size:.68rem;font-weight:800;letter-spacing:.2em;color:var(--k-burgundy);line-height:1}
 .k-kicker::before{content:"";width:7px;height:7px;background:var(--k-gold);transform:rotate(45deg)}
 .k-title{margin:0;font-family:var(--kf);font-weight:900;font-size:clamp(1.9rem,2.8vw,2.7rem);line-height:1.1;
-  letter-spacing:-.05em;color:var(--k-burgundy);word-break:keep-all}
+  letter-spacing:-.02em;color:var(--k-burgundy);word-break:keep-all}
 .k-mask{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .k-mask-inner{display:block}
 .k-title .k-mask{padding-bottom:.18em;margin-bottom:-.18em}
 .k-title .k-mask-inner{white-space:nowrap}
 .k-sub{margin:12px 0 0;font-family:var(--kf);font-weight:600;font-size:clamp(1rem,1.28vw,1.2rem);line-height:1.45;
-  letter-spacing:-.035em;color:var(--k-navy);word-break:keep-all}
+  letter-spacing:-.012em;color:var(--k-navy);word-break:keep-all}
 .k-scramble-row{margin:16px 0 0;display:flex;align-items:center;gap:10px}
 .k-scramble-row::before{content:"";width:30px;height:1px;background:var(--k-gold);flex:none}
 .k-scramble{display:inline-block;font-family:"Kinetic Archivo",Arial,sans-serif;font-size:.92rem;font-weight:750;
@@ -74,7 +74,7 @@
 .k-block-head{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
 .k-num{font-family:"Kinetic Archivo",Arial,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;color:var(--k-gold)}
 .k-tag{font-family:"Kinetic Archivo",Arial,sans-serif;font-size:.63rem;font-weight:700;letter-spacing:.19em;color:var(--k-burgundy)}
-.k-h{margin:0;font-family:var(--kf);font-weight:840;letter-spacing:-.045em;color:var(--k-navy);word-break:keep-all}
+.k-h{margin:0;font-family:var(--kf);font-weight:760;letter-spacing:-.02em;color:var(--k-navy);word-break:keep-all}
 .k-h-1{font-size:clamp(1.72rem,2.45vw,2.36rem);line-height:1.14}
 .k-h-2{font-size:clamp(1.42rem,2.02vw,1.92rem);line-height:1.24;font-weight:800}
 .k-h-3{font-size:clamp(1.42rem,2.02vw,1.92rem);line-height:1.24;font-weight:800}
@@ -89,8 +89,8 @@
 /* scroll-linked statement (scrub) */
 .k-block-3{overflow:hidden}
 .k-scrub-skew{will-change:transform}
-.k-scrub{--k-scrub-x:36px;display:inline-block;transform-origin:0 50%;
-  font-variation-settings:"wght" var(--k-wght,840)}
+.k-scrub{--k-scrub-x:18px;display:inline-block;transform-origin:0 50%;
+  font-variation-settings:"wght" var(--k-wght,760)}
 
 /* hero title: char reveal takes over when JS + GSAP are ready */
 .hero h1.k-split .title-reveal-text{animation:none}
