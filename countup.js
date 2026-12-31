@@ -59,8 +59,8 @@
   const animateItem = (item) => {
     if (done.has(item.el)) return;
     done.add(item.el);
-    const startVal = item.value > 50 ? item.value * 0.15 : 0;
-    const duration = item.value >= 1000 ? 1150 : 900;
+    const startVal = 0;
+    const duration = item.value >= 1000 ? 1500 : 1200;
     const startTime = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - startTime) / duration);
@@ -83,7 +83,7 @@
       if (item) animateItem(item);
       io.unobserve(entry.target);
     }
-  }, { threshold: 0.25, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.1 });
 
   items.forEach(item => io.observe(item.el));
 })();
