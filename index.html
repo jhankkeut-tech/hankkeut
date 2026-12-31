@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제이앤한끗 · Make Difference.</title>
-<meta name="description" content="문지예 · 콘텐츠 &amp; 브랜드 마케팅. 일상의 한끗을 더하는 크리에이티브 스튜디오.">
+<meta name="description" content="문지예 · 콘텐츠 & 브랜드 마케팅. 일상의 한끗을 더하는 크리에이티브 스튜디오.">
 <!-- Open Graph / link preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="제이앤한끗 · Make Difference.">
@@ -20,79 +20,95 @@
 <meta name="twitter:description" content="문지예 · 콘텐츠 &amp; 브랜드 마케팅. 일상의 한끗을 더하는 크리에이티브 스튜디오.">
 <meta name="twitter:image" content="https://jhankkeut-tech.github.io/hankkeut/assets/og-jnhankkeut.png">
 
-<link rel="preload" href="assets/fonts/editorial-playfair-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/editorial-serif-kr-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/kinetic-archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shun-case.css">
+<link rel="stylesheet" href="blog-growth.css">
+<link rel="stylesheet" href="branding-update.css">
+<link rel="stylesheet" href="thumbs-cards.css">
+<link rel="stylesheet" href="slogan.css">
 <link rel="stylesheet" href="pencil-highlights.css">
-<link rel="stylesheet" href="kinetic.css?v=20261231">
-<link rel="stylesheet" href="editorial.css?v=20261231">
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="readability-compare.css?v=20261227">
+<link rel="stylesheet" href="clinic-case.css?v=20261228">
+<link rel="stylesheet" href="quick-jump.css?v=20261228">
+<script defer src="blog-growth.js"></script>
+<script src="main.js" defer></script>
 <script defer src="compare-zoom.js?v=20261227"></script>
-<script defer src="clinic-motion.js?v=20261231"></script>
+<script defer src="clinic-motion.js?v=20261228"></script>
+<link rel="stylesheet" href="compact.css?v=20261231">
+<link rel="preload" href="assets/fonts/kinetic-archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kinetic-noto-kr-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kinetic.css?v=20261231">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-<script defer src="kinetic.js?v=20261231b"></script>
+<script defer src="kinetic.js?v=20261231"></script>
 </head>
 <body data-season="winter">
 <div class="shell">
-<header class="header">
-  <a class="logo" href="#home" aria-label="제이앤한끗 홈">J&amp;Hankkeut<span>.</span><small>제이앤한끗 · 해자</small></a>
-  <nav aria-label="주 메뉴"><a href="#selected-work">Work</a><a href="#about">About</a><a href="archive/">Archive</a><a href="pricing/">Pricing</a><a href="#contact">Contact</a></nav>
-</header>
-
+<header class="header"><a class="logo" href="#home" aria-label="제이앤한끗 홈">J&amp;Hankkeut<span>.</span><small>제이앤한끗 · 해자</small></a><nav aria-label="주 메뉴"><a href="#work">Work</a><a href="#about">About</a><a href="archive/">Archive</a><a href="pricing/">Pricing</a><a href="#contact">Contact</a></nav></header>
 <main id="home">
-
-<!-- ============ 1. HERO ============ -->
-<section class="hero" id="hero" aria-label="제이앤한끗 소개">
-  <div class="hero-copy">
-    <p class="eyebrow">CREATIVE MARKETING STUDIO <span class="eyebrow-dot" aria-hidden="true">·</span> SEOUL</p>
-    <h1><span class="title-reveal-line"><span class="title-reveal-text">Make</span></span><span class="title-reveal-line"><span class="title-reveal-text">Difference<span class="hero-period">.</span></span></span></h1>
-    <div class="hero-slogan-block">
-      <p class="hero-slogan">자기 채널을 직접 키워 본 사람이,<br>브랜드도 <span class="hero-underline">키웁니다<svg class="hero-underline-line" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8C58 2.6 150 2.6 237 6.4" pathLength="1"/></svg></span></p>
-    </div>
-    <p class="intro hero-subline">한 달 해 보고 마음에 안 들면, 그걸로 끝.<br><span>장기 약정·위약금 없습니다.</span></p>
-    <div class="hero-cta-row">
-      <a class="hero-pricing-cta" href="pricing/">서비스 &amp; 단가표 보기<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M4.5 15.5 15.5 4.5M7.5 4.5h8v8"/></svg></span></a>
-      <button class="hero-intro-btn" type="button" id="intro-30-open" aria-haspopup="dialog"><span class="hero-intro-play" aria-hidden="true">▶</span> 30초 자기소개 보기</button>
-    </div>
-  </div>
-  <div class="experience">
-    <section class="stage" id="stage" tabindex="0" aria-label="사계절 캐릭터. 좌우 화살표로 다른 계절을 선택할 수 있습니다.">
-      <div class="landscape" aria-hidden="true"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="ground"></div></div>
-      <div class="particles" id="particles" aria-hidden="true"></div>
-      <div class="stage-top"><div><span class="stage-season" id="season-korean">겨울</span><h2 id="season-title">WINTER</h2></div><button class="motion-btn" id="motion-btn" aria-label="애니메이션 일시정지" type="button"><span id="motion-glyph">Ⅱ</span></button></div>
-      <button id="character" class="character" aria-label="한끗 캐릭터를 점프시키기" type="button"><span class="sprite-motion"><canvas id="sprite" width="640" height="640" role="img" aria-label="스노보드를 타는 겨울 한끗 캐릭터"></canvas></span></button>
-      <div class="speech" id="speech">오늘도 신나게!</div>
-      <div class="stage-bottom"><button class="arrow" id="prev" aria-label="이전 계절" type="button">‹</button><div class="stage-caption"><span id="activity">스노보드 타는 한끗</span><small id="stage-instruction">눌러서 점프! 좌우로 밀어 계절 변경</small></div><button class="arrow" id="next" aria-label="다음 계절" type="button">›</button></div>
-    </section>
-    <div class="season-picker" aria-label="테마 선택">
-      <button class="theme-btn" data-key="spring" aria-pressed="false"><span class="mini-icon spring-icon" aria-hidden="true">✿</span>봄</button>
-      <button class="theme-btn" data-key="summer" aria-pressed="false"><span class="mini-icon summer-icon" aria-hidden="true">☀</span>여름</button>
-      <button class="theme-btn" data-key="autumn" aria-pressed="false"><span class="mini-icon autumn-icon" aria-hidden="true">✦</span>가을</button>
-      <button class="theme-btn" data-key="winter" aria-pressed="true"><span class="mini-icon winter-icon" aria-hidden="true">❄</span>겨울</button>
-      <button class="theme-btn" data-key="daily" aria-pressed="false"><span class="mini-icon daily-icon" aria-hidden="true">♥</span>일상</button>
-    </div>
-    <div role="status" class="sr-only" id="theme-status"></div>
-    <section class="season-collab" id="season-collab" aria-labelledby="season-collab-heading">
-      <div class="collab-line">
-        <h3 id="season-collab-heading">WINTER · 특별한 순간</h3>
-        <span class="collab-fields" id="collab-fields">스노보드 · 웰니스 · 호텔 · 연말 캠페인</span>
-        <a href="#contact" class="collab-contact">시즌 협업 문의 →</a>
-        <details class="collab-more"><summary aria-label="시즌 협업 상세 보기">＋</summary>
-          <p class="collab-kicker">365 DAYS WITH HANKKEUT</p>
-        <div class="collab-process" id="collab-process">
-          <div><strong>ACTION</strong><p id="collab-action">시즌 이벤트 기획, 체험 영상, 브랜드 광고 및 홍보물 제작</p></div>
-          <div><strong>EXPECTED RESULT</strong><p id="collab-result">예약 및 방문 유도, 이벤트 참여, 브랜드 경험 강화</p></div>
-        </div>
-        <a id="collab-proof" class="collab-proof" href="#shortform">관련 작업물 · K-TAPAS 연말 콘텐츠</a>
-        </details>
-      </div>
-    </section>
-  </div>
+<section class="hero" aria-label="제이앤한끗 소개">
+<div class="hero-geometry" aria-hidden="true"><i class="geo-shape geo-ring"></i><i class="geo-shape geo-square"></i><i class="geo-shape geo-triangle"></i><i class="geo-shape geo-cross"></i><i class="geo-shape geo-dot"></i><i class="geo-shape geo-diamond"></i><i class="geo-shape geo-arc"></i><i class="geo-shape geo-grid"></i></div>
+<div class="hero-copy">
+<p class="eyebrow">CREATIVE MARKETING STUDIO</p>
+<h1><span class="title-reveal-line"><span class="title-reveal-text">Make</span></span><span class="title-reveal-line"><span class="title-reveal-text"><span class="pencil pencil-mark pencil-gold"><span class="pencil-word">Difference</span><svg class="pencil-svg" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M2 14C36 9 74 12 108 10C146 8 196 7 238 5L237 30C200 36 152 32 112 34C74 36 34 38 4 34Z"/><path class="pencil-b" d="M8 19C62 16 130 17 234 12L233 25C160 29 74 28 9 29Z"/></svg></span><span>.</span></span></span></h1>
+<div class="hero-slogan-block">
+<p class="hero-slogan"><span class="pencil pencil-circle pencil-burgundy"><span class="pencil-word">자기 채널을 직접 키워 본</span><svg class="pencil-svg" viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M126 6C70 2 10 20 5 50C0 80 56 97 122 97C188 97 237 78 236 50C235 22 186 3 124 3C104 3 86 5 70 10"/><path class="pencil-b" d="M118 10C66 12 16 30 12 54C8 79 60 92 124 92C186 92 232 74 230 49C228 25 180 8 122 9C106 9 90 11 78 15"/></svg></span> 사람이,<br>브랜드도 <span class="hero-underline">키웁니다<svg class="hero-underline-line" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8C58 2.6 150 2.6 237 6.4" pathLength="1"/></svg></span><span class="hero-spark" aria-hidden="true">✦</span></p>
+<span class="hero-stamp" role="img" aria-label="1개월 단위 자유 시작, 1 MONTH NO LOCK-IN"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="heroStampPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="1.6 3.2"/><g class="hero-stamp-ring"><text><textPath href="#heroStampPath" xlink:href="#heroStampPath" startOffset="0">1 MONTH · NO LOCK-IN · 1개월 단위 자유 시작 · </textPath></text></g></svg><span class="hero-stamp-mark" aria-hidden="true">✦</span></span>
+</div>
+<p class="intro hero-subline">한 달 해 보고 마음에 안 들면, <span class="pencil pencil-underline pencil-rose"><span class="pencil-word">그걸로 끝.</span><svg class="pencil-svg" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M3 13C40 7 76 12 112 10C150 8 198 5 237 8"/><path class="pencil-b" d="M5 17C50 12 92 15 130 13C170 11 206 9 235 12"/></svg></span><br><span>장기 약정·위약금 없습니다.</span></p>
+<div class="hero-cta-row"><a class="hero-pricing-cta" href="pricing/">서비스 &amp; 단가표 보기<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M4.5 15.5 15.5 4.5M7.5 4.5h8v8"/></svg></span></a><button class="hero-intro-btn" type="button" id="intro-30-open" aria-haspopup="dialog"><span class="hero-intro-play" aria-hidden="true">▶</span> 30초 자기소개 보기</button></div>
+<div class="namecard-wrap" id="card-wrap">
+<div class="namecard-flipper" id="namecard-flip">
+<section class="namecard" id="namecard" aria-label="문지예 디지털 명함">
+<div class="card-top"><span class="card-logo">J&amp;H.</span><span class="card-label">제이앤한끗<br>MARKETING STUDIO</span></div>
+<div class="card-name"><strong>문지예</strong><span>JIYE MOON</span></div>
+<div class="card-role">CONTENT &amp; BRAND MARKETING</div>
+<div class="card-bottom"><a href="mailto:jhankkeut@gmail.com"><small>협업 및 프로젝트 문의</small><span>jhankkeut@gmail.com</span></a><button class="copy-btn" id="copy-email" aria-label="이메일 주소 복사">복사</button></div>
+<span id="copy-status" role="status" class="sr-only"></span>
 </section>
-
-<!-- ============ MARQUEE (kinetic band) ============ -->
+<section class="namecard-back" id="namecard-back" aria-label="문지예 디지털 명함 뒷면" aria-hidden="true" inert>
+<div class="back-top"><span class="back-logo">J&amp;H.</span><span class="back-kicker">MAKE DIFFERENCE.</span></div>
+<div class="card-peek" aria-hidden="true"><span class="peek-emoji"></span><span class="peek-spark">✦</span></div>
+<p class="sr-only">광고를 만드는 것을 넘어, 선택받는 이유를 만듭니다.</p>
+<div class="back-copy" aria-hidden="true">
+<div class="type-line"><span class="type-reserve">광고를 만드는 것을 넘어,</span><span class="type-live">광고를 만드는 것을 넘어,</span></div>
+<div class="type-line"><span class="type-reserve">선택받는 이유를 만듭니다.</span><span class="type-live">선택받는 이유를 만듭니다.</span></div>
+</div>
+<p class="back-sub">기획부터 촬영, 제작, 채널 운영까지.</p>
+</section>
+</div>
+<button class="flip-toggle" id="flip-toggle" type="button" aria-controls="namecard namecard-back" aria-pressed="false"><span class="flip-icon" aria-hidden="true">↻</span><span id="flip-label">명함 뒷면 보기</span></button>
+</div>
+</div>
+<div class="experience">
+<section class="stage" id="stage" tabindex="0" aria-label="사계절 캐릭터. 좌우 화살표로 다른 계절을 선택할 수 있습니다.">
+<div class="texture"></div><div class="landscape" aria-hidden="true"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="ground"></div></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+<div class="stage-top"><div><span class="stage-season" id="season-korean">겨울</span><h2 id="season-title">WINTER</h2></div><button class="motion-btn" id="motion-btn" aria-label="애니메이션 일시정지" type="button"><span id="motion-glyph">Ⅱ</span></button></div>
+<button id="character" class="character" aria-label="한끗 캐릭터를 점프시키기" type="button"><span class="sprite-motion"><canvas id="sprite" width="640" height="640" role="img" aria-label="스노보드를 타는 겨울 한끗 캐릭터"></canvas></span></button>
+<div class="speech" id="speech">오늘도 신나게!</div>
+<div class="stage-bottom"><button class="arrow" id="prev" aria-label="이전 계절" type="button">‹</button><div class="stage-caption"><span id="activity">스노보드 타는 한끗</span><small id="stage-instruction">눌러서 점프! 좌우로 밀어 계절 변경</small></div><button class="arrow" id="next" aria-label="다음 계절" type="button">›</button></div>
+</section>
+<div class="season-picker" aria-label="테마 선택">
+<button class="theme-btn" data-key="spring" aria-pressed="false"><span class="mini-icon spring-icon">✿</span>봄</button>
+<button class="theme-btn" data-key="summer" aria-pressed="false"><span class="mini-icon summer-icon">☀</span>여름</button>
+<button class="theme-btn" data-key="autumn" aria-pressed="false"><span class="mini-icon autumn-icon">✦</span>가을</button>
+<button class="theme-btn" data-key="winter" aria-pressed="true"><span class="mini-icon winter-icon">❄</span>겨울</button>
+<button class="theme-btn" data-key="daily" aria-pressed="false"><span class="mini-icon daily-icon">♥</span>일상</button>
+</div>
+<div role="status" class="sr-only" id="theme-status"></div>
+<section class="season-collab" id="season-collab" aria-labelledby="season-collab-heading">
+  <div class="season-collab-top"><div><p class="collab-kicker">365 DAYS WITH HANKKEUT.</p><h3 id="season-collab-heading">WINTER · 시즌 협업</h3></div><a href="#contact" class="collab-contact">시즌 협업 문의</a></div>
+  <p id="collab-fields" class="collab-fields">스노보드 · 웰니스 · 호텔 · 연말 캠페인</p>
+  <div class="collab-process" id="collab-process" aria-live="polite">
+    <div><strong>ACTION</strong><p id="collab-action">시즌 이벤트 기획, 체험 영상, 브랜드 광고 및 홍보물 제작</p></div>
+    <span class="collab-arrow" aria-hidden="true">→</span>
+    <div><strong>EXPECTED RESULT</strong><p id="collab-result">예약 및 방문 유도, 이벤트 참여, 브랜드 경험 강화</p></div>
+  </div>
+  <a id="collab-proof" class="collab-proof" href="#shortform">관련 작업물 · K-TAPAS 연말 콘텐츠</a>
+</section>
+</div>
+</section>
 <section class="k-marquee" aria-label="AI의 효율 × 사람의 감각 × 브랜드의 한끗 · MAKE DIFFERENCE · 2027">
   <div class="k-marquee-track" aria-hidden="true">
     <div class="k-marquee-group">
@@ -111,20 +127,29 @@
     </div>
   </div>
 </section>
-
 <nav class="quick-jump" aria-label="카테고리 빠른 이동">
-  <span class="quick-jump-label">INDEX</span>
+  <span class="quick-jump-label">QUICK JUMP</span>
   <ul class="quick-jump-list">
-    <li><a class="quick-jump-pill" href="#clinic">병원 마케팅</a></li>
-    <li><a class="quick-jump-pill" href="#before-after">자동차</a></li>
-    <li><a class="quick-jump-pill" href="#shortform">F&amp;B · 숏폼</a></li>
-    <li><a class="quick-jump-pill" href="#blog-growth">블로그 성과</a></li>
-    <li><a class="quick-jump-pill is-pricing" href="./pricing/">단가표<span class="qj-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="quick-jump-pill" href="#clinic"><span class="quick-jump-emoji" aria-hidden="true">🏥</span>병원 마케팅</a></li>
+    <li><a class="quick-jump-pill" href="#before-after"><span class="quick-jump-emoji" aria-hidden="true">🚗</span>자동차</a></li>
+    <li><a class="quick-jump-pill" href="#shortform"><span class="quick-jump-emoji" aria-hidden="true">🍗</span>F&amp;B · 숏폼</a></li>
+    <li><a class="quick-jump-pill" href="#blog-growth"><span class="quick-jump-emoji" aria-hidden="true">📈</span>블로그 성과</a></li>
+    <li><a class="quick-jump-pill is-pricing" href="./pricing/"><span class="quick-jump-emoji" aria-hidden="true">💰</span>단가표<span class="qj-arrow" aria-hidden="true">↗</span></a></li>
   </ul>
 </nav>
-
-<!-- ============ 2. 2027 BRAND MANIFESTO (motto included) ============ -->
+<section class="motto" id="motto" aria-labelledby="motto-title">
+  <div class="motto-main-col">
+    <p class="motto-kicker">WHY J&amp;HANKKEUT</p>
+    <h2 class="motto-q" id="motto-title">왜 제이앤한끗을 선택해야 하나요?</h2>
+    <p class="motto-headline"><span class="motto-quote">‘안 되는 건 없다’</span> 다 해 드립니다.</p>
+  </div>
+  <div class="motto-sub-col">
+    <p class="motto-line motto-concept">어떠한 형식이든 가게 <span class="redpen"><span class="redpen-word">콘셉트</span><svg class="redpen-svg" viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="redpen-a" pathLength="1" d="M126 6C70 2 10 20 5 50C0 80 56 97 122 97C188 97 237 78 236 50C235 22 186 3 124 3C104 3 86 5 70 10"/><path class="redpen-b" pathLength="1" d="M118 10C66 12 16 30 12 54C8 79 60 92 124 92C186 92 232 74 230 49C228 25 180 8 122 9C106 9 90 11 78 15"/></svg></span>에 맞게!</p>
+    <p class="motto-line motto-ai">기획부터 <b class="motto-atoz">A to the Z</b>까지 —<br><span class="motto-ai-sub">지피티·클로드·AI 비서가 아닌, <strong>한끗</strong>이 합니다.</span></p>
+  </div>
+</section>
 <section class="k-manifesto" id="manifesto" aria-labelledby="manifesto-title">
+  <div class="k-ghost-wrap" aria-hidden="true"><span class="k-ghost">2027</span></div>
   <div class="k-manifesto-grid">
     <div class="k-manifesto-sticky">
       <p class="k-kicker">2027 MANIFESTO</p>
@@ -155,71 +180,59 @@
       </article>
     </div>
   </div>
-  <div class="motto" id="motto" aria-labelledby="motto-title">
-    <div class="motto-main-col">
-      <p class="motto-kicker">WHY J&amp;HANKKEUT</p>
-      <h3 class="motto-q" id="motto-title">왜 제이앤한끗을 선택해야 하나요?</h3>
-      <p class="motto-headline"><span class="motto-quote">‘안 되는 건 없다’</span> 다 해 드립니다.</p>
-    </div>
-    <div class="motto-sub-col">
-      <p class="motto-line motto-concept">어떠한 형식이든 가게 <span class="redpen"><span class="redpen-word">콘셉트</span><svg class="redpen-svg" viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="redpen-a" pathLength="1" d="M126 6C70 2 10 20 5 50C0 80 56 97 122 97C188 97 237 78 236 50C235 22 186 3 124 3C104 3 86 5 70 10"/><path class="redpen-b" pathLength="1" d="M118 10C66 12 16 30 12 54C8 79 60 92 124 92C186 92 232 74 230 49C228 25 180 8 122 9C106 9 90 11 78 15"/></svg></span>에 맞게!</p>
-      <p class="motto-line motto-ai">기획부터 <b class="motto-atoz">A to the Z</b>까지 —<br><span class="motto-ai-sub">지피티·클로드·AI 비서가 아닌, <strong>한끗</strong>이 합니다.</span></p>
-    </div>
-  </div>
 </section>
-
-<!-- ============ 3. SERVICES ============ -->
-<section class="section services" id="work" aria-labelledby="services-heading">
-  <header class="section-head">
-    <p class="section-index">01 — What we do</p>
-    <h2 id="services-heading">What we do.</h2>
-    <p class="section-desc">기획부터 직접 제작하는 콘텐츠까지, 브랜드의 이야기를 고객에게 닿는 방식으로 풀어냅니다.</p>
-  </header>
-  <div class="work-grid">
-    <article class="work-card">
-      <span class="work-num">01</span>
-      <span class="mini">BRAND &amp; CONTENT</span>
-      <div><h3>콘텐츠 기획</h3><p>브랜드 방향성과 채널에 맞는 메시지, 캠페인 기획 및 디자인.</p><a class="work-video-link" href="#clinic">병원 마케팅·방송 스케치 보기</a></div>
+<section class="section" id="work"><div class="section-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="section-title"><h2>What we do.</h2><p>기획부터 직접 제작하는 콘텐츠까지, 브랜드의 이야기를 고객에게 닿는 방식으로 풀어냅니다.</p></div><div class="work-grid"><article class="work-card"><span class="mini">BRAND &amp; CONTENT</span><div><h3>콘텐츠 기획</h3><p>브랜드 방향성과 채널에 맞는 메시지, 캠페인 기획 및 디자인.</p><a class="work-video-link" href="#clinic">병원 마케팅·방송 스케치 보기</a></div></article><article class="work-card"><span class="mini">SOCIAL &amp; VIDEO</span><div><h3>숏폼 · 비주얼</h3><p>릴스, 카드뉴스, 포스터, 촬영과 편집으로 완성하는 콘텐츠.</p><a class="work-video-link" href="#shortform">실제 영상 포트폴리오 보기</a><a class="work-shun-link" href="#shun-menu">실제 메뉴 디자인 보기</a></div></article><article class="work-card"><span class="mini">SEARCH &amp; STORY</span><div><h3>블로그 · SEO</h3><p>검색에서 발견되고 실제 경험으로 신뢰를 쌓는 글과 채널 운영.</p><a class="work-video-link" href="#blog-growth">블로그 노출 성과 보기</a><a class="work-video-link work-ba-link" href="#before-after">전·후 변화 바로 보기</a></div></article></div></section>
+<section class="section ba-section" id="before-after" aria-labelledby="ba-title">
+  <div class="section-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="section-title"><h2 id="ba-title">Before<br>&amp; After.</h2><p>링크로 들어가지 않아도 바로 보이는 변화. 맡기기 전과 제이앤한끗 관리 후가 한눈에 비교됩니다.</p></div>
+  <div class="ba-layout">
+<figure class="ba-showcase">
+    <div class="ba-showcase-frame">
+      <img src="autotrade_before_after_card.png" width="2400" height="1440" loading="eager" decoding="async" alt="A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 BEFORE·AFTER 비교. 왼쪽은 모자이크 처리된 기존 PC 대문, 오른쪽은 브랜드 컬러와 상담 동선을 적용한 리뉴얼 PC 대문 시안. 업체명·담당자·연락처는 모자이크 및 010-XXXX-XXXX로 익명화.">
+    </div>
+    <figcaption>
+      <span><b>BEFORE</b> 기존 PC 대문(모자이크 처리) <span class="ba-fig-arrow" aria-hidden="true">→</span> <b>AFTER</b> 리뉴얼 PC 대문 시안<br><small>A 모빌리티 컴퍼니(가명) · 상호·담당자·연락처 익명화</small></span>
+      <button class="zoom-btn" type="button" data-zoom-src="autotrade_before_after_card.png" data-zoom-alt="A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 BEFORE·AFTER 비교 카드 크게 보기" data-zoom-title="A 모빌리티 컴퍼니(가명) · PC 대문 BEFORE / AFTER">확대해서 보기 ↗</button>
+    </figcaption>
+  </figure>
+<div class="ba-side">
+<div class="ba-compare" role="group" aria-label="맡기기 전과 제이앤한끗 관리 후 비교">
+    <article class="ba-card ba-before">
+      <header class="ba-card-head"><span class="ba-pill">BEFORE</span><h3>맡기기 전</h3></header>
+      <ul class="ba-list">
+        <li><strong>감으로 올리는 업로드</strong><span>무엇을, 언제, 어떻게 올릴지 매번 처음부터 고민</span></li>
+        <li><strong>일관성 없는 대문·프로필</strong><span>첫 화면만 봐도 브랜드가 한눈에 읽히지 않음</span></li>
+        <li><strong>검색 노출·유입 전략 부재</strong><span>글이 쌓여도 검색에서 발견되지 않음</span></li>
+      </ul>
     </article>
-    <article class="work-card">
-      <span class="work-num">02</span>
-      <span class="mini">SOCIAL &amp; VIDEO</span>
-      <div><h3>숏폼 · 비주얼</h3><p>릴스, 카드뉴스, 포스터, 촬영과 편집으로 완성하는 콘텐츠.</p><a class="work-video-link" href="#shortform">실제 영상 포트폴리오 보기</a><a class="work-shun-link" href="#shun-menu">실제 메뉴 디자인 보기</a></div>
-    </article>
-    <article class="work-card">
-      <span class="work-num">03</span>
-      <span class="mini">SEARCH &amp; STORY</span>
-      <div><h3>블로그 · SEO</h3><p>검색에서 발견되고 실제 경험으로 신뢰를 쌓는 글과 채널 운영.</p><a class="work-video-link" href="#blog-growth">블로그 노출 성과 보기</a><a class="work-video-link work-ba-link" href="#before-after">전·후 변화 바로 보기</a></div>
+    <div class="ba-arrow" aria-hidden="true"><span>→</span></div>
+    <article class="ba-card ba-after">
+      <header class="ba-card-head"><span class="ba-pill">AFTER</span><h3>제이앤한끗 관리 후</h3></header>
+      <ul class="ba-list">
+        <li><strong>1개월 기획·제작·발행 루틴</strong><span>키워드 기획부터 제작·발행까지 4주 단위로</span></li>
+        <li><strong>한눈에 신뢰 가는 브랜딩 세팅</strong><span>PC 대문·프로필·상담 동선까지 한 화면에</span></li>
+        <li><strong>검증된 실전 지표</strong><span>내 채널을 직접 키운 실제 운영 데이터로 증명 — 자세한 수치는 아래 Selected Work에서</span></li>
+      </ul>
     </article>
   </div>
+  <p class="ba-footnote">실전 지표는 한끗 블로그(ye9961) 실제 운영 사례이며, 개별 업체의 노출을 보장하지 않습니다.</p>
+  <div class="ba-actions">
+    <a class="outline-btn" href="pricing/#compare">단가표에서 패키지 비교하기 ↗</a>
+    <a class="outline-btn" href="#blog-branding">블로그 브랜딩 사례 더 보기</a>
+    <a class="outline-btn" href="pricing/#blog">블로그 브랜딩 서비스 &amp; 단가 보기 ↗</a>
+    <a class="outline-btn" href="archive/#mobility-case">홈페이지 배너 리뉴얼 Before·After 보기 ↗</a>
+  </div>
+</div>
+</div>
 </section>
-
-<!-- ============ 4. SELECTED PROJECTS ============ -->
-<section class="section projects" id="selected-work" aria-labelledby="projects-heading">
-  <header class="section-head">
-    <p class="section-index">02 — Selected Projects</p>
-    <h2 id="projects-heading">Selected Projects.</h2>
-    <p class="section-desc">브랜드의 한끗을 실제 콘텐츠로 만든 작업들.</p>
-  </header>
-
-  <!-- 01 K-TAPAS -->
-  <article class="project project-ktapas" id="shortform" aria-labelledby="p-ktapas-title">
-    <header class="project-head">
-      <p class="project-num">01</p>
-      <div class="project-title-wrap">
-        <p class="project-kicker">F&amp;B · SHORT-FORM SERIES</p>
-        <h3 class="project-title" id="p-ktapas-title">K-TAPAS</h3>
-        <p class="project-lead">성수동 치킨집 K-타파스의 실제 이야기를 픽셀 캐릭터, 숏폼, 시리즈 콘텐츠로 풀어낸 브랜드 프로젝트.</p>
-      </div>
-    </header>
-    <div class="project-work">
-      <p class="project-label">핵심 작업물</p>
-      <div class="video-feature">
-        <div><p class="video-kicker">K-TAPAS × HANKKEUT</p><h3>브랜드 영상 포트폴리오</h3><p>EP.01 타파스 그게 뭔데? · 브랜드 소개 영상</p></div>
-        <div class="video-actions"><button class="video-play-button" id="video-open" type="button"><span aria-hidden="true">▶</span> 영상 재생</button><a class="video-external" href="https://youtu.be/fBwmcEIhglc?si=8vs9Vy9lvPsDFDdP" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a></div>
-      </div>
-      <div class="video-gallery-head"><h3>콘텐츠 갤러리</h3><div class="gallery-nav"><button type="button" id="gallery-prev" aria-label="이전 콘텐츠">‹</button><button type="button" id="gallery-next" aria-label="다음 콘텐츠">›</button></div></div>
-      <div class="video-gallery" id="video-gallery">
+<section class="section shortform-section" id="shortform" aria-labelledby="shortform-heading">
+  <div class="section-title"><h2 id="shortform-heading">Short-form<br>&amp; Visual.</h2><p>K-TAPAS의 실제 이야기를 픽셀 캐릭터, 숏폼, 시리즈 콘텐츠로 풀어낸 브랜드 프로젝트.</p></div>
+  <div class="video-feature">
+    <div><p class="video-kicker">K-TAPAS × HANKKEUT</p><h3>브랜드 영상 포트폴리오</h3><p>EP.01 타파스 그게 뭔데? · 브랜드 소개 영상</p></div>
+    <div class="video-actions"><button class="video-play-button" id="video-open" type="button"><span aria-hidden="true">▶</span> 영상 재생</button><a class="video-external" href="https://youtu.be/fBwmcEIhglc?si=8vs9Vy9lvPsDFDdP" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a></div>
+  </div>
+  <div class="video-gallery-head"><h3>콘텐츠 갤러리</h3><div class="gallery-nav"><button type="button" id="gallery-prev" aria-label="이전 콘텐츠">‹</button><button type="button" id="gallery-next" aria-label="다음 콘텐츠">›</button></div></div>
+  <div class="video-gallery" id="video-gallery">
     <article class="visual-card" style="--series-color:#69dfb8">
       <button class="visual-poster" type="button" data-video="fBwmcEIhglc" data-caption="EP.01 타파스 그게 뭔데? 전격 공개!" aria-label="EP.01 영상 재생"><img src="ktapas-ep01.png" loading="lazy" alt="EP.01 성수동 치킨집 직원들의 정체, 타파스 그게 뭔데? 전격 공개!"></button>
       <div class="visual-info"><h3>EP.01 타파스 그게 뭔데?</h3><a class="visual-watch" href="https://www.youtube.com/watch?v=fBwmcEIhglc" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a><details><summary>기획과 제작 결과</summary><div class="visual-detail"><strong>ACTION</strong><p>직원 캐릭터 기획 · 브랜드 세계관 구축 · 썸네일 디자인</p><strong>RESULT</strong><p>브랜드 캐릭터 소개 및 시리즈 콘텐츠 비주얼 제작</p></div></details></div>
@@ -232,51 +245,66 @@
       <button class="visual-poster" type="button" data-preview="ktapas-closing.png" data-caption="K-TAPAS 연말 마감 안내" aria-label="연말 마감 안내 썸네일 크게 보기"><img src="ktapas-closing.png" loading="lazy" alt="K-TAPAS 연말 마감 안내, 새벽 1시 30분 마감 타임!"></button>
       <div class="visual-info"><h3>K-TAPAS 연말 마감 안내</h3><details><summary>기획과 제작 결과</summary><div class="visual-detail"><strong>ACTION</strong><p>영업시간 안내 기획 · 유머 카피 · 캐릭터 시즌 비주얼</p><strong>RESULT</strong><p>운영 정보를 친근한 브랜드 콘텐츠로 재구성</p></div></details></div>
     </article>
-      </div>
+  </div>
+  <div class="video-process"><div><h3>ACTION</h3><p>브랜드 콘텐츠 기획 · 스토리보드 · 대본 · 캐릭터 세계관 · 촬영 및 영상 편집 · SNS 운영</p></div><span aria-hidden="true">→</span><div><h3>RESULT</h3><p>픽셀 시리즈 콘텐츠 · 숏폼 및 썸네일 · 시즌별 홍보 비주얼 · 매장 안내 콘텐츠</p></div></div>
+<details class="sf-more"><summary>더 많은 에피소드 · 인스타그램 원본 · 전체 작업물 모으기</summary><div class="sf-more-body">
+<div class="future-projects"><h3>더 많은 에피소드</h3><p><a href="https://www.youtube.com/watch?v=wKGwE50yzDs" target="_blank" rel="noopener noreferrer">EP.03 치킨무까지 직접 담근 이유 <small>공개 영상 ↗</small></a></p><p><a href="https://www.youtube.com/watch?v=yfTVVrzFsa0" target="_blank" rel="noopener noreferrer">EP.04 운이 <small>공개 영상 ↗</small></a></p></div>
+  <a class="outline-btn" href="archive/" style="margin-right:10px;margin-bottom:10px">전체 작업물 모음집 보기 ↗</a>
+  <div class="ktapas-original-links" aria-label="K-TAPAS 실제 인스타그램 게시물"><a href="https://www.instagram.com/p/DfGoavAIERu/" target="_blank" rel="noopener noreferrer"><small>캐러셀</small><strong>K-TAPAS 캐러셀</strong><span>인스타그램 원본 보기</span></a><a href="https://www.instagram.com/reel/DanC7e6vpzc/" target="_blank" rel="noopener noreferrer"><small>릴스</small><strong>K-TAPAS 전·후 비교</strong><span>인스타그램 원본 보기</span></a><a href="https://www.instagram.com/p/DfTTUxBj16P/" target="_blank" rel="noopener noreferrer"><small>캐러셀</small><strong>K-TAPAS 메뉴 개편</strong><span>인스타그램 원본 보기</span></a></div>
+  <a class="outline-btn" href="#contact">브랜드 영상 제작 문의</a>
+</div></details>
+<dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title">
+    <div class="media-dialog-head"><h3 id="media-title">영상 포트폴리오</h3><button type="button" id="media-close" aria-label="닫기">×</button></div>
+    <div id="media-content"></div>
+    <a id="media-youtube" class="video-external" href="https://youtu.be/fBwmcEIhglc?si=8vs9Vy9lvPsDFDdP" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+  </dialog>
+</section>
+</section>
+<section class="section shun-section" id="shun-menu" aria-labelledby="shun-home-title">
+  <div class="shun-band">
+  <div class="shun-heading"><div><p class="shun-category">F&amp;B · INSTAGRAM DESIGN</p><h2 id="shun-home-title">속초 슌 <span>SHUN.</span></h2><p class="shun-description">제철 한상 음식점 · 런치 메뉴 캐러셀 4장</p></div>
+  <div class="shun-links">
+    <a class="shun-original" href="https://www.instagram.com/p/DfFMsYqFKpa/" target="_blank" rel="noopener noreferrer">인스타그램 원본 게시물 보기</a>
+    <a class="shun-reel" href="https://www.instagram.com/reel/Df_YZdpOvNV/?evlk=MjFqNWo3dXpob2Iw" target="_blank" rel="noopener noreferrer"><span class="shun-reel-kicker">2026.11.20 · 연말 릴스</span><strong>“밥부터 술안주까지, 안 되는 게 없는 속초 슌!”</strong><span class="shun-reel-cta">연말 릴스 보기 <span aria-hidden="true">↗</span></span></a>
+  </div></div>
+  <div class="shun-gallery"><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 코다리해물찜정식" data-preview="archive/assets/shun/lunch-01.jpg" aria-label="속초 슌 · 코다리해물찜정식 크게 보기"><img src="archive/assets/shun/lunch-01.jpg" alt="속초 슌 · 코다리해물찜정식 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>코다리해물찜정식</figcaption></figure><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 국밥 · 해장국" data-preview="archive/assets/shun/lunch-02.jpg" aria-label="속초 슌 · 국밥 · 해장국 크게 보기"><img src="archive/assets/shun/lunch-02.jpg" alt="속초 슌 · 국밥 · 해장국 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>국밥 · 해장국</figcaption></figure><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 곁들임 메뉴" data-preview="archive/assets/shun/lunch-03.jpg" aria-label="속초 슌 · 곁들임 메뉴 크게 보기"><img src="archive/assets/shun/lunch-03.jpg" alt="속초 슌 · 곁들임 메뉴 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>곁들임 메뉴</figcaption></figure><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 100% 메밀 막국수" data-preview="archive/assets/shun/lunch-04.jpg" aria-label="속초 슌 · 100% 메밀 막국수 크게 보기"><img src="archive/assets/shun/lunch-04.jpg" alt="속초 슌 · 100% 메밀 막국수 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>100% 메밀 막국수</figcaption></figure></div>
+  </div>
+  <p class="shun-note">2026.10.29 발행 · 이미지를 누르면 크게 볼 수 있어요.</p>
+</section>
+</section>
+<section class="section clinic-section" id="clinic" aria-labelledby="clinic-heading">
+  <div class="section-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="section-title clinic-title">
+    <div>
+      <p class="clinic-kicker">병원 마케팅 · 한끗 마케터</p>
+      <h2 id="clinic-heading">Medical<br>&amp; Care.</h2>
     </div>
-    <div class="project-proof">
-      <p class="project-label">성과</p>
-      <p class="project-result">픽셀 시리즈 콘텐츠 · 숏폼 및 썸네일 · 시즌별 홍보 비주얼 · 매장 안내 콘텐츠</p>
-    </div>
-    <div class="project-detail">
-      <p class="project-label">상세보기</p>
-      <div class="project-links">
-        <a class="outline-btn" href="archive/">전체 작업물 모음집 보기 ↗</a>
-        <a class="outline-btn" href="#contact">브랜드 영상 제작 문의</a>
-      </div>
-      <details class="project-more"><summary>작업 노트 · 에피소드 · 인스타그램 원본</summary>
-        <div class="project-more-body">
-          <dl class="project-meta">
-            <div><dt>ACTION</dt><dd>브랜드 콘텐츠 기획 · 스토리보드 · 대본 · 캐릭터 세계관 · 촬영 및 영상 편집 · SNS 운영</dd></div>
-          </dl>
-          <div class="future-projects"><h3>더 많은 에피소드</h3><p><a href="https://www.youtube.com/watch?v=wKGwE50yzDs" target="_blank" rel="noopener noreferrer">EP.03 치킨무까지 직접 담근 이유 <small>공개 영상 ↗</small></a></p><p><a href="https://www.youtube.com/watch?v=yfTVVrzFsa0" target="_blank" rel="noopener noreferrer">EP.04 운이 <small>공개 영상 ↗</small></a></p></div>
-          <div class="ktapas-original-links" aria-label="K-TAPAS 실제 인스타그램 게시물"><a href="https://www.instagram.com/p/DfGoavAIERu/" target="_blank" rel="noopener noreferrer"><small>캐러셀</small><strong>K-TAPAS 캐러셀</strong><span>인스타그램 원본 보기</span></a><a href="https://www.instagram.com/reel/DanC7e6vpzc/" target="_blank" rel="noopener noreferrer"><small>릴스</small><strong>K-TAPAS 전·후 비교</strong><span>인스타그램 원본 보기</span></a><a href="https://www.instagram.com/p/DfTTUxBj16P/" target="_blank" rel="noopener noreferrer"><small>캐러셀</small><strong>K-TAPAS 메뉴 개편</strong><span>인스타그램 원본 보기</span></a></div>
-        </div>
-      </details>
-    </div>
-  </article>
+    <p>자연방한의원(<b>@fornaturemedi</b>)과 함께한 병원 마케팅. 한방 약초 요정 자연이 캐릭터 기획부터 방송 스케치 홍보 릴스까지, 병원의 이야기를 동네 일상만화처럼 가볍고 친근하게 풀어냈습니다.</p>
+  </div>
 
-  <!-- 02 자연방한의원 -->
-  <article class="project project-clinic" id="clinic" aria-labelledby="clinic-heading">
-    <header class="project-head">
-      <p class="project-num">02</p>
-      <div class="project-title-wrap">
-        <p class="project-kicker">병원 마케팅 · 한끗 마케터</p>
-        <h3 class="project-title" id="clinic-heading">Medical &amp; Care.</h3>
-        <p class="project-client">자연방한의원 <small>@fornaturemedi</small> <span aria-hidden="true">·</span> 조성훈 원장님</p>
-        <p class="project-lead">한방의원의 차분한 신뢰감은 살리고, SNS는 동네 일상만화처럼 더 가볍고 친근하게 — 마스코트 캐릭터 기획부터 방송 스케치 홍보 릴스까지 한끗이 직접 기획·제작했습니다.</p>
+  <div class="clinic-overview">
+    <div class="clinic-client">
+      <p class="clinic-badge">병원 마케팅 · 한끗 마케터</p>
+      <h3 class="clinic-client-name">자연방한의원 <small>@fornaturemedi</small></h3>
+      <p class="clinic-client-desc">한방의원의 차분한 신뢰감은 살리고, SNS는 동네 일상만화처럼 더 가볍고 친근하게. 마스코트 캐릭터 기획부터 방송 스케치 홍보 릴스까지 한끗이 직접 기획·제작했습니다.</p>
+    </div>
+    <dl class="clinic-metrics" aria-label="자연방한의원 인스타그램 계정 지표">
+      <div class="clinic-metric"><dt>팔로워</dt><dd><span class="clinic-num" data-count="1235" data-decimals="0">1,235</span><small>명</small></dd></div>
+      <div class="clinic-metric"><dt>게시물</dt><dd><span class="clinic-num" data-count="111" data-decimals="0">111</span><small>개</small></dd></div>
+      <div class="clinic-metric"><dt>최근 30일 조회</dt><dd><span class="clinic-num" data-count="2.4" data-decimals="1">2.4</span><small>만회</small></dd></div>
+      <div class="clinic-metric clinic-metric-wide"><dt>단일 게시물 조회</dt><dd class="clinic-post-views"><b class="clinic-num" data-count="7704" data-decimals="0">7,704</b><span class="clinic-dot" aria-hidden="true">·</span><b class="clinic-num" data-count="3981" data-decimals="0">3,981</b><span class="clinic-dot" aria-hidden="true">·</span><b class="clinic-num" data-count="3943" data-decimals="0">3,943</b><small>회</small></dd></div>
+    </dl>
+  </div>
+  <p class="clinic-metric-note">자료: 자연방한의원 인스타그램(@fornaturemedi) 계정 화면 캡처(2026.12.10 기준). 계정 성과는 콘텐츠와 시점에 따라 달라질 수 있습니다.</p>
+
+  <article class="clinic-work clinic-character" aria-labelledby="clinic-character-title">
+    <header class="clinic-work-head">
+      <div>
+        <p class="clinic-work-kicker">01 · CHARACTER &amp; SERIES</p>
+        <h3 id="clinic-character-title">마스코트 <span class="pencil pencil-underline pencil-rose"><span class="pencil-word">자연이</span><svg class="pencil-svg" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M3 13C40 7 76 12 112 10C150 8 198 5 237 8"/><path class="pencil-b" d="M5 17C50 12 92 15 130 13C170 11 206 9 235 12"/></svg></span>와 원장님, 시리즈 캐릭터 5종</h3>
       </div>
     </header>
-    <div class="project-work">
-      <p class="project-label">핵심 작업물</p>
-      <section class="clinic-work clinic-character" aria-labelledby="clinic-character-title">
-        <header class="clinic-work-head">
-          <div>
-            <p class="clinic-work-kicker">01 · CHARACTER &amp; SERIES</p>
-            <h4 id="clinic-character-title" class="clinic-work-title">마스코트 자연이와 원장님, 시리즈 캐릭터 5종</h4>
-          </div>
-        </header>
-  <div class="clinic-character-grid">
+    <div class="clinic-character-grid">
       <figure class="clinic-duo">
         <button type="button" class="clinic-zoom" data-zoom-src="assets/jayeon-work/director-duo.webp" data-zoom-alt="한방 약초 요정 자연이와 회색 스크럽 차림의 조성훈 원장님 캐릭터가 나란히 서서 손을 흔드는 투샷" data-zoom-title="자연이 + 원장님 투샷">
           <img src="assets/jayeon-work/director-duo.webp" width="866" height="677" loading="lazy" decoding="async" alt="한방 약초 요정 자연이와 회색 스크럽 차림의 조성훈 원장님 캐릭터가 나란히 서서 손을 흔드는 투샷">
@@ -293,8 +321,8 @@
         </dl>
       </div>
     </div>
-        <h4 class="clinic-series-title">시리즈 캐릭터 5종</h4>
-        <ol class="clinic-series">
+    <h4 class="clinic-series-title">시리즈 캐릭터 5종</h4>
+    <ol class="clinic-series">
       <li>
         <figure>
           <button type="button" class="clinic-zoom" data-zoom-src="assets/jayeon-work/concept-1-chef.webp" data-zoom-alt="쉐프 한의사 — 두건과 앞치마를 두른 원장님 캐릭터가 냄비를 들고, 자연이가 곁에서 웃는 모습" data-zoom-title="01 · 쉐프 한의사">
@@ -341,10 +369,11 @@
         </figure>
       </li>
     </ol>
-      </section>
-      <section class="clinic-work clinic-broadcast" aria-labelledby="clinic-broadcast-title">
-        <div class="clinic-broadcast-grid">
-    <figure class="clinic-reel">
+  </article>
+
+  <article class="clinic-work clinic-broadcast" aria-labelledby="clinic-broadcast-title">
+    <div class="clinic-broadcast-grid">
+      <figure class="clinic-reel">
         <p class="clinic-onair"><span class="clinic-onair-dot" aria-hidden="true"></span>ON AIR <span class="clinic-onair-sep" aria-hidden="true">·</span> 채널A 방송 스케치</p>
         <video controls playsinline preload="metadata" poster="assets/jayeon-work/broadcast-sketch-poster.jpg" width="720" height="1280" aria-label="채널A 우리동네 셀럽 1%의 비밀 방송 스케치 홍보 릴스, 36초">
           <source src="assets/jayeon-work/broadcast-sketch.mp4" type="video/mp4">
@@ -352,144 +381,40 @@
         </video>
         <figcaption>자연이 하품 반전 오프닝 · 9:16 세로형 · 36초 · 소리 포함</figcaption>
       </figure>
-          <div class="clinic-broadcast-copy">
-            <p class="clinic-work-kicker">02 · BROADCAST SKETCH</p>
-            <p class="clinic-broadcast-tag">방송 스케치</p>
-            <h4 id="clinic-broadcast-title" class="clinic-work-title">채널A 《우리동네 셀럽 1%의 비밀》<br>방송 스케치</h4>
-            <p class="clinic-broadcast-desc">채널A 방송을 앞두고 만든 36초 세로형 홍보 릴스. 자연이의 하품 반전 오프닝으로 시작해 조성훈 원장님의 방송 촬영 비하인드와 자연이 애니메이션을 한 편에 담았습니다.</p>
-            <dl class="clinic-points">
-              <div><dt>영상 구성</dt><dd>자연이 하품 반전 오프닝 + 원장님 촬영 비하인드</dd></div>
-              <div><dt>포맷</dt><dd>9:16 세로형 · 36초 · 소리 포함</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-    </div>
-    <div class="project-proof">
-      <p class="project-label">성과</p>
-      <div class="clinic-overview">
-    <dl class="clinic-metrics" aria-label="자연방한의원 인스타그램 계정 지표">
-      <div class="clinic-metric"><dt>팔로워</dt><dd><span class="clinic-num" data-count="1235" data-decimals="0">1,235</span><small>명</small></dd></div>
-      <div class="clinic-metric"><dt>게시물</dt><dd><span class="clinic-num" data-count="111" data-decimals="0">111</span><small>개</small></dd></div>
-      <div class="clinic-metric"><dt>최근 30일 조회</dt><dd><span class="clinic-num" data-count="2.4" data-decimals="1">2.4</span><small>만회</small></dd></div>
-      <div class="clinic-metric clinic-metric-wide"><dt>단일 게시물 조회</dt><dd class="clinic-post-views"><b class="clinic-num" data-count="7704" data-decimals="0">7,704</b><span class="clinic-dot" aria-hidden="true">·</span><b class="clinic-num" data-count="3981" data-decimals="0">3,981</b><span class="clinic-dot" aria-hidden="true">·</span><b class="clinic-num" data-count="3943" data-decimals="0">3,943</b><small>회</small></dd></div>
-    </dl>
-      </div>
-      <p class="clinic-metric-note">자료: 자연방한의원 인스타그램(@fornaturemedi) 계정 화면 캡처(2026.12.10 기준). 계정 성과는 콘텐츠와 시점에 따라 달라질 수 있습니다.</p>
-    </div>
-    <div class="project-detail">
-      <p class="project-label">상세보기</p>
-      <div class="project-links">
+      <div class="clinic-broadcast-copy">
+        <p class="clinic-work-kicker">02 · BROADCAST SKETCH</p>
+        <p class="clinic-broadcast-tag">방송 스케치</p>
+        <h3 id="clinic-broadcast-title">채널A 《우리동네 셀럽 1%의 비밀》<br>방송 스케치</h3>
+        <p class="clinic-broadcast-desc">채널A 방송을 앞두고 만든 36초 세로형 홍보 릴스. 자연이의 하품 반전 오프닝으로 시작해 조성훈 원장님의 방송 촬영 비하인드와 자연이 애니메이션을 한 편에 담았습니다.</p>
+        <dl class="clinic-points">
+          <div><dt>영상 구성</dt><dd>자연이 하품 반전 오프닝 + 원장님 촬영 비하인드</dd></div>
+          <div><dt>포맷</dt><dd>9:16 세로형 · 36초 · 소리 포함</dd></div>
+        </dl>
+        <p class="clinic-compliance">의료광고법 기준을 준수해 과장·유인 표현 없이 구성했으며, 원장님 검수 후 공개를 전제로 합니다.</p>
         <a class="clinic-cta" href="#contact">병원 마케팅 문의하기 <span aria-hidden="true">→</span></a>
         <a class="clinic-vlog-link" href="#selected-work" data-tab-target="tab-vlog"><span class="clinic-vlog-icon" aria-hidden="true">▶</span> 자연방한의원 촬영 비하인드 브이로그 보기 <span aria-hidden="true">→</span></a>
-        <a class="outline-btn" href="archive/">아카이브에서 보기 ↗</a>
-      </div>
-      <p class="clinic-compliance">의료광고법 기준을 준수해 과장·유인 표현 없이 구성했으며, 원장님 검수 후 공개를 전제로 합니다.</p>
-    </div>
-  </article>
-
-  <!-- 03 속초 슌 -->
-  <article class="project project-shun" id="shun-menu" aria-labelledby="shun-home-title">
-    <header class="project-head">
-      <p class="project-num">03</p>
-      <div class="project-title-wrap">
-        <p class="project-kicker">F&amp;B · INSTAGRAM DESIGN</p>
-        <h3 class="project-title" id="shun-home-title">속초 슌 <span>SHUN.</span></h3>
-        <p class="project-lead">제철 한상 음식점 · 런치 메뉴 캐러셀 4장 · 인스타그램 연말 릴스</p>
-      </div>
-    </header>
-    <div class="project-work">
-      <p class="project-label">핵심 작업물</p>
-      <div class="shun-gallery"><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 코다리해물찜정식" data-preview="archive/assets/shun/lunch-01.jpg" aria-label="속초 슌 · 코다리해물찜정식 크게 보기"><img src="archive/assets/shun/lunch-01.jpg" alt="속초 슌 · 코다리해물찜정식 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>코다리해물찜정식</figcaption></figure><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 국밥 · 해장국" data-preview="archive/assets/shun/lunch-02.jpg" aria-label="속초 슌 · 국밥 · 해장국 크게 보기"><img src="archive/assets/shun/lunch-02.jpg" alt="속초 슌 · 국밥 · 해장국 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>국밥 · 해장국</figcaption></figure><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 곁들임 메뉴" data-preview="archive/assets/shun/lunch-03.jpg" aria-label="속초 슌 · 곁들임 메뉴 크게 보기"><img src="archive/assets/shun/lunch-03.jpg" alt="속초 슌 · 곁들임 메뉴 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>곁들임 메뉴</figcaption></figure><figure class="shun-card"><button type="button" class="visual-poster shun-thumb" data-caption="속초 슌 · 100% 메밀 막국수" data-preview="archive/assets/shun/lunch-04.jpg" aria-label="속초 슌 · 100% 메밀 막국수 크게 보기"><img src="archive/assets/shun/lunch-04.jpg" alt="속초 슌 · 100% 메밀 막국수 메뉴 디자인" width="1080" height="1440" loading="lazy" decoding="async"></button><figcaption>100% 메밀 막국수</figcaption></figure></div>
-      <div class="shun-links">
-        <a class="shun-original" href="https://www.instagram.com/p/DfFMsYqFKpa/" target="_blank" rel="noopener noreferrer">인스타그램 원본 게시물 보기</a>
-        <a class="shun-reel" href="https://www.instagram.com/reel/Df_YZdpOvNV/?evlk=MjFqNWo3dXpob2Iw" target="_blank" rel="noopener noreferrer"><span class="shun-reel-kicker">2026.11.20 · 연말 릴스 · @sokcho_shun1017</span><strong>“밥부터 술안주까지, 안 되는 게 없는 속초 슌!”</strong><span class="shun-reel-cta">연말 릴스 보기 <span aria-hidden="true">↗</span></span></a>
-      </div>
-    </div>
-    <div class="project-proof">
-      <p class="project-label">성과</p>
-      <p class="project-result">상위 노출 효자 콘텐츠 · 지역 맛집 SEO</p>
-      <p class="shun-note">2026.10.29 발행 · 이미지를 누르면 크게 볼 수 있어요.</p>
-    </div>
-    <div class="project-detail">
-      <p class="project-label">상세보기</p>
-      <div class="project-links">
-        <a class="outline-btn" href="archive/#shun-menu">아카이브 · 속초 슌 보기 ↗</a>
-        <a class="outline-btn" href="https://blog.naver.com/ye9961/224469193135" target="_blank" rel="noopener noreferrer">블로그 리뷰 보기 ↗</a>
       </div>
     </div>
   </article>
-
-  <!-- 04 A 모빌리티 -->
-  <article class="project project-mobility" id="before-after" aria-labelledby="ba-title">
-    <header class="project-head">
-      <p class="project-num">04</p>
-      <div class="project-title-wrap">
-        <p class="project-kicker">A 모빌리티 컴퍼니(가명) · 자동차 리스·렌트 브랜딩</p>
-        <h3 class="project-title" id="ba-title">Before &amp; After.</h3>
-        <p class="project-lead">링크로 들어가지 않아도 바로 보이는 변화. 맡기기 전과 제이앤한끗 관리 후가 한눈에 비교됩니다.</p>
-      </div>
-    </header>
-    <div class="project-work">
-      <p class="project-label">핵심 작업물</p>
-      <figure class="ba-showcase">
-    <div class="ba-showcase-frame">
-      <img src="autotrade_before_after_card.png" width="2400" height="1440" loading="eager" decoding="async" alt="A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 BEFORE·AFTER 비교. 왼쪽은 모자이크 처리된 기존 PC 대문, 오른쪽은 브랜드 컬러와 상담 동선을 적용한 리뉴얼 PC 대문 시안. 업체명·담당자·연락처는 모자이크 및 010-XXXX-XXXX로 익명화.">
-    </div>
-    <figcaption>
-      <span><b>BEFORE</b> 기존 PC 대문(모자이크 처리) <span class="ba-fig-arrow" aria-hidden="true">→</span> <b>AFTER</b> 리뉴얼 PC 대문 시안<br><small>A 모빌리티 컴퍼니(가명) · 상호·담당자·연락처 익명화</small></span>
-      <button class="zoom-btn" type="button" data-zoom-src="autotrade_before_after_card.png" data-zoom-alt="A 모빌리티 컴퍼니(가명) 네이버 블로그 PC 대문 BEFORE·AFTER 비교 카드 크게 보기" data-zoom-title="A 모빌리티 컴퍼니(가명) · PC 대문 BEFORE / AFTER">확대해서 보기 ↗</button>
-    </figcaption>
-  </figure>
-    </div>
-    <div class="project-proof">
-      <p class="project-label">성과</p>
-      <div class="ba-compare" role="group" aria-label="맡기기 전과 제이앤한끗 관리 후 비교">
-    <article class="ba-card ba-before">
-      <header class="ba-card-head"><span class="ba-pill">BEFORE</span><h3>맡기기 전</h3></header>
-      <ul class="ba-list">
-        <li><strong>감으로 올리는 업로드</strong><span>무엇을, 언제, 어떻게 올릴지 매번 처음부터 고민</span></li>
-        <li><strong>일관성 없는 대문·프로필</strong><span>첫 화면만 봐도 브랜드가 한눈에 읽히지 않음</span></li>
-        <li><strong>검색 노출·유입 전략 부재</strong><span>글이 쌓여도 검색에서 발견되지 않음</span></li>
-      </ul>
-    </article>
-    <div class="ba-arrow" aria-hidden="true"><span>→</span></div>
-    <article class="ba-card ba-after">
-      <header class="ba-card-head"><span class="ba-pill">AFTER</span><h3>제이앤한끗 관리 후</h3></header>
-      <ul class="ba-list">
-        <li><strong>1개월 기획·제작·발행 루틴</strong><span>키워드 기획부터 제작·발행까지 4주 단위로</span></li>
-        <li><strong>한눈에 신뢰 가는 브랜딩 세팅</strong><span>PC 대문·프로필·상담 동선까지 한 화면에</span></li>
-        <li><strong>검증된 실전 지표</strong><span>내 채널을 직접 키운 실제 운영 데이터로 증명 — 자세한 수치는 아래 Selected Work에서</span></li>
-      </ul>
-    </article>
-  </div>
-      <p class="ba-footnote">실전 지표는 한끗 블로그(ye9961) 실제 운영 사례이며, 개별 업체의 노출을 보장하지 않습니다.</p>
-    </div>
-    <div class="project-detail">
-      <p class="project-label">상세보기</p>
-      <div class="project-links ba-actions">
-        <a class="outline-btn" href="pricing/#compare">단가표에서 패키지 비교하기 ↗</a>
-        <a class="outline-btn" href="#blog-branding">블로그 브랜딩 사례 더 보기</a>
-        <a class="outline-btn" href="pricing/#blog">블로그 브랜딩 서비스 &amp; 단가 보기 ↗</a>
-        <a class="outline-btn" href="archive/#mobility-case">홈페이지 배너 리뉴얼 Before·After 보기 ↗</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- category tabs / more work -->
-  <div class="more-work" id="more-work">
-    <header class="more-work-head">
-      <p class="section-index">More work</p>
-      <h3>업종별 레퍼런스</h3>
-      <p>업종별 포트폴리오 · 콘텐츠 기획과 실제 운영 사례</p>
-    </header>
-    <div class="proof-tabs" role="tablist" aria-label="업종별 레퍼런스 필터">
+</section>
+<section class="section proof-section" id="selected-work" aria-labelledby="proof-heading"><div class="section-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="section-title proof-title"><h2 id="proof-heading">Selected Work<br>&amp; Proof.</h2><p>업종별 포트폴리오 · 콘텐츠 기획과 실제 운영 성과</p></div>
+<div class="proof-stats" id="blog-growth" aria-label="한끗 블로그 검색 노출 성과">
+  <article class="proof-stat is-score"><p class="proof-stat-label">리뷰노트 노출점수</p><strong class="proof-stat-value">92.8<span>점</span></strong><p class="proof-stat-meta">2026.12.31 · 방문자 <b>390명</b><br>12.28 91.3점 대비 <b>+1.5</b></p></article>
+  <article class="proof-stat"><p class="proof-stat-label">블로그 이웃</p><strong class="proof-stat-value">505<span>명</span></strong><p class="proof-stat-meta">2026.12.31 기준<br>12.28 500명 대비 <b>+5</b></p></article>
+  <article class="proof-stat"><p class="proof-stat-label">슈퍼멤버스 인플루언서 랭킹</p><strong class="proof-stat-value">37,874<span>위</span></strong><p class="proof-stat-meta">상위 <b>11.44%</b> · 2026.12.29</p></article>
+  <article class="proof-stat"><p class="proof-stat-label">현재 노출 등급</p><strong class="proof-stat-value">최적급</strong><p class="proof-stat-meta">과거 준최2 → <b>최적급</b><br>블라이 2026.12.24</p></article>
+  <article class="proof-stat"><p class="proof-stat-label">누적 방문자</p><strong class="proof-stat-value">30,974<span>+</span></strong><p class="proof-stat-meta">2026.12.28 · 방문 <b>349명</b></p></article>
+</div>
+<p class="proof-stats-sub">리뷰노트 통합검색 노출 <b>24,697위</b> (2026.12.24) · 검색 유입 <b>90%+</b> · 인기글 조회 <b>8,205+</b> · 오늘 조회수 <b>507회</b> (2026.12.28)</p>
+<p class="profile-thumb-note">실제 발행 글의 대표 사진과 제목을 누르면 원문으로 연결됩니다. 증빙 캡처와 출처는 아래에서 펼쳐 볼 수 있어요.</p>
+<div class="proof-tabs" role="tablist" aria-label="업종별 레퍼런스 필터">
 <button id="tab-beauty" class="proof-tab" type="button" role="tab" aria-controls="panel-beauty" aria-selected="true" tabindex="0">뷰티 · 헤어</button>
 <button id="tab-food" class="proof-tab" type="button" role="tab" aria-controls="panel-food" aria-selected="false" tabindex="-1">음식 · 맛집</button>
 <button id="tab-service" class="proof-tab" type="button" role="tab" aria-controls="panel-service" aria-selected="false" tabindex="-1">앱 · 서비스 광고</button>
 <button id="tab-vlog" class="proof-tab" type="button" role="tab" aria-controls="panel-vlog" aria-selected="false" tabindex="-1">브이로그 · 일상 · 여행</button>
 </div>
-    <div class="proof-panel" id="panel-beauty" role="tabpanel" aria-labelledby="tab-beauty">
+<div class="proof-panel" id="panel-beauty" role="tabpanel" aria-labelledby="tab-beauty">
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224506654429" target="_blank" rel="noopener noreferrer" aria-label="차홍룸 잠실점 남자 커트&amp;다운펌 후기 — 사진 5장 · GIF 20개 · 시술 디테일과 생생한 1인칭 후기 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224506654429.jpg" alt="차홍룸 잠실점에서 스타일리스트가 남자 커트를 마무리하는 모습" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">뷰티 · 헤어</p><h3 class="article-title">차홍룸 잠실점 남자 커트&amp;다운펌 후기</h3><p class="reference-description">사진 5장 · GIF 20개 · 시술 디테일과 생생한 1인칭 후기</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224500355305" target="_blank" rel="noopener noreferrer" aria-label="성수 뷰온느 속눈썹펌 솔직 후기 — 매장 정보·비포애프터 중심의 로컬 뷰티 전환형 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224500355305.jpg" alt="뷰온느 속눈썹펌 전과 후의 눈을 비교한 사진" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">뷰티 · 헤어</p><h3 class="article-title">성수 뷰온느 속눈썹펌 솔직 후기</h3><p class="reference-description">매장 정보·비포애프터 중심의 로컬 뷰티 전환형 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224517308106" target="_blank" rel="noopener noreferrer" aria-label="준오서울 한남점 남자머리 솔직 후기 — 사진 18장 · GIF 8개 · 검색 SEO(1,300자+) 디테일 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224517308106.jpg" alt="준오서울 한남점에서 스타일리스트가 남자 머리를 손질하는 모습" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">뷰티 · 헤어</p><h3 class="article-title">준오서울 한남점 남자머리 솔직 후기</h3><p class="reference-description">사진 18장 · GIF 8개 · 검색 SEO(1,300자+) 디테일 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
@@ -498,21 +423,18 @@
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224476755090" target="_blank" rel="noopener noreferrer" aria-label="오렌즈 글로이티어 미니 착용샷 비교 후기 — 블로그 인기글 · 생눈·착용샷 직관 비교 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224476755090.jpg" alt="오렌즈 글로이티어 미니 렌즈 제품과 착용 커버 이미지" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">뷰티 · 헤어</p><h3 class="article-title">오렌즈 글로이티어 미니 착용샷 비교 후기</h3><p class="reference-description">블로그 인기글 · 생눈·착용샷 직관 비교 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224486252686" target="_blank" rel="noopener noreferrer" aria-label="서울향수공방 라오크 성수 후기 — 서울숲 데이트 · 원데이 향수 만들기 체험 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224486252686.jpg" alt="창가 테이블 위에 놓인 라오크 향수 세 병" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">뷰티 · 체험</p><h3 class="article-title">서울향수공방 라오크 성수 후기</h3><p class="reference-description">서울숲 데이트 · 원데이 향수 만들기 체험 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 </div>
-
-    <div class="proof-panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food" hidden>
+<div class="proof-panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food" hidden>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224496232273" target="_blank" rel="noopener noreferrer" aria-label="성수동 과일모찌 유키모찌 후기 — 사진 12장 · GIF 1개 · 성수 디저트 맛집 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224496232273.jpg" alt="반으로 잘라 단면을 보여주는 딸기모찌" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">음식 · 맛집</p><h3 class="article-title">성수동 과일모찌 유키모찌 후기</h3><p class="reference-description">사진 12장 · GIF 1개 · 성수 디저트 맛집 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224469193135" target="_blank" rel="noopener noreferrer" aria-label="속초 맛집 슌 — 상위 노출 효자 콘텐츠 &amp; 지역 맛집 SEO — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224469193135.jpg" alt="나무 접시에 담긴 속초 슌의 제철음식" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">음식 · 맛집</p><h3 class="article-title">속초 맛집 슌</h3><p class="reference-description">상위 노출 효자 콘텐츠 &amp; 지역 맛집 SEO</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224486284414" target="_blank" rel="noopener noreferrer" aria-label="성수 고기맛집 도돗 뚝섬역 후기 — 블로그 인기글 · 모임·회식 타깃 성수 로컬 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224486284414.jpg" alt="그릴 위에 올려진 도돗의 삼겹살" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">음식 · 맛집</p><h3 class="article-title">성수 고기맛집 도돗 뚝섬역 후기</h3><p class="reference-description">블로그 인기글 · 모임·회식 타깃 성수 로컬 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224471198580" target="_blank" rel="noopener noreferrer" aria-label="바나에스프레소 레모니카노 후기 — 검색 상위 노출 효자 글 · 카페 메뉴 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224471198580.jpg" alt="바나에스프레소의 핑크 컵에 담긴 레모니카노" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">음식 · 맛집</p><h3 class="article-title">바나에스프레소 레모니카노 후기</h3><p class="reference-description">검색 상위 노출 효자 글 · 카페 메뉴 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224493872554" target="_blank" rel="noopener noreferrer" aria-label="비스타 워커힐 서울 조식·라운지 후기 — 블로그 인기글 · GIF 8개 · 호텔 F&amp;B·호캉스 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224493872554.jpg" alt="비스타 워커힐 서울 조식 접시에 담긴 스테이크와 샐러드" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">음식 · 맛집</p><h3 class="article-title">비스타 워커힐 서울 조식·라운지 후기</h3><p class="reference-description">블로그 인기글 · GIF 8개 · 호텔 F&amp;B·호캉스 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 </div>
-
-    <div class="proof-panel" id="panel-service" role="tabpanel" aria-labelledby="tab-service" hidden>
+<div class="proof-panel" id="panel-service" role="tabpanel" aria-labelledby="tab-service" hidden>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224500922394" target="_blank" rel="noopener noreferrer" aria-label="인핸즈 AI 사진관 솔직 후기 — AI/앱 서비스 브랜드 협업 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224500922394.jpg" alt="인핸즈 AI 사진관으로 만든 증명사진과 한끗 리뷰 커버" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">앱 · 서비스 광고</p><h3 class="article-title">인핸즈 AI 사진관 솔직 후기</h3><p class="reference-description">AI/앱 서비스 브랜드 협업 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 <a class="reference-card reference-card-full" href="https://blog.naver.com/ye9961/224501702039" target="_blank" rel="noopener noreferrer" aria-label="셀로직 SEO 블로그 키트 후기 — IT/솔루션 2,850자+ 심층 브랜디드 리뷰 — 블로그 글 보러가기 (새 탭)"><div class="post-thumb"><img src="thumbs/224501702039.jpg" alt="셀로직 워드프레스 AI 블로그 자동화 소개 커버" width="800" height="500" loading="eager" decoding="async"></div><div class="blog-post-summary"><div class="article-copy"><p class="reference-category">앱 · 서비스 광고</p><h3 class="article-title">셀로직 SEO 블로그 키트 후기</h3><p class="reference-description">IT/솔루션 2,850자+ 심층 브랜디드 리뷰</p></div></div><span class="reference-link">블로그 글 보러가기 <span class="ref-arrow" aria-hidden="true">↗</span></span></a>
 </div>
-
-    <div class="proof-panel proof-panel-vlog" id="panel-vlog" role="tabpanel" aria-labelledby="tab-vlog" hidden>
+<div class="proof-panel proof-panel-vlog" id="panel-vlog" role="tabpanel" aria-labelledby="tab-vlog" hidden>
 <article class="vlog-card">
   <video controls playsinline preload="metadata" poster="assets/jayeon-work/jayeon-vlog-vol1-poster.jpg" width="720" height="1280" aria-label="자연방한의원 Vol.1 촬영 비하인드 브이로그 릴스, 21초">
     <source src="assets/jayeon-work/jayeon-vlog-vol1.mp4" type="video/mp4">
@@ -532,29 +454,7 @@
 </article>
 <p class="vlog-note">다른 일상 · 여행 콘텐츠는 <a href="#shun-menu">속초 슌 섹션</a>과 <a href="archive/">아카이브</a>에서 이어집니다.</p>
 </div>
-
-    <p class="profile-thumb-note">실제 발행 글의 대표 사진과 제목을 누르면 원문으로 연결됩니다. 증빙 캡처와 출처는 아래 Performance &amp; Proof에서 펼쳐 볼 수 있어요.</p>
-    <p class="more-work-archive"><a href="archive/">전체 아카이브 보기 ↗</a></p>
-  </div>
-</section>
-
-<!-- ============ 5. PERFORMANCE & PROOF ============ -->
-<section class="section proof-section" id="proof" aria-labelledby="proof-heading">
-  <header class="section-head">
-    <p class="section-index">03 — Performance &amp; Proof</p>
-    <h2 id="proof-heading">Proof.</h2>
-    <p class="section-desc">한끗 블로그의 실제 운영 지표 · 콘텐츠 기획과 채널 운영의 결과</p>
-  </header>
-  <div class="proof-stats" id="blog-growth" aria-label="한끗 블로그 검색 노출 성과">
-  <article class="proof-stat is-score"><p class="proof-stat-label">리뷰노트 노출점수</p><strong class="proof-stat-value">92.8<span>점</span></strong><p class="proof-stat-meta">2026.12.31 · 방문자 <b>390명</b><br>12.28 91.3점 대비 <b>+1.5</b></p></article>
-  <article class="proof-stat"><p class="proof-stat-label">블로그 이웃</p><strong class="proof-stat-value">505<span>명</span></strong><p class="proof-stat-meta">2026.12.31 기준<br>12.28 500명 대비 <b>+5</b></p></article>
-  <article class="proof-stat"><p class="proof-stat-label">슈퍼멤버스 인플루언서 랭킹</p><strong class="proof-stat-value">37,874<span>위</span></strong><p class="proof-stat-meta">상위 <b>11.44%</b> · 2026.12.29</p></article>
-  <article class="proof-stat"><p class="proof-stat-label">현재 노출 등급</p><strong class="proof-stat-value">최적급</strong><p class="proof-stat-meta">과거 준최2 → <b>최적급</b><br>블라이 2026.12.24</p></article>
-  <article class="proof-stat"><p class="proof-stat-label">누적 방문자</p><strong class="proof-stat-value">30,974<span>+</span></strong><p class="proof-stat-meta">2026.12.28 · 방문 <b>349명</b></p></article>
-</div>
-<p class="proof-stats-sub">리뷰노트 통합검색 노출 <b>24,697위</b> (2026.12.24) · 검색 유입 <b>90%+</b> · 인기글 조회 <b>8,205+</b> · 오늘 조회수 <b>507회</b> (2026.12.28)</p>
-
-  <details class="proof-evidence">
+<details class="proof-evidence">
   <summary><span class="evidence-ico" aria-hidden="true">▣</span> 증빙 캡처 8장 펼쳐보기 <span class="evidence-hint">리뷰노트 · 네이버 블로그 통계 · 슈퍼멤버스 · 블라이 · 리뷰노트 순위</span></summary>
   <div class="evidence-grid">
     <figure><img src="proof/blog-reviewnote-score-2026-12-31.webp" width="646" height="497" alt="리뷰노트 노출점수 화면 캡처: 한끗 블로그 노출점수 92.8점, 방문자 390명, 2026년 12월 31일" loading="lazy" decoding="async"><figcaption>리뷰노트 노출점수 · 2026.12.31</figcaption></figure>
@@ -568,12 +468,12 @@
   </div>
   <p class="evidence-note">출처: 블라이·리뷰노트 분석 화면과 네이버 블로그 통계·모바일 화면, 슈퍼멤버스 인플루언서 랭킹 화면(한끗 블로그 ye9961). 리뷰노트 노출점수·이웃은 2026.12.31, 슈퍼멤버스 전체 순위·상위 백분위는 2026.12.29, 누적 방문·조회수는 2026.12.28, 블라이 현재 노출 등급과 통합검색 노출 순위는 2026.12.24 기준입니다. 과거 인기글 지수는 2026.06.12 폐지되었으며 현재 노출 등급과 동일한 지표가 아닙니다. 본 자료는 한끗 블로그의 사례이며 개별 업체의 노출을 보장하지 않습니다.</p>
 </details>
-
-  <section class="branding-strip" id="blog-branding" aria-labelledby="blog-branding-heading">
-    <div class="branding-strip-head"><h3 id="blog-branding-heading">Blog Branding.</h3><p>블로그의 첫인상부터 상담 동선까지, 브랜드에 맞춰 설계합니다. 자체 운영 블로그로 검증한 브랜딩을 그대로 적용합니다.</p></div>
-    <article class="branding-card">
-      <figure class="branding-banner jhh-logo-stage" aria-label="제이앤한끗 로고 배리에이션">
-        <div class="jhh-logo-wall">
+</section>
+<section class="section branding-strip" id="blog-branding" aria-labelledby="blog-branding-heading">
+  <div class="branding-strip-head"><h2 id="blog-branding-heading">Blog Branding.</h2><p>블로그의 첫인상부터 상담 동선까지, 브랜드에 맞춰 설계합니다. 자체 운영 블로그로 검증한 브랜딩을 그대로 적용합니다.</p></div>
+  <article class="branding-card">
+    <figure class="branding-banner jhh-logo-stage" aria-label="제이앤한끗 로고 배리에이션">
+      <div class="jhh-logo-wall">
         <span class="jhh-spark s1" aria-hidden="true">✦</span>
         <span class="jhh-spark s2" aria-hidden="true">✧</span>
         <span class="jhh-spark s3" aria-hidden="true">✦</span>
@@ -582,63 +482,22 @@
         <div class="jhh-badge b3" tabindex="0"><img src="assets/logo-badges/jhh-blue.webp" alt="제이앤한끗 해자 스카이블루 로고" width="520" height="443" loading="lazy" decoding="async"></div>
         <div class="jhh-badge b4" tabindex="0"><img src="assets/logo-badges/jhh-yellow.webp" alt="제이앤한끗 해자 옐로우 로고" width="520" height="453" loading="lazy" decoding="async"></div>
       </div>
-        <figcaption>제이앤한끗 · 해자 로고 배리에이션 (마우스·터치로 움직여요)</figcaption>
-      </figure>
-      <div class="branding-body">
-        <p class="reference-category">라이프 · 뷰티 · 자체 운영 블로그</p>
-        <h4>HANKKEUT's Diary <small>(한끗)</small></h4>
-        <p class="branding-desc">대문·프로필·카테고리·실제 운영까지 직접 설계한 자체 브랜드 블로그</p>
-        <dl class="branding-points">
-          <div><dt>브랜드 콘셉트</dt><dd>웨딩·뷰티·일상 두 축을 살린 프로필·소개글·톤앤매너 설계</dd></div>
-          <div><dt>화면 구성</dt><dd>PC·모바일 방문자가 글을 찾기 쉽게 정리한 카테고리·대문 디자인</dd></div>
-          <div><dt>실제 운영</dt><dd>직접 키우고 운영 중인 자체 브랜드 블로그</dd></div>
-        </dl>
-        <a class="branding-link" href="https://blog.naver.com/ye9961" target="_blank" rel="noopener noreferrer">한끗 블로그 바로가기 ↗</a>
-      </div>
-    </article>
-  </section>
-</section>
-
-<!-- ============ 6. ABOUT (+ moved digital business card) ============ -->
-<section class="section about" id="about" aria-labelledby="about-heading">
-  <header class="section-head">
-    <p class="section-index">04 — About</p>
-    <h2 id="about-heading">One small<br>difference.</h2>
-  </header>
-  <div class="about-grid">
-    <div class="about-copy">
-      <p class="about-lead">제이앤한끗은 기획과 제작, 고객의 반응을 연결하는 크리에이티브 마케팅 스튜디오입니다. 매일 만나는 순간 속에서 브랜드만의 <span class="pencil pencil-mark pencil-gold"><span class="pencil-word">한끗</span><svg class="pencil-svg" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M2 14C36 9 74 12 108 10C146 8 196 7 238 5L237 30C200 36 152 32 112 34C74 36 34 38 4 34Z"/><path class="pencil-b" d="M8 19C62 16 130 17 234 12L233 25C160 29 74 28 9 29Z"/></svg></span>을 발견합니다.</p>
-      <a class="outline-btn" href="#blog-branding">한끗의 블로그 브랜딩 보기</a>
-      <p class="about-card-hint">디지털 명함 — 명함을 누르면 뒷면을 볼 수 있어요.</p>
+      <figcaption>제이앤한끗 · 해자 로고 배리에이션 (마우스·터치로 움직여요)</figcaption>
+    </figure>
+    <div class="branding-body">
+      <p class="reference-category">라이프 · 뷰티 · 자체 운영 블로그</p>
+      <h3>HANKKEUT's Diary <small>(한끗)</small></h3>
+      <p class="branding-desc">대문·프로필·카테고리·실제 운영까지 직접 설계한 자체 브랜드 블로그</p>
+      <dl class="branding-points">
+        <div><dt>브랜드 콘셉트</dt><dd>웨딩·뷰티·일상 두 축을 살린 프로필·소개글·톤앤매너 설계</dd></div>
+        <div><dt>화면 구성</dt><dd>PC·모바일 방문자가 글을 찾기 쉽게 정리한 카테고리·대문 디자인</dd></div>
+        <div><dt>실제 운영</dt><dd>직접 키우고 운영 중인 자체 브랜드 블로그</dd></div>
+      </dl>
+      <a class="branding-link" href="https://blog.naver.com/ye9961" target="_blank" rel="noopener noreferrer">한끗 블로그 바로가기 ↗</a>
     </div>
-    <div class="about-card">
-      <div class="namecard-wrap" id="card-wrap">
-<div class="namecard-flipper" id="namecard-flip">
-<section class="namecard" id="namecard" aria-label="문지예 디지털 명함">
-<div class="card-top"><span class="card-logo">J&amp;H.</span><span class="card-label">제이앤한끗<br>MARKETING STUDIO</span></div>
-<div class="card-name"><strong>문지예</strong><span>JIYE MOON</span></div>
-<div class="card-role">CONTENT &amp; BRAND MARKETING</div>
-<div class="card-bottom"><a href="mailto:jhankkeut@gmail.com"><small>협업 및 프로젝트 문의</small><span>jhankkeut@gmail.com</span></a><button class="copy-btn" id="copy-email" aria-label="이메일 주소 복사">복사</button></div>
-<span id="copy-status" role="status" class="sr-only"></span>
+  </article>
 </section>
-<section class="namecard-back" id="namecard-back" aria-label="문지예 디지털 명함 뒷면" aria-hidden="true" inert>
-<div class="back-top"><span class="back-logo">J&amp;H.</span><span class="back-kicker">MAKE DIFFERENCE.</span></div>
-<div class="card-peek" aria-hidden="true"><span class="peek-emoji"></span><span class="peek-spark">✦</span></div>
-<p class="sr-only">광고를 만드는 것을 넘어, 선택받는 이유를 만듭니다.</p>
-<div class="back-copy" aria-hidden="true">
-<div class="type-line"><span class="type-reserve">광고를 만드는 것을 넘어,</span><span class="type-live">광고를 만드는 것을 넘어,</span></div>
-<div class="type-line"><span class="type-reserve">선택받는 이유를 만듭니다.</span><span class="type-live">선택받는 이유를 만듭니다.</span></div>
-</div>
-<p class="back-sub">기획부터 촬영, 제작, 채널 운영까지.</p>
-</section>
-</div>
-<button class="flip-toggle" id="flip-toggle" type="button" aria-controls="namecard namecard-back" aria-pressed="false"><span class="flip-icon" aria-hidden="true">↻</span><span id="flip-label">명함 뒷면 보기</span></button>
-</div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 7. 2027 SPECIAL PRICE ============ -->
+<section class="section" id="about"><div class="section-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="section-title"><h2>One small<br>difference.</h2><p>제이앤한끗은 기획과 제작, 고객의 반응을 연결하는 크리에이티브 마케팅 스튜디오입니다. 매일 만나는 순간 속에서 브랜드만의 <span class="pencil pencil-mark pencil-gold"><span class="pencil-word">한끗</span><svg class="pencil-svg" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pencil-a" d="M2 14C36 9 74 12 108 10C146 8 196 7 238 5L237 30C200 36 152 32 112 34C74 36 34 38 4 34Z"/><path class="pencil-b" d="M8 19C62 16 130 17 234 12L233 25C160 29 74 28 9 29Z"/></svg></span>을 발견합니다.</p></div><a class="outline-btn" href="#blog-branding">한끗의 블로그 브랜딩 보기</a></section>
 <section class="k-price" id="special-price" aria-labelledby="k-price-title">
   <div class="k-price-copy">
     <p class="k-price-kicker">LAUNCH OFFER · 2027</p>
@@ -647,26 +506,12 @@
   </div>
   <div class="k-price-cta">
     <a class="k-price-btn" href="pricing/">서비스 &amp; 단가표 보기 <span aria-hidden="true">↗</span></a>
-    <a class="k-price-btn is-ghost" href="#contact">프로젝트 문의 <span aria-hidden="true">→</span></a>
     <a class="k-price-archive" href="archive/">아카이브 보기</a>
   </div>
 </section>
-
-<!-- ============ 8. CONTACT ============ -->
-<section class="contact" id="contact" aria-labelledby="contact-heading">
-  <div><h2 id="contact-heading">Let's make<br>a difference.</h2><p>같이 만들어가고 싶은 이야기가 있나요?</p></div>
-  <a class="contact-btn" href="mailto:jhankkeut@gmail.com">협업 문의 · jhankkeut@gmail.com</a>
-</section>
-
-</main>
-<footer class="footer"><span>© J&amp;Hankkeut · 해자</span><span>작은 차이가 만드는 특별한 일상.</span></footer>
+<section class="section contact" id="contact"><div class="section-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2>Let's make<br>a difference.</h2><p>같이 만들어가고 싶은 이야기가 있나요?</p></div><a class="contact-btn" href="mailto:jhankkeut@gmail.com">협업 문의 · jhankkeut@gmail.com</a></section>
+</main><footer class="footer"><span>© J&amp;Hankkeut · 해자</span><span>작은 차이가 만드는 특별한 일상.</span></footer>
 </div>
-
-<dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title">
-    <div class="media-dialog-head"><h3 id="media-title">영상 포트폴리오</h3><button type="button" id="media-close" aria-label="닫기">×</button></div>
-    <div id="media-content"></div>
-    <a id="media-youtube" class="video-external" href="https://youtu.be/fBwmcEIhglc?si=8vs9Vy9lvPsDFDdP" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
-  </dialog>
 <dialog class="zoom-dialog" id="zoom-dialog" aria-labelledby="zoom-title">
   <div class="zoom-dialog-head"><h2 id="zoom-title">크게 보기</h2><p class="zoom-hint">좌우로 밀어서 확대해 보세요</p><button type="button" class="zoom-close" aria-label="크게 보기 닫기">×</button></div>
   <div class="zoom-scroll"><img alt=""></div>
@@ -694,5 +539,4 @@ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect(
 d.addEventListener('close',()=>{v.pause();try{v.currentTime=0;}catch(e){}o.focus();});
 d.querySelectorAll('[data-intro-close]').forEach(a=>a.addEventListener('click',()=>d.close()));})();
 </script>
-</body>
-</html>
+</body></html>

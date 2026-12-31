@@ -75,7 +75,7 @@
       pending.forEach(function (item) {
         try { gsap.set(item.el, { clearProps: 'transform,opacity' }); } catch (e) {}
       });
-    }, 4200);
+    }, 6500);
   }
 
   /* ---------- 3. infinite marquee (rAF · hover slows) ---------- */
@@ -92,13 +92,13 @@
     }
     if (reduce) return;
 
-    var x = 0, groupW = 0, speed = 26, target = 26, last = 0, started = false;
+    var x = 0, groupW = 0, speed = 46, target = 46, last = 0, started = false;
     function measure() { groupW = group.getBoundingClientRect().width || 0; }
     function tick(t) {
       if (!started) { started = true; last = t; }
       var dt = Math.min(64, t - last); last = t;
       if (!groupW) measure();
-      target = wrap.classList.contains('is-hover') ? 7 : 26;
+      target = wrap.classList.contains('is-hover') ? 9 : 46;
       speed += (target - speed) * Math.min(1, dt / 320);
       x -= speed * dt / 1000;
       if (groupW > 0) { while (x <= -groupW) x += groupW; }
@@ -127,10 +127,10 @@
       var finalText = el.getAttribute('data-k-scramble') || el.textContent;
       var running = false;
 
-      function run(quick) {
+      function run() {
         if (running) return;
         running = true;
-        var len = finalText.length, t0 = 0, dur = quick ? 360 : 620, lastRand = 0;
+        var len = finalText.length, t0 = 0, dur = 1050, lastRand = 0;
         var noise = '';
         for (var i = 0; i < len; i++) noise += POOL.charAt((Math.random() * POOL.length) | 0);
         el.style.minWidth = Math.round(el.getBoundingClientRect().width) + 'px';
@@ -174,7 +174,9 @@
         io.observe(el);
       }
       if (fine) {
-        el.addEventListener('pointerenter', function () { run(true); });
+        el.addEventListener('pointerenter', run);
+        var host = el.parentElement;
+        if (host) host.addEventListener('pointerenter', run);
       }
     });
   }
@@ -208,18 +210,18 @@
         var m = metrics;
         var sigma = Math.max(64, m.fs * 2.5);
         var nx = clamp(px / m.w, 0, 1);
-        /* Korean-safe: only a hair of tracking change, no rotation, tiny drift + weight */
-        el.style.letterSpacing = ((nx - 0.5) * 0.012).toFixed(3) + 'em';
+        el.style.letterSpacing = ((nx - 0.5) * 0.085).toFixed(3) + 'em';
         for (var i = 0; i < chars.length; i++) {
           var vx = m.pts[i].x - px, vy = m.pts[i].y - py;
           var d = Math.sqrt(vx * vx + vy * vy);
           var infl = Math.exp(-(d * d) / (2 * sigma * sigma));
           var ux = clamp(vx / sigma, -1.6, 1.6), uy = clamp(vy / sigma, -1.6, 1.6);
-          var tx = ux * 2.4 * infl;
-          var ty = uy * 1.8 * infl;
-          var wght = Math.round(660 + (infl - 0.35) * 220);
-          chars[i].style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px)';
-          chars[i].style.fontVariationSettings = '"wght" ' + clamp(wght, 480, 860);
+          var tx = ux * 6.5 * infl;
+          var ty = uy * 4.5 * infl;
+          var rot = ux * -4.2 * infl;
+          var wght = Math.round(840 + (infl - 0.35) * 300);
+          chars[i].style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+          chars[i].style.fontVariationSettings = '"wght" ' + clamp(wght, 320, 900);
         }
       }
 
@@ -300,7 +302,7 @@
       gsap.set(subInners, { yPercent: 115 });
       subInners.forEach(function (c) { pending.push({ el: c }); });
     }
-    cue(section, 0.98, function () {
+    cue(section, 0.8, function () {
       if (titleChars.length) gsap.to(titleChars, { yPercent: 0, opacity: 1, duration: 0.85, ease: 'expo.out', stagger: 0.022, clearProps: 'transform,opacity' });
       if (subInners.length) gsap.to(subInners, { yPercent: 0, duration: 0.95, ease: 'expo.out', stagger: 0.12, delay: 0.16, clearProps: 'transform' });
     });
@@ -314,7 +316,7 @@
       if (!words.length) return;
       gsap.set(words, { y: 26, opacity: 0 });
       words.forEach(function (w) { pending.push({ el: w }); });
-      cue(block, 0.99, function () {
+      cue(block, 0.93, function () {
         gsap.to(words, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.05, clearProps: 'transform,opacity' });
       });
     });
@@ -325,27 +327,36 @@
       var scrubCS = win.getComputedStyle(scrubEl);
       var fs = parseFloat(scrubCS.fontSize) || 30;
       var sx = parseFloat(scrubCS.getPropertyValue('--k-scrub-x')) || 36;
-      /* Korean-safe scroll-linked type: weight axis + a short drift, no tracking/skew on Hangul */
       gsap.fromTo(scrubEl,
-        { x: sx, '--k-wght': 480 },
+        { x: sx, scale: 0.94, letterSpacing: (fs * 0.22) + 'px', '--k-wght': 420 },
         {
-          x: 0, '--k-wght': 820, ease: 'none',
-          scrollTrigger: { trigger: scrubEl, start: 'top 99%', end: 'bottom 55%', scrub: 0.75 }
+          x: 0, scale: 1, letterSpacing: (fs * -0.02) + 'px', '--k-wght': 880, ease: 'none',
+          scrollTrigger: { trigger: scrubEl, start: 'top 96%', end: 'bottom 48%', scrub: 0.75 }
         });
+      var skewWrap = scrubEl.closest ? scrubEl.closest('.k-scrub-skew') : null;
+      if (skewWrap) {
+        ST.create({
+          trigger: scrubEl, start: 'top bottom', end: 'bottom top',
+          onUpdate: function (self) {
+            var v = clamp(self.getVelocity() / 2600, -1, 1);
+            gsap.to(skewWrap, { skewX: -v * 4.5, duration: 0.55, ease: 'power2.out', overwrite: true });
+          }
+        });
+      }
     }
 
     /* 5. Variable font — 2027 SPECIAL PRICE breathes on wdth/wght axes */
     var priceTitle = document.querySelector('.k-price-title');
     if (priceTitle) {
       var breath = gsap.fromTo(priceTitle,
-        { '--k-wght': 540, '--k-wdth': 92 },
-        { '--k-wght': 780, '--k-wdth': 106, duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
+        { '--k-wght': 460, '--k-wdth': 72 },
+        { '--k-wght': 900, '--k-wdth': 124, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
       ST.create({
-        trigger: priceTitle, start: 'top 99%', end: 'bottom top',
+        trigger: priceTitle, start: 'top 95%', end: 'bottom top',
         onEnter: function () { breath.play(); }, onLeave: function () { breath.pause(); },
         onEnterBack: function () { breath.play(); }, onLeaveBack: function () { breath.pause(); }
       });
-      if (priceTitle.getBoundingClientRect().top < win.innerHeight * 0.99) breath.play();
+      if (priceTitle.getBoundingClientRect().top < win.innerHeight * 0.95) breath.play();
     }
 
     /* re-measure once fonts & media settle */
