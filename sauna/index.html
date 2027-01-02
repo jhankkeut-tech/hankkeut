@@ -1788,7 +1788,7 @@ function renderCounter(){
   if(bar) bar.style.width = st.rate + '%';
   var rb = document.querySelector('.rate-bar'); if(rb) rb.setAttribute('aria-valuenow', String(st.rate));
   setText('#sbCount', st.visited + ' / ' + st.total);
-  setText('#sbRevCount', st.visited);
+  setText('#sbRevCount', st.visited + nationalItems().filter(function(n){ return getRecord(n.id).visited; }).length);
   setText('#capCount', st.total);
   var krV = nationalItems().filter(function(n){ return getRecord(n.id).visited; }).length;
   setText('#tabKrCount', krV);
