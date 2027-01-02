@@ -466,11 +466,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gu-chev{margin-left:auto; width:16px; height:16px; flex:none; position:relative; transition:transform .26s ease;}
 .gu-chev::before{content:""; position:absolute; left:4px; top:4px; width:7px; height:7px; border-right:1.6px solid var(--brown-2); border-bottom:1.6px solid var(--brown-2); transform:rotate(45deg);}
 .gu-block.open .gu-chev{transform:rotate(180deg);}
-.gu-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s ease; opacity:.35;}
+.gu-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s cubic-bezier(.2,.8,.25,1), opacity .28s ease; opacity:.35;}
 .gu-block.open .gu-body{grid-template-rows:1fr; opacity:1;}
-.gu-inner{overflow:hidden; min-height:0;}
-.gu-block.open .gu-inner{animation:pageTurn .3s ease both;}
-@keyframes pageTurn{from{opacity:0; transform:translateY(-6px);}to{opacity:1; transform:none;}}
+.gu-inner{overflow:hidden; min-height:0; transform-origin:50% 0;}
+.gu-block.open .gu-inner{animation:pageTurn .3s cubic-bezier(.2,.8,.25,1) both;}
+@keyframes pageTurn{from{opacity:0; transform:translateY(9px) scaleY(.96);} 55%{opacity:1;} to{opacity:1; transform:translateY(0) scaleY(1);}}
 .sb-row{
   display:flex; align-items:center; gap:8px; min-height:52px; padding:5px 5px 5px 4px; border-radius:6px; cursor:pointer; position:relative; outline:none;
 }
@@ -775,6 +775,61 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .stampbook{width:410px;}
 }
 
+/* ============ 5 ANIMATIONS (bathhouse micro-interactions) ============ */
+/* 1) bathhouse steam curtain intro */
+.steam-veil{position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden;}
+.steam-veil .steam-cloud{
+  position:absolute; top:-14%; height:128%; width:74%;
+  opacity:0; will-change:transform,opacity; filter:blur(12px);
+  background:
+    radial-gradient(58% 50% at 60% 40%, rgba(255,253,247,.96) 0%, rgba(251,247,238,.88) 34%, rgba(248,243,232,.52) 60%, rgba(248,243,232,0) 80%),
+    radial-gradient(46% 44% at 34% 68%, rgba(255,255,255,.9) 0%, rgba(250,246,238,.5) 48%, rgba(248,243,232,0) 76%),
+    radial-gradient(42% 38% at 76% 24%, rgba(255,252,245,.85) 0%, rgba(248,243,232,0) 74%);
+}
+.steam-veil .sc-l{left:-20%; animation:steamPartL 1.35s cubic-bezier(.24,.72,.28,1) both;}
+.steam-veil .sc-r{right:-20%; animation:steamPartR 1.35s cubic-bezier(.24,.72,.28,1) both;}
+@keyframes steamPartL{
+  0%{opacity:1; transform:translate3d(0,0,0) scale(1);}
+  22%{opacity:.96;}
+  100%{opacity:0; transform:translate3d(-62%,-14%,0) scale(1.16);}
+}
+@keyframes steamPartR{
+  0%{opacity:1; transform:translate3d(0,0,0) scale(1);}
+  22%{opacity:.96;}
+  100%{opacity:0; transform:translate3d(62%,-14%,0) scale(1.16);}
+}
+
+/* 2) visited stamp gentle ink pulse */
+.marker .stamp-pulse{
+  fill:none; stroke:#9E2840; stroke-width:1.6; opacity:0; pointer-events:none;
+  transform-box:fill-box; transform-origin:center; vector-effect:non-scaling-stroke; will-change:transform,opacity;
+}
+.marker.is-visited .stamp-pulse{animation:stampPulse 2.8s cubic-bezier(.25,.6,.35,1) infinite;}
+@keyframes stampPulse{
+  0%{transform:scale(.88); opacity:0;}
+  14%{opacity:.5;}
+  58%{opacity:.2;}
+  100%{transform:scale(1.52); opacity:0;}
+}
+
+/* 4) Han River gentle shimmer flow */
+#riverG .river-shimmer{
+  pointer-events:none; opacity:.9; stroke:rgba(255,255,255,.55);
+  animation:riverShimmer 10s linear infinite;
+}
+@keyframes riverShimmer{from{stroke-dashoffset:0;} to{stroke-dashoffset:-128;}}
+
+/* 5) mini stamp burst on visited card tap */
+.mini-burst{position:fixed; left:0; top:0; width:0; height:0; z-index:70; pointer-events:none;}
+.mini-burst i{position:absolute; left:0; top:0; display:block; pointer-events:none;}
+.mini-burst .mb-ring{width:46px; height:46px; border-radius:50%; border:2.4px solid #9E2840; transform:translate(-50%,-50%); animation:mbRing .42s cubic-bezier(.18,.72,.32,1) both;}
+.mini-burst .mb-ring.b2{border-color:rgba(180,67,90,.65); border-width:1.6px; animation-duration:.46s; animation-delay:.04s;}
+.mini-burst .mb-core{width:54px; height:54px; border-radius:50%; background:radial-gradient(circle, rgba(158,40,64,.30) 0%, rgba(158,40,64,.14) 52%, rgba(158,40,64,0) 72%); transform:translate(-50%,-50%); animation:mbCore .42s ease-out both;}
+.mini-burst .mb-dot{width:4px; height:4px; border-radius:50%; background:#9E2840; transform:translate(-50%,-50%); animation:mbDot .42s cubic-bezier(.12,.7,.3,1) both;}
+@keyframes mbRing{0%{transform:translate(-50%,-50%) scale(.6); opacity:.9;} 62%{opacity:.42;} 100%{transform:translate(-50%,-50%) scale(1.25); opacity:0;}}
+@keyframes mbCore{0%{transform:translate(-50%,-50%) scale(.6); opacity:.95;} 100%{transform:translate(-50%,-50%) scale(1.25); opacity:0;}}
+@keyframes mbDot{0%{transform:translate(-50%,-50%) translate(0,0) scale(.7); opacity:.9;} 60%{opacity:.85;} 100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.4); opacity:0;}}
+
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
@@ -783,10 +838,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .gu-body, .gu-block.open .gu-inner, .pane.on, .view-in, .marker.pop .popinner, .shake{animation:none !important; transition:none !important;}
   .marker.is-selected .sel-ring{animation:none;}
   .rate-bar i{transition:none;}
+  .steam-veil{display:none !important;}
+  .marker.is-visited .stamp-pulse{animation:none !important; opacity:0;}
+  #riverG .river-shimmer{animation:none !important; opacity:.55;}
+  .mini-burst{display:none !important;}
 }
 </style>
 </head>
 <body>
+
+<!-- 1) bathhouse steam curtain intro (removed after ~1.4s; skipped with reduced motion) -->
+<div class="steam-veil" id="steamVeil" aria-hidden="true"><i class="steam-cloud sc-l"></i><i class="steam-cloud sc-r"></i></div>
 
 <!-- shared stamp art symbol (burgundy passport ink) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -915,6 +977,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
                   <path d="M1257.4 522.5 C1254.8 528.6 1245.1 552.4 1242.0 559.3 C1238.9 566.2 1242.8 562.8 1238.7 563.8 C1234.6 564.8 1221.8 565.5 1217.3 565.4 C1212.8 565.3 1214.0 565.6 1211.9 563.1 C1209.8 560.6 1207.0 555.6 1204.8 550.1 C1202.6 544.6 1200.4 534.7 1198.8 530.1 C1197.2 525.5 1202.6 527.6 1195.1 522.7 C1187.5 517.8 1165.8 508.0 1153.5 500.6 C1141.2 493.2 1129.2 482.9 1121.6 478.1 C1114.0 473.3 1113.3 474.9 1108.1 472.0 C1102.9 469.1 1093.7 463.0 1090.2 460.6 C1086.7 458.2 1088.4 459.7 1086.9 457.7 C1085.4 455.7 1083.9 453.2 1081.4 448.7 C1078.9 444.2 1074.6 436.5 1071.8 430.6 C1069.0 424.7 1067.1 418.1 1064.7 413.3 C1062.3 408.5 1066.7 412.1 1057.3 401.8 C1047.9 391.6 1017.2 360.8 1008.2 351.8 C999.2 342.9 1005.8 349.2 1003.6 348.1 C1001.4 347.0 997.9 345.9 995.1 345.3 C992.3 344.7 991.1 344.5 987.0 344.7 C982.9 344.9 975.4 345.3 970.5 346.4 C965.6 347.5 965.5 347.5 957.6 351.3 C949.7 355.1 933.0 363.7 923.0 369.1 C913.0 374.5 907.8 379.6 897.4 383.9 C887.0 388.1 868.7 391.9 860.7 394.6 C852.7 397.3 852.7 398.1 849.3 400.0 C845.9 401.9 844.4 401.6 840.3 405.9 C836.2 410.2 828.7 418.8 824.9 426.0 C821.1 433.2 820.2 441.8 817.5 449.3 C814.8 456.8 815.8 460.5 808.7 471.1 C801.6 481.7 783.7 503.9 775.0 513.0 C766.3 522.1 763.2 523.1 756.4 525.5 C749.6 527.9 742.7 527.7 734.4 527.5 C726.1 527.3 716.4 528.0 706.7 524.1 C697.0 520.2 690.2 510.8 676.1 504.3 C662.0 497.8 631.7 488.3 621.8 485.0 C611.9 481.7 619.2 484.1 616.6 484.3 C614.0 484.5 608.2 485.6 605.9 486.4 C603.6 487.2 606.9 483.8 602.8 488.9 C598.7 494.0 587.5 509.4 581.1 517.0 C574.7 524.6 569.3 530.0 564.4 534.6 C559.5 539.2 557.0 541.1 551.7 544.8 C546.4 548.5 537.2 554.3 532.7 556.8 C528.2 559.3 528.3 558.9 525.0 559.6 C521.7 560.4 518.3 561.3 512.8 561.3 C507.3 561.3 497.7 560.4 492.2 559.5 C486.7 558.6 486.6 558.5 479.8 555.8 C473.0 553.1 458.8 547.5 451.6 543.1 C444.4 538.8 443.6 537.5 436.6 529.7 C429.6 522.0 414.7 502.5 409.7 496.6 C404.7 490.7 411.6 496.2 406.8 494.4 C402.1 492.6 390.4 488.2 381.2 485.9 C372.0 483.6 366.4 489.0 351.9 480.7 C337.4 472.4 329.8 462.2 294.1 436.2 C258.4 410.2 167.2 347.4 137.7 324.8 C108.2 302.2 125.0 309.5 116.9 300.8 C108.8 292.1 97.4 279.6 89.2 272.6 C81.0 265.7 81.5 266.4 67.9 259.1 C54.3 251.9 24.5 238.6 7.7 229.1 C-9.1 219.6 -18.8 211.0 -32.9 201.9 C-47.0 192.8 -67.5 180.6 -76.7 174.7 C-85.9 168.8 -83.5 170.6 -88.1 166.3 C-92.7 162.1 -99.4 153.8 -104.1 149.2 C-108.8 144.6 -111.4 142.4 -116.4 138.6 C-121.4 134.8 -125.8 131.8 -134.3 126.6 C-142.9 121.4 -159.3 113.1 -167.7 107.2 C-176.1 101.3 -180.6 95.7 -184.9 91.2 C-189.2 86.7 -191.3 83.6 -193.6 80.2 C-195.9 76.8 -197.4 73.5 -198.7 70.8 C-199.9 68.1 -200.5 66.8 -201.1 64.0 C-201.7 61.1 -202.5 61.4 -202.2 53.7 C-201.8 46.0 -199.8 25.0 -199.0 17.7 C-198.2 10.4 -198.9 15.8 -197.3 9.9 C-195.7 4.1 -193.0 -7.2 -189.5 -17.4 C-186.0 -27.6 -178.8 -43.7 -176.2 -51.2 C-173.6 -58.7 -173.9 -55.1 -173.9 -62.3 C-173.9 -69.5 -174.4 -81.6 -175.9 -94.5 C-177.4 -107.4 -181.0 -129.9 -182.9 -139.5 C-184.8 -149.1 -183.3 -144.5 -187.4 -151.9 C-191.5 -159.3 -203.2 -177.2 -207.4 -183.7 C-211.6 -190.1 -208.3 -186.3 -212.8 -190.6 C-217.3 -194.9 -230.6 -206.3 -234.2 -209.4" stroke="#B8D3DE" stroke-width="24"/>
                   <path d="M1257.4 522.5 C1254.8 528.6 1245.1 552.4 1242.0 559.3 C1238.9 566.2 1242.8 562.8 1238.7 563.8 C1234.6 564.8 1221.8 565.5 1217.3 565.4 C1212.8 565.3 1214.0 565.6 1211.9 563.1 C1209.8 560.6 1207.0 555.6 1204.8 550.1 C1202.6 544.6 1200.4 534.7 1198.8 530.1 C1197.2 525.5 1202.6 527.6 1195.1 522.7 C1187.5 517.8 1165.8 508.0 1153.5 500.6 C1141.2 493.2 1129.2 482.9 1121.6 478.1 C1114.0 473.3 1113.3 474.9 1108.1 472.0 C1102.9 469.1 1093.7 463.0 1090.2 460.6 C1086.7 458.2 1088.4 459.7 1086.9 457.7 C1085.4 455.7 1083.9 453.2 1081.4 448.7 C1078.9 444.2 1074.6 436.5 1071.8 430.6 C1069.0 424.7 1067.1 418.1 1064.7 413.3 C1062.3 408.5 1066.7 412.1 1057.3 401.8 C1047.9 391.6 1017.2 360.8 1008.2 351.8 C999.2 342.9 1005.8 349.2 1003.6 348.1 C1001.4 347.0 997.9 345.9 995.1 345.3 C992.3 344.7 991.1 344.5 987.0 344.7 C982.9 344.9 975.4 345.3 970.5 346.4 C965.6 347.5 965.5 347.5 957.6 351.3 C949.7 355.1 933.0 363.7 923.0 369.1 C913.0 374.5 907.8 379.6 897.4 383.9 C887.0 388.1 868.7 391.9 860.7 394.6 C852.7 397.3 852.7 398.1 849.3 400.0 C845.9 401.9 844.4 401.6 840.3 405.9 C836.2 410.2 828.7 418.8 824.9 426.0 C821.1 433.2 820.2 441.8 817.5 449.3 C814.8 456.8 815.8 460.5 808.7 471.1 C801.6 481.7 783.7 503.9 775.0 513.0 C766.3 522.1 763.2 523.1 756.4 525.5 C749.6 527.9 742.7 527.7 734.4 527.5 C726.1 527.3 716.4 528.0 706.7 524.1 C697.0 520.2 690.2 510.8 676.1 504.3 C662.0 497.8 631.7 488.3 621.8 485.0 C611.9 481.7 619.2 484.1 616.6 484.3 C614.0 484.5 608.2 485.6 605.9 486.4 C603.6 487.2 606.9 483.8 602.8 488.9 C598.7 494.0 587.5 509.4 581.1 517.0 C574.7 524.6 569.3 530.0 564.4 534.6 C559.5 539.2 557.0 541.1 551.7 544.8 C546.4 548.5 537.2 554.3 532.7 556.8 C528.2 559.3 528.3 558.9 525.0 559.6 C521.7 560.4 518.3 561.3 512.8 561.3 C507.3 561.3 497.7 560.4 492.2 559.5 C486.7 558.6 486.6 558.5 479.8 555.8 C473.0 553.1 458.8 547.5 451.6 543.1 C444.4 538.8 443.6 537.5 436.6 529.7 C429.6 522.0 414.7 502.5 409.7 496.6 C404.7 490.7 411.6 496.2 406.8 494.4 C402.1 492.6 390.4 488.2 381.2 485.9 C372.0 483.6 366.4 489.0 351.9 480.7 C337.4 472.4 329.8 462.2 294.1 436.2 C258.4 410.2 167.2 347.4 137.7 324.8 C108.2 302.2 125.0 309.5 116.9 300.8 C108.8 292.1 97.4 279.6 89.2 272.6 C81.0 265.7 81.5 266.4 67.9 259.1 C54.3 251.9 24.5 238.6 7.7 229.1 C-9.1 219.6 -18.8 211.0 -32.9 201.9 C-47.0 192.8 -67.5 180.6 -76.7 174.7 C-85.9 168.8 -83.5 170.6 -88.1 166.3 C-92.7 162.1 -99.4 153.8 -104.1 149.2 C-108.8 144.6 -111.4 142.4 -116.4 138.6 C-121.4 134.8 -125.8 131.8 -134.3 126.6 C-142.9 121.4 -159.3 113.1 -167.7 107.2 C-176.1 101.3 -180.6 95.7 -184.9 91.2 C-189.2 86.7 -191.3 83.6 -193.6 80.2 C-195.9 76.8 -197.4 73.5 -198.7 70.8 C-199.9 68.1 -200.5 66.8 -201.1 64.0 C-201.7 61.1 -202.5 61.4 -202.2 53.7 C-201.8 46.0 -199.8 25.0 -199.0 17.7 C-198.2 10.4 -198.9 15.8 -197.3 9.9 C-195.7 4.1 -193.0 -7.2 -189.5 -17.4 C-186.0 -27.6 -178.8 -43.7 -176.2 -51.2 C-173.6 -58.7 -173.9 -55.1 -173.9 -62.3 C-173.9 -69.5 -174.4 -81.6 -175.9 -94.5 C-177.4 -107.4 -181.0 -129.9 -182.9 -139.5 C-184.8 -149.1 -183.3 -144.5 -187.4 -151.9 C-191.5 -159.3 -203.2 -177.2 -207.4 -183.7 C-211.6 -190.1 -208.3 -186.3 -212.8 -190.6 C-217.3 -194.9 -230.6 -206.3 -234.2 -209.4" stroke="#D6E5EB" stroke-width="16" opacity=".85"/>
                   <path d="M1257.4 522.5 C1254.8 528.6 1245.1 552.4 1242.0 559.3 C1238.9 566.2 1242.8 562.8 1238.7 563.8 C1234.6 564.8 1221.8 565.5 1217.3 565.4 C1212.8 565.3 1214.0 565.6 1211.9 563.1 C1209.8 560.6 1207.0 555.6 1204.8 550.1 C1202.6 544.6 1200.4 534.7 1198.8 530.1 C1197.2 525.5 1202.6 527.6 1195.1 522.7 C1187.5 517.8 1165.8 508.0 1153.5 500.6 C1141.2 493.2 1129.2 482.9 1121.6 478.1 C1114.0 473.3 1113.3 474.9 1108.1 472.0 C1102.9 469.1 1093.7 463.0 1090.2 460.6 C1086.7 458.2 1088.4 459.7 1086.9 457.7 C1085.4 455.7 1083.9 453.2 1081.4 448.7 C1078.9 444.2 1074.6 436.5 1071.8 430.6 C1069.0 424.7 1067.1 418.1 1064.7 413.3 C1062.3 408.5 1066.7 412.1 1057.3 401.8 C1047.9 391.6 1017.2 360.8 1008.2 351.8 C999.2 342.9 1005.8 349.2 1003.6 348.1 C1001.4 347.0 997.9 345.9 995.1 345.3 C992.3 344.7 991.1 344.5 987.0 344.7 C982.9 344.9 975.4 345.3 970.5 346.4 C965.6 347.5 965.5 347.5 957.6 351.3 C949.7 355.1 933.0 363.7 923.0 369.1 C913.0 374.5 907.8 379.6 897.4 383.9 C887.0 388.1 868.7 391.9 860.7 394.6 C852.7 397.3 852.7 398.1 849.3 400.0 C845.9 401.9 844.4 401.6 840.3 405.9 C836.2 410.2 828.7 418.8 824.9 426.0 C821.1 433.2 820.2 441.8 817.5 449.3 C814.8 456.8 815.8 460.5 808.7 471.1 C801.6 481.7 783.7 503.9 775.0 513.0 C766.3 522.1 763.2 523.1 756.4 525.5 C749.6 527.9 742.7 527.7 734.4 527.5 C726.1 527.3 716.4 528.0 706.7 524.1 C697.0 520.2 690.2 510.8 676.1 504.3 C662.0 497.8 631.7 488.3 621.8 485.0 C611.9 481.7 619.2 484.1 616.6 484.3 C614.0 484.5 608.2 485.6 605.9 486.4 C603.6 487.2 606.9 483.8 602.8 488.9 C598.7 494.0 587.5 509.4 581.1 517.0 C574.7 524.6 569.3 530.0 564.4 534.6 C559.5 539.2 557.0 541.1 551.7 544.8 C546.4 548.5 537.2 554.3 532.7 556.8 C528.2 559.3 528.3 558.9 525.0 559.6 C521.7 560.4 518.3 561.3 512.8 561.3 C507.3 561.3 497.7 560.4 492.2 559.5 C486.7 558.6 486.6 558.5 479.8 555.8 C473.0 553.1 458.8 547.5 451.6 543.1 C444.4 538.8 443.6 537.5 436.6 529.7 C429.6 522.0 414.7 502.5 409.7 496.6 C404.7 490.7 411.6 496.2 406.8 494.4 C402.1 492.6 390.4 488.2 381.2 485.9 C372.0 483.6 366.4 489.0 351.9 480.7 C337.4 472.4 329.8 462.2 294.1 436.2 C258.4 410.2 167.2 347.4 137.7 324.8 C108.2 302.2 125.0 309.5 116.9 300.8 C108.8 292.1 97.4 279.6 89.2 272.6 C81.0 265.7 81.5 266.4 67.9 259.1 C54.3 251.9 24.5 238.6 7.7 229.1 C-9.1 219.6 -18.8 211.0 -32.9 201.9 C-47.0 192.8 -67.5 180.6 -76.7 174.7 C-85.9 168.8 -83.5 170.6 -88.1 166.3 C-92.7 162.1 -99.4 153.8 -104.1 149.2 C-108.8 144.6 -111.4 142.4 -116.4 138.6 C-121.4 134.8 -125.8 131.8 -134.3 126.6 C-142.9 121.4 -159.3 113.1 -167.7 107.2 C-176.1 101.3 -180.6 95.7 -184.9 91.2 C-189.2 86.7 -191.3 83.6 -193.6 80.2 C-195.9 76.8 -197.4 73.5 -198.7 70.8 C-199.9 68.1 -200.5 66.8 -201.1 64.0 C-201.7 61.1 -202.5 61.4 -202.2 53.7 C-201.8 46.0 -199.8 25.0 -199.0 17.7 C-198.2 10.4 -198.9 15.8 -197.3 9.9 C-195.7 4.1 -193.0 -7.2 -189.5 -17.4 C-186.0 -27.6 -178.8 -43.7 -176.2 -51.2 C-173.6 -58.7 -173.9 -55.1 -173.9 -62.3 C-173.9 -69.5 -174.4 -81.6 -175.9 -94.5 C-177.4 -107.4 -181.0 -129.9 -182.9 -139.5 C-184.8 -149.1 -183.3 -144.5 -187.4 -151.9 C-191.5 -159.3 -203.2 -177.2 -207.4 -183.7 C-211.6 -190.1 -208.3 -186.3 -212.8 -190.6 C-217.3 -194.9 -230.6 -206.3 -234.2 -209.4" stroke="#7FA1B0" stroke-width="1.6" stroke-dasharray="2 10" opacity=".8"/>
+                  <path class="river-shimmer" d="M1257.4 522.5 C1254.8 528.6 1245.1 552.4 1242.0 559.3 C1238.9 566.2 1242.8 562.8 1238.7 563.8 C1234.6 564.8 1221.8 565.5 1217.3 565.4 C1212.8 565.3 1214.0 565.6 1211.9 563.1 C1209.8 560.6 1207.0 555.6 1204.8 550.1 C1202.6 544.6 1200.4 534.7 1198.8 530.1 C1197.2 525.5 1202.6 527.6 1195.1 522.7 C1187.5 517.8 1165.8 508.0 1153.5 500.6 C1141.2 493.2 1129.2 482.9 1121.6 478.1 C1114.0 473.3 1113.3 474.9 1108.1 472.0 C1102.9 469.1 1093.7 463.0 1090.2 460.6 C1086.7 458.2 1088.4 459.7 1086.9 457.7 C1085.4 455.7 1083.9 453.2 1081.4 448.7 C1078.9 444.2 1074.6 436.5 1071.8 430.6 C1069.0 424.7 1067.1 418.1 1064.7 413.3 C1062.3 408.5 1066.7 412.1 1057.3 401.8 C1047.9 391.6 1017.2 360.8 1008.2 351.8 C999.2 342.9 1005.8 349.2 1003.6 348.1 C1001.4 347.0 997.9 345.9 995.1 345.3 C992.3 344.7 991.1 344.5 987.0 344.7 C982.9 344.9 975.4 345.3 970.5 346.4 C965.6 347.5 965.5 347.5 957.6 351.3 C949.7 355.1 933.0 363.7 923.0 369.1 C913.0 374.5 907.8 379.6 897.4 383.9 C887.0 388.1 868.7 391.9 860.7 394.6 C852.7 397.3 852.7 398.1 849.3 400.0 C845.9 401.9 844.4 401.6 840.3 405.9 C836.2 410.2 828.7 418.8 824.9 426.0 C821.1 433.2 820.2 441.8 817.5 449.3 C814.8 456.8 815.8 460.5 808.7 471.1 C801.6 481.7 783.7 503.9 775.0 513.0 C766.3 522.1 763.2 523.1 756.4 525.5 C749.6 527.9 742.7 527.7 734.4 527.5 C726.1 527.3 716.4 528.0 706.7 524.1 C697.0 520.2 690.2 510.8 676.1 504.3 C662.0 497.8 631.7 488.3 621.8 485.0 C611.9 481.7 619.2 484.1 616.6 484.3 C614.0 484.5 608.2 485.6 605.9 486.4 C603.6 487.2 606.9 483.8 602.8 488.9 C598.7 494.0 587.5 509.4 581.1 517.0 C574.7 524.6 569.3 530.0 564.4 534.6 C559.5 539.2 557.0 541.1 551.7 544.8 C546.4 548.5 537.2 554.3 532.7 556.8 C528.2 559.3 528.3 558.9 525.0 559.6 C521.7 560.4 518.3 561.3 512.8 561.3 C507.3 561.3 497.7 560.4 492.2 559.5 C486.7 558.6 486.6 558.5 479.8 555.8 C473.0 553.1 458.8 547.5 451.6 543.1 C444.4 538.8 443.6 537.5 436.6 529.7 C429.6 522.0 414.7 502.5 409.7 496.6 C404.7 490.7 411.6 496.2 406.8 494.4 C402.1 492.6 390.4 488.2 381.2 485.9 C372.0 483.6 366.4 489.0 351.9 480.7 C337.4 472.4 329.8 462.2 294.1 436.2 C258.4 410.2 167.2 347.4 137.7 324.8 C108.2 302.2 125.0 309.5 116.9 300.8 C108.8 292.1 97.4 279.6 89.2 272.6 C81.0 265.7 81.5 266.4 67.9 259.1 C54.3 251.9 24.5 238.6 7.7 229.1 C-9.1 219.6 -18.8 211.0 -32.9 201.9 C-47.0 192.8 -67.5 180.6 -76.7 174.7 C-85.9 168.8 -83.5 170.6 -88.1 166.3 C-92.7 162.1 -99.4 153.8 -104.1 149.2 C-108.8 144.6 -111.4 142.4 -116.4 138.6 C-121.4 134.8 -125.8 131.8 -134.3 126.6 C-142.9 121.4 -159.3 113.1 -167.7 107.2 C-176.1 101.3 -180.6 95.7 -184.9 91.2 C-189.2 86.7 -191.3 83.6 -193.6 80.2 C-195.9 76.8 -197.4 73.5 -198.7 70.8 C-199.9 68.1 -200.5 66.8 -201.1 64.0 C-201.7 61.1 -202.5 61.4 -202.2 53.7 C-201.8 46.0 -199.8 25.0 -199.0 17.7 C-198.2 10.4 -198.9 15.8 -197.3 9.9 C-195.7 4.1 -193.0 -7.2 -189.5 -17.4 C-186.0 -27.6 -178.8 -43.7 -176.2 -51.2 C-173.6 -58.7 -173.9 -55.1 -173.9 -62.3 C-173.9 -69.5 -174.4 -81.6 -175.9 -94.5 C-177.4 -107.4 -181.0 -129.9 -182.9 -139.5 C-184.8 -149.1 -183.3 -144.5 -187.4 -151.9 C-191.5 -159.3 -203.2 -177.2 -207.4 -183.7 C-211.6 -190.1 -208.3 -186.3 -212.8 -190.6 C-217.3 -194.9 -230.6 -206.3 -234.2 -209.4" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-dasharray="16 48" stroke-linecap="round"/>
                 </g>
                 <g id="guLabels"></g>
                 <g id="markers"></g>
@@ -1341,7 +1404,7 @@ function buildDistricts(){
 }
 
 /* ---------------- marker DOM ---------------- */
-function buildMarker(s){
+function buildMarker(s, idx){
   var rec = getRecord(s.id);
   var women = isWomen(s);
   var cls = 'marker ' + (rec.visited ? 'is-visited' : 'is-empty') + (women ? ' is-women' : '') + (state.selectedId === s.id ? ' is-selected' : '');
@@ -1352,7 +1415,9 @@ function buildMarker(s){
   }
   if(rec.visited){
     var ang = (rec.angle != null) ? rec.angle : angleFor(s.id);
+    var pulseDelay = -(((idx == null ? 0 : idx) * 0.41) % 2.8);
     g.appendChild(ce('circle', { r:'24', 'class':'stamp-halo' }));
+    g.appendChild(ce('circle', { r:'24', 'class':'stamp-pulse', 'style':'animation-delay:' + pulseDelay.toFixed(2) + 's' }));
     g.appendChild(ce('circle', { r:'28', 'class':'sel-ring' }));
     var rot = ce('g', { transform:'rotate(' + ang + ')' });
     var pop = ce('g', { 'class':'popinner' });
@@ -1370,7 +1435,7 @@ function buildMarker(s){
 function renderMarkers(){
   if(!markersG) return;
   var frag = document.createDocumentFragment();
-  state.saunas.forEach(function(s){ frag.appendChild(buildMarker(s)); });
+  state.saunas.forEach(function(s, i){ frag.appendChild(buildMarker(s, i)); });
   markersG.replaceChildren(frag);
   applyMarkerVisibility();
 }
@@ -1392,7 +1457,7 @@ function swapMarker(s, pop){
   if(!markersG || !s) return;
   var old = null;
   Array.prototype.forEach.call(markersG.children, function(g){ if(g.getAttribute('data-id') === s.id) old = g; });
-  var g = buildMarker(s);
+  var g = buildMarker(s, state.saunas.indexOf(s));
   if(pop) g.classList.add('pop');
   if(old) markersG.replaceChild(g, old); else markersG.appendChild(g);
   applyMarkerVisibility();
@@ -1546,13 +1611,42 @@ function renderRecent(){
 }
 
 /* ---------------- counter / progress ---------------- */
+/* 3) smooth eased count-up for hero stats (exact final values) */
+var countState = {}, countPrimed = false;
+function countUpTo(sel, target, suffix, fromZero){
+  var el = $(sel); if(!el) return;
+  suffix = suffix || '';
+  var cs = countState[sel];
+  if(!fromZero && cs && cs.target === target) return;
+  var from = fromZero ? 0 : (cs ? cs.cur : (parseFloat(el.textContent) || 0));
+  if(cs && cs.raf){ cancelAnimationFrame(cs.raf); cs.raf = 0; }
+  if(reduceMotion || from === target || typeof requestAnimationFrame !== 'function'){
+    el.textContent = target + suffix;
+    countState[sel] = { target:target, cur:target, raf:0 };
+    return;
+  }
+  var st = { target:target, cur:from, raf:0 };
+  countState[sel] = st;
+  var dur = 650, t0 = performance.now();
+  function step(now){
+    var t = Math.min(1, Math.max(0, (now - t0) / dur));
+    var e = 1 - Math.pow(1 - t, 3);
+    var v = (t >= 1) ? target : Math.round(from + (target - from) * e);
+    st.cur = v;
+    el.textContent = v + suffix;
+    if(t < 1){ st.raf = requestAnimationFrame(step); }
+    else { st.raf = 0; st.cur = target; el.textContent = target + suffix; }
+  }
+  st.raf = requestAnimationFrame(step);
+}
 function renderCounter(){
   var st = stats();
-  setText('#stVisited', st.visited);
-  setText('#stUnvisited', st.total - st.visited);
-  setText('#stGuVisited', st.guVisited);
-  setText('#stGuCleared', st.guCleared);
-  setText('#stRate', st.rate + '%');
+  var first = !countPrimed; countPrimed = true;
+  countUpTo('#stVisited', st.visited, '', first);
+  countUpTo('#stUnvisited', st.total - st.visited, '', first);
+  countUpTo('#stGuVisited', st.guVisited, '', first);
+  countUpTo('#stGuCleared', st.guCleared, '', first);
+  countUpTo('#stRate', st.rate, '%', first);
   var bar = $('#stRateBar');
   if(bar) bar.style.width = st.rate + '%';
   var rb = document.querySelector('.rate-bar'); if(rb) rb.setAttribute('aria-valuenow', String(st.rate));
@@ -2422,6 +2516,42 @@ function syncSoundBtn(){
   b.setAttribute('aria-label', muted ? '도장 효과음 켜기' : '도장 효과음 끄기');
 }
 
+/* ---------------- 1) steam intro + 5) mini stamp burst ---------------- */
+function dismissSteamIntro(){
+  var veil = document.getElementById('steamVeil');
+  if(!veil) return;
+  if(reduceMotion){ if(veil.parentNode) veil.parentNode.removeChild(veil); return; }
+  var done = false;
+  function removeVeil(){ if(done) return; done = true; if(veil.parentNode) veil.parentNode.removeChild(veil); }
+  var ended = 0;
+  veil.addEventListener('animationend', function(){ ended++; if(ended >= 2) removeVeil(); });
+  setTimeout(removeVeil, 1500);
+}
+function spawnMiniBurst(x, y){
+  if(reduceMotion) return;
+  var b = document.createElement('div');
+  b.className = 'mini-burst';
+  b.setAttribute('aria-hidden', 'true');
+  b.style.left = x + 'px'; b.style.top = y + 'px';
+  var html = '<i class="mb-core"></i><i class="mb-ring"></i><i class="mb-ring b2"></i>';
+  for(var i=0;i<7;i++){
+    var ang = (i / 7) * Math.PI * 2 + 0.35;
+    var dist = 17 + (i % 3) * 4;
+    html += '<i class="mb-dot" style="--dx:' + (Math.cos(ang) * dist).toFixed(1) + 'px;--dy:' + (Math.sin(ang) * dist).toFixed(1) + 'px;animation-delay:' + (i * 0.012).toFixed(3) + 's"></i>';
+  }
+  b.innerHTML = html;
+  document.body.appendChild(b);
+  setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 620);
+}
+function tapPoint(e, el){
+  var x = (e && typeof e.clientX === 'number') ? e.clientX : 0;
+  var y = (e && typeof e.clientY === 'number') ? e.clientY : 0;
+  if(!x && !y && el && el.getBoundingClientRect){
+    var r = el.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2;
+  }
+  return { x:x, y:y };
+}
+
 /* ---------------- events / init ---------------- */
 function bindUI(){
   $('#passportBadge').addEventListener('click', function(){ playWash(false); });
@@ -2479,12 +2609,19 @@ function bindUI(){
       return;
     }
     var row = e.target.closest('.sb-row');
-    if(row){ openSheet(row.getAttribute('data-id'), 'seoul'); }
+    if(row){
+      if(row.classList.contains('is-visited')){ var bp = tapPoint(e, row); spawnMiniBurst(bp.x, bp.y); }
+      openSheet(row.getAttribute('data-id'), 'seoul');
+    }
   });
   $('#sbList').addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ') return;
     var row = e.target.closest('.sb-row');
-    if(row){ e.preventDefault(); openSheet(row.getAttribute('data-id'), 'seoul'); return; }
+    if(row){
+      e.preventDefault();
+      if(row.classList.contains('is-visited')){ var kp = tapPoint(e, row); spawnMiniBurst(kp.x, kp.y); }
+      openSheet(row.getAttribute('data-id'), 'seoul'); return;
+    }
     var head = e.target.closest('.gu-head');
     if(head){ e.preventDefault(); head.click(); }
   });
@@ -2497,7 +2634,10 @@ function bindUI(){
 
   $('#recentRow').addEventListener('click', function(e){
     var card = e.target.closest('.recent-card');
-    if(card) openSheet(card.getAttribute('data-id'), card.getAttribute('data-mode') || 'seoul');
+    if(card){
+      var rp = tapPoint(e, card); spawnMiniBurst(rp.x, rp.y);
+      openSheet(card.getAttribute('data-id'), card.getAttribute('data-mode') || 'seoul');
+    }
   });
   $('#recentRow').addEventListener('error', function(e){
     var t = e.target;
@@ -2618,6 +2758,8 @@ function init(){
   world = $('#world');
   mapSvg = $('#mapSvg');
   fxLayer = $('#fxLayer');
+
+  dismissSteamIntro();
 
   buildDistricts();
   fillGuSelects();
