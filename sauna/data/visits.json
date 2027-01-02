@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "updated": "2027-01-02",
+  "about": "한끗 사우나 패스포트 기본 방문 기록. 블로그 후기 글이 발행되면 visits / national 항목만 갱신하면 지도·원정 카드·리뷰 썸네일이 자동 반영됩니다. thumbnail에는 상대 경로(예: thumbs/글번호.jpg)나 https URL을 넣을 수 있고, 비어 있으면 기본 빈티지 엽서 썸네일이 보입니다.",
+  "visits": {
+    "sd-seoulsup-hwangto": {
+      "visited": true,
+      "date": "2026-12-23",
+      "memo": "서울숲 산책하고 땀 쫙 빼기 좋은 성수 사우나 ♨️",
+      "link": "",
+      "photo": "",
+      "angle": -5,
+      "source": "blog",
+      "thumbnail": "",
+      "postTitle": ""
+    }
+  },
+  "national": [
+    {
+      "id": "kr-gangneung-topsten-geumjin",
+      "region": "강원 강릉",
+      "name": "호텔 탑스텐 금진온천",
+      "visited": true,
+      "date": "2027-01-02",
+      "memo": "멤버들 사우나 쏜 날, 건식 사우나랑 해저심층 온천수 굿!",
+      "postTitle": "호텔 탑스텐 금진온천 내돈내산 솔직 리뷰",
+      "link": "https://m.blog.naver.com/ye9961/224540583896",
+      "photo": "",
+      "angle": -4,
+      "source": "blog",
+      "thumbnail": ""
+    }
+  ]
+}
