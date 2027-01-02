@@ -1111,8 +1111,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
           <button id="btnAddSauna" class="pill-btn" type="button">+ 사우나 추가</button>
         </div>
         <div class="sb-filter" id="sbFilter" role="group" aria-label="스탬프북 필터">
-          <button class="fchip" data-filter="visited" type="button">후기 모아보기 <span id="sbRevCount">2</span></button>
-          <button class="fchip on" data-filter="all" type="button">전체</button>
+          <button class="fchip on" data-filter="visited" type="button">후기 모아보기 <span id="sbRevCount">4</span></button>
+          <button class="fchip" data-filter="all" type="button">전체</button>
           <button class="fchip" data-filter="unvisited" type="button">미방문</button>
           <button class="fchip" data-filter="women" type="button">여성전용</button>
         </div>
@@ -1280,7 +1280,7 @@ var state = {
   baseVisits: Object.assign({}, DEFAULT_VISITS.visits),
   baseNational: DEFAULT_VISITS.national.map(function(n){ return Object.assign({}, n); }),
   local: {},
-  filter: 'all',
+  filter: 'visited',
   gu: '',
   q: '',
   tab: 'seoul',
@@ -1571,7 +1571,19 @@ function renderList(){
   var any = false;
   list.classList.toggle('reviews', state.filter === 'visited');
   if(state.filter === 'visited'){
-    var visitedList = state.saunas.filter(function(s){ return getRecord(s.id).visited && isVisible(s); });
+    var seoulVisited = state.saunas
+      .filter(function(s){ return getRecord(s.id).visited && isVisible(s); })
+      .map(function(s){ return { id:s.id, name:s.name, loc:s.gu, isNat:false }; });
+    var natVisited = [];
+    if(!state.selectedGu){
+      nationalItems().forEach(function(n){
+        var rec = getRecord(n.id);
+        if(!rec.visited) return;
+        if(state.query && (n.name + ' ' + n.region + ' ' + (rec.memo || '')).toLowerCase().indexOf(state.query.toLowerCase()) < 0) return;
+        natVisited.push({ id:n.id, name:n.name, loc:n.region || '전국', isNat:true });
+      });
+    }
+    var visitedList = seoulVisited.concat(natVisited);
     visitedList.sort(function(a, b){
       var da = (getRecord(a.id).date || '');
       var db = (getRecord(b.id).date || '');
@@ -1591,7 +1603,7 @@ function renderList(){
       ghtml += '<article class="rv-card' + sel + '" data-id="' + esc(s.id) + '" role="button" tabindex="0" aria-label="' + seq + '번째 · ' + esc(s.name) + ' · ' + esc(date) + '">'
         + '<div class="rv-pic">'
         + '<img src="' + esc(thumbOf(rec)) + '" alt="' + esc(s.name) + '" loading="lazy">'
-        + '<span class="rv-gu">' + seq + ' · ' + esc(s.gu) + '</span>'
+        + '<span class="rv-gu">' + seq + ' · ' + esc(s.loc) + '</span>'
         + '<span class="rv-stamp-badge">한끗사우나</span>'
         + '</div>'
         + '<div class="rv-body">'
