@@ -1575,7 +1575,7 @@ function renderList(){
     visitedList.sort(function(a, b){
       var da = (getRecord(a.id).date || '');
       var db = (getRecord(b.id).date || '');
-      return db.localeCompare(da);
+      return da.localeCompare(db);
     });
     if(!visitedList.length){
       list.innerHTML = '<div class="sb-empty">조건에 맞는 후기가 없어요.<br>필터를 바꾸거나 검색어를 지워 보세요.</div>';
@@ -1583,15 +1583,16 @@ function renderList(){
       return;
     }
     var ghtml = '<div class="rv-grid">';
-    visitedList.forEach(function(s){
+    visitedList.forEach(function(s, idx){
       var rec = getRecord(s.id);
       var date = fmtDate(rec.date);
       var sel = (state.selectedId === s.id) ? ' is-selected' : '';
-      ghtml += '<article class="rv-card' + sel + '" data-id="' + esc(s.id) + '" role="button" tabindex="0" aria-label="' + esc(s.name) + ' · ' + esc(date) + '">'
+      var seq = pad2(idx + 1);
+      ghtml += '<article class="rv-card' + sel + '" data-id="' + esc(s.id) + '" role="button" tabindex="0" aria-label="' + seq + '번째 · ' + esc(s.name) + ' · ' + esc(date) + '">'
         + '<div class="rv-pic">'
         + '<img src="' + esc(thumbOf(rec)) + '" alt="' + esc(s.name) + '" loading="lazy">'
-        + '<span class="rv-gu">' + esc(s.gu) + '</span>'
-        + '<span class="rv-stamp-badge">리뷰 완료</span>'
+        + '<span class="rv-gu">' + seq + ' · ' + esc(s.gu) + '</span>'
+        + '<span class="rv-stamp-badge">한끗사우나</span>'
         + '</div>'
         + '<div class="rv-body">'
         + '<div class="rv-name">' + esc(s.name) + '</div>'
