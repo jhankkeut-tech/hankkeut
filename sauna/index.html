@@ -696,7 +696,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   #app.book-view #filterRow .chip{display:none;}
   #mapPane.mv-book .recent{display:none;}
   #mapPane.mv-book .feature-banner{display:none;}
-  #mapPane.mv-book .stampbook{flex:1 0 auto; min-height:420px;}
+  #mapPane.mv-book .stampbook{flex:none; height:auto; max-height:none; min-height:0; overflow:visible;}
+  #mapPane.mv-book .sb-list{flex:none; height:auto; max-height:none; overflow:visible; overscroll-behavior:auto;}
 }
 /* recent reviews strip (mobile map view only) */
 .recent{display:none;}
@@ -927,6 +928,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   white-space:nowrap;
 }
 .rv-link:active{background:var(--burgundy); color:#fff;}
+
+@media (max-width: 979px){
+  html, body{height:auto!important; min-height:100dvh; overflow-y:auto!important; overflow-x:hidden!important;}
+  #app{height:auto!important; min-height:100dvh; overflow:visible!important;}
+  main, .workspace, #mapPane, #krPane{height:auto!important; overflow:visible!important;}
+  #mapPane.mv-book .stampbook{flex:none!important; height:auto!important; max-height:none!important; overflow:visible!important; padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;}
+  #mapPane.mv-book .sb-list{flex:none!important; height:auto!important; max-height:none!important; overflow:visible!important; overscroll-behavior:auto!important;}
+  #krPane{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;}
+}
 </style>
 </head>
 <body>
