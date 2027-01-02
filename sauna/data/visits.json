@@ -6,13 +6,24 @@
     "sd-seoulsup-hwangto": {
       "visited": true,
       "date": "2026-12-23",
-      "memo": "서울숲 산책하고 땀 쫙 빼기 좋은 성수 사우나 ♨️",
-      "link": "",
+      "memo": "서울숲 산책하고 들르기 좋은 성수 황토참숯가마 사우나 ♨️",
+      "postTitle": "서울숲 사우나, 여기에 이런 곳이? 한끗의 사우나 도장깨기 ♨",
+      "link": "https://m.blog.naver.com/ye9961/224528096790",
       "photo": "",
       "angle": -5,
       "source": "blog",
-      "thumbnail": "",
-      "postTitle": ""
+      "thumbnail": "thumbs/seoulforest.jpg"
+    },
+    "sd-raseong-spa": {
+      "visited": true,
+      "date": "2026-12-20",
+      "memo": "성수역 도보 3분 24시 찜질방 라성스파 내돈내산 후기 ♨️",
+      "postTitle": "성수동 찜질방 라성스파 내돈내산 솔직 후기(한끗리뷰)",
+      "link": "https://m.blog.naver.com/ye9961/224523962515",
+      "photo": "",
+      "angle": 4.2,
+      "source": "blog",
+      "thumbnail": "thumbs/raseong.jpg"
     }
   },
   "national": [
@@ -28,7 +39,7 @@
       "photo": "",
       "angle": -4,
       "source": "blog",
-      "thumbnail": ""
+      "thumbnail": "thumbs/geumjin.jpg"
     }
   ]
 }
